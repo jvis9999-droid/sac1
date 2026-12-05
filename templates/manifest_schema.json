@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Remotion Stickman Manifest — Atlas Napkin × Paper Billions",
+  "type": "object",
+  "required": ["render_mode", "width", "height", "fps", "scenes"],
+  "properties": {
+    "render_mode": { "type": "string", "enum": ["draft", "final"] },
+    "episode_id": { "type": "string" },
+    "target_duration_sec": { "type": "integer" },
+    "width": { "type": "integer", "enum": [640, 1920] },
+    "height": { "type": "integer", "enum": [360, 1080] },
+    "fps": { "type": "integer", "const": 30 },
+    "totalFrames": { "type": "integer" },
+    "theme": {
+      "type": "object",
+      "properties": {
+        "paperTint": { "type": "string", "default": "#F7F4EB" },
+        "accentPrimary": { "type": "string", "default": "#10B981" },
+        "accentDanger": { "type": "string", "default": "#EF4444" },
+        "accentHighlight": { "type": "string", "default": "#FBBF24" },
+        "bgProp": { "type": "string", "enum": ["none", "skyline", "crowd", "ticker", "vault"], "default": "none" }
+      }
+    },
+    "defaultVoice": { "type": "string" },
+    "defaultCharacterVoice": { "type": "string" },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "sentence", "audioFile", "startFrame", "durationInFrames", "chartPeakFrame", "template"],
+        "properties": {
+          "id": { "type": "string" },
+          "sentence": { "type": "string", "maxLength": 160 },
+          "audioFile": { "type": "string" },
+          "startFrame": { "type": "integer" },
+          "durationInFrames": { "type": "integer" },
+          "chartPeakFrame": { "type": "integer" },
+          "template": {
+            "type": "string",
+            "enum": ["stickman_scene", "qr_midroll", "qr_endcard"]
+          },
+          "persona": {
+            "type": "string",
+            "enum": ["default", "buffett", "dr_doom", "iron_man", "investor_suit", "crowd"]
+          },
+          "stickmanPose": { "type": "string" },
+          "expression": { "type": "string" },
+          "prop": {
+            "type": "string",
+            "enum": ["cash", "card", "house", "magnifier", "warning", "scale", "leather_jacket", "cfo_suit", "crown", "briefcase", "none"]
+          },
+          "chart": { "type": "string" },
+          "sfx": { "type": "string" },
+          "voice": { "type": "string" },
+          "bgImage": { "type": "string" },
+          "bg_image_query": { "type": "string" },
+          "pattern_interrupt": {
+            "type": "string",
+            "enum": ["character_callout", "chart_focus", "split_comparison", "dialogue_banter"]
+          }
+        }
+      }
+    }
+  }
+}

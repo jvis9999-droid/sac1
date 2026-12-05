@@ -1,0 +1,11 @@
+{
+  "model": "nvidia/nemotron-3.5-super-vl-120b",
+  "provider": "nvidia",
+  "google": {
+    "provider": "google",
+    "apiKeyEnv": "{env:GEMINI_API_KEY}",
+    "models": ["google/gemini-2.5-pro", "google/gemini-2.5-flash"]
+  },
+  "temperature": 0.2,
+  "maxTokens": 8192
+}

@@ -1,0 +1,115 @@
+name: render
+
+on:
+  push:
+    # Code edits (src/**, templates/**) trigger cloud renders.
+    paths:
+      - 'project/manifest.json'
+      - 'src/**'
+      - 'templates/**'
+  workflow_dispatch:
+    inputs:
+      manifest_gz_b64:
+        description: 'gzip-compressed + base64-encoded project/manifest.json'
+        required: false
+        type: string
+      quality:
+        description: 'Render quality'
+        required: false
+        default: '360p'
+        type: choice
+        options:
+          - 360p
+          - 1080p
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: Render
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.18.0'
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install dependencies
+        run: npm install --ignore-scripts
+
+      - name: Pre-bundle Remotion composition
+        run: npx remotion bundle src/index.tsx --out-dir build/bundle
+
+      - name: Copy static assets into bundle
+        run: |
+          mkdir -p build/bundle/public
+          cp -r public/assets build/bundle/public/assets 2>/dev/null || true
+          cp -r public/build build/bundle/public/build 2>/dev/null || true
+
+      # Restore the manifest from manifest_gz_b64 silently in memory.
+      # `set +x` keeps the command (and the encoded manifest) out of public logs.
+      - name: Restore manifest from manifest_gz_b64 (silent, in memory)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          MANIFEST_GZ_B64: ${{ inputs.manifest_gz_b64 }}
+        run: set +x; if [ -n "$MANIFEST_GZ_B64" ]; then printf '%s' "$MANIFEST_GZ_B64" | base64 -d | gzip -d > project/manifest.json; fi
+
+      - name: Smoke check (360p still, frame 0)
+        run: |
+          mkdir -p out
+          npx remotion still src/index.tsx MainVideo out/test.png --frame=0 --width 640 --height 360 --fps 15 --log=verbose
+
+      - name: Render draft (360p, 15fps)
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.quality == '360p')
+        run: |
+          END=$(node -p "require('./project/manifest.json').totalFrames - 1")
+          npx remotion render build/bundle MainVideo out/DRAFT_360p.mp4 \
+            --frames 0-${END} \
+            --width 640 --height 360 --fps 15 --crf 30 \
+            --gl=angle --concurrency=2 --timeout=120000
+        env:
+          REMOTION_PUPPETEER_TIMEOUT: 120000
+          REMOTION_CHROME_ARGS: "--no-sandbox --disable-dev-shm-usage"
+
+      - name: Render final (1080p, 30fps)
+        if: github.event_name == 'workflow_dispatch' && inputs.quality == '1080p'
+        run: |
+          END=$(node -p "require('./project/manifest.json').totalFrames - 1")
+          npx remotion render build/bundle MainVideo out/FINAL_1080p.mp4 \
+            --frames 0-${END} \
+            --scale 1 --fps 30 --crf 18 \
+            --gl=angle --concurrency=2 --timeout=300000
+        env:
+          REMOTION_PUPPETEER_TIMEOUT: 300000
+          REMOTION_CHROME_ARGS: "--no-sandbox --disable-dev-shm-usage"
+
+      - name: QA grid — tile 12 frames from DRAFT_360p.mp4
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.quality == '360p')
+        run: |
+          ffmpeg -v error -i out/DRAFT_360p.mp4 -vf "fps=1,scale=320:180,tile=4x3" -frames:v 1 out/qa_grid.jpg || true
+
+      - name: Upload draft artifacts (360p MP4 + QA grid)
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.quality == '360p')
+        uses: actions/upload-artifact@v4
+        with:
+          name: draft-360p
+          path: |
+            out/DRAFT_360p.mp4
+            out/qa_grid.jpg
+          retention-days: 1
+
+      - name: Upload final artifact (1080p MP4)
+        if: github.event_name == 'workflow_dispatch' && inputs.quality == '1080p'
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-1080p
+          path: out/FINAL_1080p.mp4
+          retention-days: 1

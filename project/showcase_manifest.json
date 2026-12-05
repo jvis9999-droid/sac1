@@ -1,0 +1,273 @@
+{
+  "render_mode": "draft",
+  "renderTrigger": "paper-billions-v1",
+  "build_id": 32,
+  "episode_id": "showcase-universal-core",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "target_duration_sec": 36,
+  "totalFrames": 1080,
+  "defaultVoice": "Puck",
+  "defaultCharacterVoice": "Fenrir",
+  "theme": {
+    "paperTint": "#FAF7F0",
+    "accentPrimary": "#10B981",
+    "accentDanger": "#EF4444",
+    "accentHighlight": "#FBBF24",
+    "bgProp": "none"
+  },
+  "scenes": [
+    {
+      "id": "showcase-1",
+      "sentence": "Universal Core Expansion Pack showcase begins.",
+      "audioFile": "public/assets/showcase-1.wav",
+      "startFrame": 0,
+      "durationInFrames": 180,
+      "chartPeakFrame": 90,
+      "template": "stickman_scene",
+      "shot": "title_card",
+      "persona": "default",
+      "stickmanPose": "pointing",
+      "expression": "hopeful",
+      "prop": "briefcase",
+      "environment": "SpaceAndCosmos",
+      "variant": "multiverse_rift",
+      "lighting": "day",
+      "sfx": "whoosh",
+      "voice": "Puck",
+      "pattern_interrupt": "character_callout",
+      "characters": [
+        {
+          "persona": "default",
+          "pose": "pointing",
+          "expression": "hopeful",
+          "anchor": "right",
+          "x": 1200,
+          "y": 430,
+          "rigScale": 1,
+          "darkBg": true
+        }
+      ]
+    },
+    {
+      "id": "showcase-2",
+      "sentence": "Doom Monarch claims the castle throne with emerald hand aura.",
+      "audioFile": "public/assets/showcase-2.wav",
+      "startFrame": 180,
+      "durationInFrames": 180,
+      "chartPeakFrame": 90,
+      "template": "stickman_scene",
+      "shot": "desk_wide",
+      "persona": "dr_doom",
+      "stickmanPose": "calculating",
+      "expression": "smug",
+      "prop": "briefcase",
+      "environment": "EpicAndOfficialInterior",
+      "variant": "castle_throne",
+      "lighting": "day",
+      "sfx": "ding",
+      "voice": "Fenrir",
+      "pattern_interrupt": "character_callout",
+      "characters": [
+        {
+          "persona": "dr_doom",
+          "pose": "calculating",
+          "expression": "smug",
+          "anchor": "right",
+          "x": 1000,
+          "y": 430,
+          "rigScale": 1,
+          "darkBg": false,
+          "skin": "doom_monarch"
+        }
+      ],
+      "props": [
+        "throne",
+        "floatingScroll"
+      ],
+      "handAura": {
+        "color": "#15803D",
+        "glowSize": 30,
+        "pulse": true
+      }
+    },
+    {
+      "id": "showcase-3",
+      "sentence": "Crimson Hero powers the secret lab console with cyan repulsor.",
+      "audioFile": "public/assets/showcase-3.wav",
+      "startFrame": 360,
+      "durationInFrames": 180,
+      "chartPeakFrame": 90,
+      "template": "stickman_scene",
+      "shot": "close_up",
+      "persona": "iron_man",
+      "stickmanPose": "calculating",
+      "expression": "hopeful",
+      "prop": "card",
+      "environment": "SciFiAndLabInterior",
+      "variant": "secret_lab",
+      "lighting": "day",
+      "sfx": "pop",
+      "voice": "Puck",
+      "pattern_interrupt": "chart_focus",
+      "characters": [
+        {
+          "persona": "iron_man",
+          "pose": "calculating",
+          "expression": "hopeful",
+          "anchor": "right",
+          "x": 1100,
+          "y": 430,
+          "rigScale": 1,
+          "darkBg": false,
+          "skin": "crimson_hero"
+        }
+      ],
+      "props": [
+        "techConsole",
+        "hologramProjector"
+      ],
+      "icons": [
+        "Cpu",
+        "Zap"
+      ],
+      "handAura": {
+        "color": "#22D3EE",
+        "glowSize": 28,
+        "pulse": true
+      }
+    },
+    {
+      "id": "showcase-4",
+      "sentence": "Vehicle POV drives through city traffic with a ticking clock.",
+      "audioFile": "public/assets/showcase-4.wav",
+      "startFrame": 540,
+      "durationInFrames": 180,
+      "chartPeakFrame": 90,
+      "template": "stickman_scene",
+      "shot": "desk_wide",
+      "persona": "default",
+      "stickmanPose": "pointing",
+      "expression": "hopeful",
+      "prop": "card",
+      "environment": "VehiclePOV",
+      "variant": "car_interior_pov",
+      "lighting": "day",
+      "sfx": "whoosh",
+      "voice": "Fenrir",
+      "pattern_interrupt": "character_callout",
+      "characters": [
+        {
+          "persona": "default",
+          "pose": "pointing",
+          "expression": "hopeful",
+          "anchor": "center",
+          "x": 600,
+          "y": 470,
+          "rigScale": 0.9,
+          "darkBg": false
+        }
+      ],
+      "props": [
+        "clock"
+      ],
+      "bubble": {
+        "text": "I'm late!",
+        "type": "speech"
+      }
+    },
+    {
+      "id": "showcase-5",
+      "sentence": "Stormy city street: shocked crowd as an energy portal opens.",
+      "audioFile": "public/assets/showcase-5.wav",
+      "startFrame": 720,
+      "durationInFrames": 180,
+      "chartPeakFrame": 90,
+      "template": "stickman_scene",
+      "shot": "desk_wide",
+      "persona": "default",
+      "stickmanPose": "swiping",
+      "expression": "shocked",
+      "prop": "warning",
+      "environment": "UrbanAndExterior",
+      "variant": "city_street",
+      "lighting": "storm",
+      "sfx": "thud",
+      "voice": "Puck",
+      "pattern_interrupt": "dialogue_banter",
+      "characters": [
+        {
+          "persona": "default",
+          "pose": "swiping",
+          "expression": "shocked",
+          "anchor": "center",
+          "x": 500,
+          "y": 430,
+          "rigScale": 1,
+          "darkBg": false
+        }
+      ],
+      "crowd": {
+        "count": 5,
+        "reaction": "shocked"
+      },
+      "props": [
+        "energyPortal"
+      ],
+      "screenShake": true
+    },
+    {
+      "id": "showcase-6",
+      "sentence": "Split screen versus: Doom Monarch faces Crimson Hero.",
+      "audioFile": "public/assets/showcase-6.wav",
+      "startFrame": 900,
+      "durationInFrames": 180,
+      "chartPeakFrame": 90,
+      "template": "stickman_scene",
+      "shot": "split_comparison",
+      "persona": "dr_doom",
+      "stickmanPose": "calculating",
+      "expression": "smug",
+      "prop": "briefcase",
+      "environment": "split_comparison",
+      "lighting": "day",
+      "sfx": "ding",
+      "voice": "Fenrir",
+      "pattern_interrupt": "split_comparison",
+      "characters": [
+        {
+          "persona": "dr_doom",
+          "pose": "calculating",
+          "expression": "smug",
+          "anchor": "left",
+          "x": 400,
+          "y": 430,
+          "rigScale": 1,
+          "darkBg": false,
+          "skin": "doom_monarch"
+        },
+        {
+          "persona": "iron_man",
+          "pose": "calculating",
+          "expression": "hopeful",
+          "anchor": "right",
+          "x": 1400,
+          "y": 430,
+          "rigScale": 1,
+          "darkBg": false,
+          "skin": "crimson_hero"
+        }
+      ],
+      "versus": {
+        "text": "VS"
+      },
+      "statCompare": {
+        "leftValue": 85,
+        "rightValue": 75,
+        "leftColor": "#15803D",
+        "rightColor": "#DC2626"
+      }
+    }
+  ]
+}

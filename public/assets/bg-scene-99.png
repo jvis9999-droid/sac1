@@ -1,0 +1,17 @@
+<svg width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="vignette" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#18181B" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#EFE3CD"/>
+  <rect width="1920" height="700" fill="#F5EFDA" opacity="0.6"/>
+  <rect x="0" y="700" width="1920" height="380" fill="#8B5A2B"/>
+  <rect x="100" y="120" width="700" height="420" fill="#FFFFFF" stroke="#18181B" stroke-width="6"/>
+  <rect x="140" y="140" width="640" height="380" fill="#FAF7F0"/>
+  <rect x="850" y="120" width="970" height="420" fill="#FFFFFF" stroke="#18181B" stroke-width="6"/>
+  <rect x="870" y="140" width="910" height="380" fill="#FAF7F0"/>
+  <text x="960" y="560" font-size="40" fill="#18181B" font-family="Georgia,serif" text-anchor="middle" font-weight="bold">Paper Billions Editorial Background</text>
+  <rect width="1920" height="1080" fill="url(#vignette)"/>
+</svg>

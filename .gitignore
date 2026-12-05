@@ -1,0 +1,10 @@
+.env
+.env.*
+node_modules/
+build/
+output/
+out/
+reference/
+STYLE_BLUEPRINT.md
+project/manifest.json
+project/audio/
