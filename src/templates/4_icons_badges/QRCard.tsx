@@ -956,3 +956,83 @@ export const PriceTagBadge = ({
     </g>
   );
 };
+
+// ---- RubberStamp: slamming red stamp (DENIED / EXPOSED / TOP SECRET) ----
+export type RubberStampProps = {
+  x?: number;
+  y?: number;
+  text: string; // e.g. "DENIED", "EXPOSED", "TOP SECRET"
+  size?: number;
+  color?: string; // stamp ink color
+  textColor?: string;
+  rotate?: number;
+  slam?: boolean; // animate a quick slam scale on entry
+};
+
+// Spring slam: small -> 1.0 over 10 frames
+const stampSlam = (t: number) => {
+  if (t < 0) return 0;
+  const phase = Math.min(1, t / 10);
+  return 0.5 + 0.6 * Math.sin(phase * (Math.PI / 2));
+};
+
+export const RubberStamp = ({
+  x = 960,
+  y = 540,
+  text = "STAMP",
+  size = 260,
+  color = "#EF4444",
+  textColor = "#FFFFFF",
+  rotate = -6,
+  slam = true,
+}: RubberStampProps) => {
+  const currentFrame = useCurrentFrame();
+  const t = currentFrame;
+  const pop = slam ? stampSlam(t) : badgePopIn(t);
+  const r = size / 2;
+
+  return (
+    <g
+      transform={`translate(${x - r}, ${y - r}) rotate(${rotate}deg) scale(${pop})`}
+      style={{ transformOrigin: "center center" }}
+    >
+      {/* Outer thick ink border */}
+      <rect
+        x="0"
+        y="0"
+        width={size}
+        height={size * 0.62}
+        rx={size * 0.12}
+        fill={color}
+        stroke={INK}
+        strokeWidth="7"
+      />
+      {/* Inner dashed border for stamp texture */}
+      <rect
+        x={size * 0.08}
+        y={size * 0.08}
+        width={size * 0.84}
+        height={size * 0.46}
+        rx={size * 0.08}
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="2"
+        strokeDasharray="12,12"
+        opacity="0.9"
+      />
+      {/* Bold centered stamp text */}
+      <text
+        x={size * 0.5}
+        y={size * 0.34}
+        fill={textColor}
+        fontSize={size * 0.28}
+        fontWeight="900"
+        fontFamily="Georgia, serif"
+        textAnchor="middle"
+        letterSpacing="2"
+      >
+        {text}
+      </text>
+    </g>
+  );
+};

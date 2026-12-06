@@ -9,6 +9,7 @@ export {
   HandGlowAura,
   UniversalIconBadge,
   PriceTagBadge,
+  RubberStamp,
 } from "./QRCard";
 export type {
   SpeechThoughtBubbleProps,
@@ -17,4 +18,5 @@ export type {
   HandGlowAuraProps,
   UniversalIconBadgeProps,
   PriceTagBadgeProps,
+  RubberStampProps,
 } from "./QRCard";

@@ -5,6 +5,11 @@ import { StickmanRig } from "./templates/2_characters";
 import { SceneBackdrops } from "./templates/1_backgrounds";
 import { cameraDriftStyle, sceneTransitionStyle } from "./templates/6_cameras_motion";
 import QRCodeOverlay from "./QRCodeOverlay";
+import {
+  UniversalIconBadge,
+  PriceTagBadge,
+  RubberStamp,
+} from "./templates/4_icons_badges";
 
 const INK = "#111827";
 const PAPER = "#F5F0E6";
@@ -328,11 +333,45 @@ const SceneContent = ({
   return (
     <Sequence key={scene.id} from={scene.startFrame} durationInFrames={durationInFrames}>
       <Audio src={scene.audioFile} />
-      {scene.template === "qr_midroll" || scene.template === "qr_endcard" ? (
-        <QRCodeOverlay scene={scene} renderMode={renderMode} />
-      ) : (
-        <SceneStage scene={scene} renderMode={renderMode} theme={theme} durationInFrames={durationInFrames} />
-      )}
+      {scene.sfx && <Audio src={`public/assets/${scene.sfx}.wav`} />}
+      <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+        {scene.template === "qr_midroll" || scene.template === "qr_endcard" ? (
+          <QRCodeOverlay scene={scene} renderMode={renderMode} />
+        ) : (
+          <SceneStage scene={scene} renderMode={renderMode} theme={theme} durationInFrames={durationInFrames} />
+        )}
+      </div>
+      {/* Per-scene Paper Billions icon badges / price tag / rubber stamp overlays (fixed screen layer) */}
+      <svg
+        width="1920"
+        height="1080"
+        style={{ position: "absolute", inset: 0, zIndex: 40, pointerEvents: "none", display: "block" }}
+      >
+        {/* Large lucide-react icon badges: size 80 inside comic-bordered circles */}
+        {scene.icons?.map?.((name: string, i: number) => (
+          <UniversalIconBadge key={`icon-${name}-${i}`} name={name} size={80} x={260 + i * 560} y={340} />
+        ))}
+        {/* Angled price tag callout */}
+        {scene.priceTag && (
+          <PriceTagBadge
+            x={960}
+            y={880}
+            text={scene.priceTag.text}
+            color={scene.priceTag.color ?? "#FACC15"}
+            rotate={scene.priceTag.rotate ?? -4}
+          />
+        )}
+        {/* Slamming rubber stamp */}
+        {scene.stamp && (
+          <RubberStamp
+            x={960}
+            y={470}
+            text={scene.stamp.text}
+            color={scene.stamp.color ?? "#EF4444"}
+            rotate={scene.stamp.rotate ?? -6}
+          />
+        )}
+      </svg>
     </Sequence>
   );
 };
@@ -370,6 +409,8 @@ const MainVideo = ({ scenes, renderMode, theme, totalFrames }: MainVideoProps) =
           boxShadow: "inset 0 0 200px rgba(0,0,0,0.06)",
         }}
       >
+        {/* Ambient bed plays under the entire video (generated in CI via scripts/generate_sfx.py) */}
+        <Audio src="public/assets/ambient_bed.wav" />
         {displayScenes.map((scene) => (
           <SceneErrorBoundary key={scene.id} sceneId={scene.id}>
             <SceneContent scene={scene} renderMode={renderModeFinal} theme={themeFinal} totalFrames={totalFrames} />
