@@ -40,8 +40,8 @@ type CharPlacement = {
   darkBg?: boolean;
 };
 
-// Paper Billions proportions: head r=62 ~45% of height on compact pill torso (84x98, rx=42)
-const HEAD_R = 62;
+// Paper Billions proportions: head r=68 ~45% of height on compact pill torso (84x98, rx=42)
+const HEAD_R = 68;
 const TORSO_W = 84;
 const TORSO_H = 98;
 const TORSO_RX = 42;
@@ -417,9 +417,9 @@ const StickmanRig = ({
         {/* Hair cap */}
         {hairStyle !== "none" && hairCap(hairStyle, headCx, headCy - 6)}
 
-        {/* Skin slot: headGear (helmet, hood, crown, etc.) positioned on head */}
+        {/* Skin slot: headGear (helmet, hood, crown, etc.) centered on the head (cx, cy) */}
         {headGear && (
-          <g transform={`translate(${headCx}, ${headCy - headR - 40})`}>
+          <g transform={`translate(${headCx - 44}, ${headCy - 44})`}>
             {headGear}
           </g>
         )}

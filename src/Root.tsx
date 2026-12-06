@@ -1,7 +1,6 @@
 import React from "react";
 import { Composition, getInputProps } from "remotion";
-import ShowcaseVideo from "./ShowcaseVideo";
-import showcaseManifest from "../project/showcase_manifest.json";
+import MainVideo from "./MainVideo";
 
 export type Theme = {
   paperTint?: string;
@@ -44,9 +43,33 @@ export type Scene = {
   [key: string]: any;
 };
 
+type Manifest = {
+  totalFrames?: number;
+  fps?: number;
+  render_mode?: "draft" | "final";
+  theme?: Theme;
+  [key: string]: any;
+};
+
+// Read project/manifest.json at runtime so the composition duration/fps always
+// match the authoritative manifest (zero blank frames, no hardcoded 1800).
+// `project/manifest.json` is gitignored and restored in CI from manifest_gz_b64,
+// so it exists at render time. Falls back to hardcoded defaults for local dev.
+let manifestTotalFrames = 1800;
+let manifestFps = 30;
+try {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const manifest = require("../project/manifest.json") as Manifest;
+  if (manifest && typeof manifest.totalFrames === "number") manifestTotalFrames = manifest.totalFrames;
+  if (manifest && typeof manifest.fps === "number") manifestFps = manifest.fps;
+} catch {
+  // manifest.json unavailable (e.g. local dev without a restored manifest);
+  // keep the 1800-frame / 30fps fallback so bundle/still still work.
+}
+
 const Root = ({ theme: themeProp }: { theme?: Theme }) => {
   // Read render_mode / theme from CI input props (--props build/synced_manifest.json).
-  // Falls back to draft mode + showcase theme when running outside a render.
+  // Falls back to manifest values, then to draft + showcase theme.
   let renderMode: "draft" | "final" = "draft";
   let theme = themeProp;
   try {
@@ -59,19 +82,14 @@ const Root = ({ theme: themeProp }: { theme?: Theme }) => {
     // Input props unavailable (e.g. outside a render); fall back to defaults.
   }
 
-  // The ShowcaseVideo composition renders project/showcase_manifest.json:
-  // 10 scenes x 180 frames = 1800 frames = 60s at 30fps, 1920x1080.
-  // Composition id is "MainVideo" so the CI `remotion render ... MainVideo` step resolves it.
-  const totalFrames = 1800;
-
   return (
     <Composition
       id="MainVideo"
-      component={ShowcaseVideo}
+      component={MainVideo}
       width={1920}
       height={1080}
-      durationInFrames={totalFrames}
-      fps={30}
+      durationInFrames={manifestTotalFrames}
+      fps={manifestFps}
     />
   );
 };

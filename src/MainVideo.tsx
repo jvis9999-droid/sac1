@@ -6,9 +6,32 @@ import { SceneBackdrops } from "./templates/1_backgrounds";
 import { cameraDriftStyle, sceneTransitionStyle } from "./templates/6_cameras_motion";
 import QRCodeOverlay from "./QRCodeOverlay";
 
-const INK = "#18181B";
-const CREAM = "#FAF7F0";
+const INK = "#111827";
+const PAPER = "#F5F0E6";
+const CREAM = "#F5F0E6";
 const BLACK = "#09090B";
+
+type Manifest = {
+  scenes?: Scene[];
+  theme?: Theme;
+  render_mode?: "draft" | "final";
+  [key: string]: any;
+};
+
+// Read the authoritative project/manifest.json at render time so the scenes
+// rendered always match the manifest (gitignored, restored in CI via manifest_gz_b64).
+let manifestScenes: Scene[] = [];
+let manifestTheme: Theme | undefined;
+let manifestRenderMode: "draft" | "final" = "draft";
+try {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const manifest = require("../project/manifest.json") as Manifest;
+  if (Array.isArray(manifest?.scenes)) manifestScenes = manifest.scenes;
+  if (manifest?.theme) manifestTheme = manifest.theme;
+  if (manifest?.render_mode) manifestRenderMode = manifest.render_mode;
+} catch {
+  // manifest.json unavailable locally; props passed in will be used instead.
+}
 
 class SceneErrorBoundary extends React.Component<
   { children: React.ReactNode; sceneId: string },
@@ -315,8 +338,8 @@ const SceneContent = ({
 };
 
 type MainVideoProps = {
-  scenes: Scene[];
-  renderMode: "draft" | "final";
+  scenes?: Scene[];
+  renderMode?: "draft" | "final";
   theme?: Theme;
   totalFrames?: number;
 };
@@ -324,14 +347,16 @@ type MainVideoProps = {
 const MainVideo = ({ scenes, renderMode, theme, totalFrames }: MainVideoProps) => {
   const { width, height } = useVideoConfig();
   const scale = width / 1920;
-  const tint = theme?.paperTint ?? "#F7F4EB";
+  const renderModeFinal = renderMode ?? manifestRenderMode;
+  const themeFinal = theme ?? manifestTheme;
 
-  const displayScenes = scenes.length > 0 ? scenes : [
-    { id: "fallback", sentence: "Scene data not loaded", startFrame: 0, durationInFrames: 1800, template: "stickman_scene" as const, chart: "bar_growth", environment: "office_desk", shot: "desk_wide", audioFile: "" },
+  const scenesList: Scene[] = scenes ?? manifestScenes;
+  const displayScenes = scenesList.length > 0 ? scenesList : [
+    { id: "fallback", sentence: "Scene data not loaded", startFrame: 0, durationInFrames: totalFrames ?? 1800, template: "stickman_scene" as const, chart: "bar_growth", environment: "office_desk", shot: "desk_wide", audioFile: "" },
   ];
 
   return (
-    <div style={{ width, height, background: tint, position: "relative", overflow: "hidden", zIndex: 0 }}>
+    <div style={{ width, height, background: themeFinal?.paperTint ?? PAPER, position: "relative", overflow: "hidden", zIndex: 0 }}>
       <div
         style={{
           width: 1920,
@@ -342,11 +367,12 @@ const MainVideo = ({ scenes, renderMode, theme, totalFrames }: MainVideoProps) =
           top: 0,
           left: 0,
           overflow: "hidden",
+          boxShadow: "inset 0 0 200px rgba(0,0,0,0.06)",
         }}
       >
         {displayScenes.map((scene) => (
           <SceneErrorBoundary key={scene.id} sceneId={scene.id}>
-            <SceneContent scene={scene} renderMode={renderMode} theme={theme} totalFrames={totalFrames} />
+            <SceneContent scene={scene} renderMode={renderModeFinal} theme={themeFinal} totalFrames={totalFrames} />
           </SceneErrorBoundary>
         ))}
       </div>

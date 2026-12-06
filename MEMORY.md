@@ -1,7 +1,9 @@
-# Project Memory — stickman animate cloud
+# Project Memory — stickman animate cloud (GitHub repo: `sac1`)
 
 ## CRITICAL RULE: CLOUD-ONLY RENDERING (NO LOCAL RENDERS)
 **Never run or suggest local video rendering (`npx remotion render`, local FFmpeg video encoding, etc.) on this machine — we want zero laptop heat and CPU load. All video rendering MUST happen 100% in the cloud via GitHub Actions (`git push` → GitHub Actions workflow). Locally, only run lightweight code/bundle checks (`npx remotion bundle` or TypeScript checks). Trigger renders by committing and pushing to `origin/main`.**
+
+**Repo:** `https://github.com/jvis9999-droid/sac1.git` (Public). Remote `origin` set to `sac1`. Local folder stays `stickman animate cloud`. Old history scrubbed — single clean commit `chore: initial pipeline` on `main`.
 
 ## Cloud Render Progress Monitoring
 **Immediately after EVERY `git push` that triggers a cloud render, automatically run `python scripts/watch_ci.py` in the shell so the user sees live automatic progress right in OpenCode until completion — without the user having to ask or open GitHub.**
@@ -15,13 +17,14 @@
 **All default draft (`git push`) cloud renders output at 360p (`--width 640 --height 360 --fps 15 --crf 30` on a `1920x1080` composition) for fast ~60s cloud previews, producing `out/DRAFT_360p.mp4` + `out/qa_grid.jpg` in a single runner job.** Keep 1080p / 30 fps (`--scale 1 --fps 30 --crf 18`) strictly for manual `workflow_dispatch` finals. A smoke check (`npx remotion still src/index.tsx MainVideo out/test.png --frame=0 --width 640 --height 360 --fps 15 --log=verbose`) runs right before the full render so CI fails immediately with the exact stack trace if any scene throws.
 
 ## CI Trigger Rule
-**GitHub Actions renders trigger ONLY on pushes to `project/manifest.json`**. Manual finals run on `workflow_dispatch`. Concurrency group `render-${{ github.ref }}` cancels in-progress runs. Artifacts use `retention-days: 1`. **Cache actions are DISABLED** — `actions/cache@v4` (and `setup-node cache:npm` / `setup-python cache:pip`) break this runner and cause step failures; npm install + remotion bundle run cold each time (~60s for a 36s draft).
+**Renders run via `workflow_dispatch`**: compress `project/manifest.json` to `manifest_gz_b64` (gzip + base64), then run `gh workflow run render.yml -f manifest_gz_b64=... -f quality=360p`. The workflow decodes the manifest silently in memory (`set +x`, never printed in public logs), renders on a single runner, and uploads artifacts with `retention-days: 1`. After the run, download artifacts to `./out/` and delete the remote artifact via `gh api` so storage stays at 0 MB. Manual finals use `quality=1080p`. **Cache actions are DISABLED** — `actions/cache@v4` (and `setup-node cache:npm` / `setup-python cache:pip`) break this runner and cause step failures; npm install + remotion bundle run cold each time (~60s for a 36s draft).
 
 ## GitHub CLI rules (private-repo safe)
 **Auth:** store a `GITHUB_TOKEN` / `GH_TOKEN` in `.env` (or use `gh auth login`). `watch_ci.py` reads `GITHUB_TOKEN` from `.env` automatically so private repos can print exact job logs.
 **Watch:** `gh run watch --exit-status <run-id>` — poll until done, exit non-zero on failure.
 **Inspect failure:** `gh run view <run-id> --log-failed` — print the failed step's log tail.
 **Download:** `gh run download <run-id> --dir ./out` — download artifacts (e.g. `DRAFT_360p.mp4`, `qa_grid.jpg`) into `./out/`.
+**Delete artifact (keep storage at 0 MB):** `gh api -X DELETE /repos/jvis9999-droid/sac1/actions/artifacts/<artifact_id>` after download.
 
 - Default Local Model: Nvidia Nemotron (nvidia/nemotron-3.5-super-vl-120b) — OpenCode launches on Nemotron every time
 - Gemini Available: google/gemini-2.5-pro and google/gemini-2.5-flash via `{env:GEMINI_API_KEY}` + `/model` switch

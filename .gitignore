@@ -8,3 +8,5 @@ reference/
 STYLE_BLUEPRINT.md
 project/manifest.json
 project/audio/
+# Procedurally generated audio (regenerated in CI via scripts/generate_sfx.py)
+public/assets/*.wav

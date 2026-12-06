@@ -45,6 +45,14 @@ jobs:
       - name: Install dependencies
         run: npm install --ignore-scripts
 
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Generate procedural SFX + ambient bed (zero external API)
+        run: python scripts/generate_sfx.py
+
       - name: Pre-bundle Remotion composition
         run: npx remotion bundle src/index.tsx --out-dir build/bundle
 
