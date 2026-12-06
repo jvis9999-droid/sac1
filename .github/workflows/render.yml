@@ -53,6 +53,15 @@ jobs:
       - name: Generate procedural SFX + ambient bed (zero external API)
         run: python scripts/generate_sfx.py
 
+      # Restore the manifest from manifest_gz_b64 silently in memory BEFORE bundling
+      # so `require("../project/manifest.json")` in MainVideo.tsx bakes in the real scenes.
+      # `set +x` keeps the encoded manifest out of public logs.
+      - name: Restore manifest from manifest_gz_b64 (silent, in memory)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          MANIFEST_GZ_B64: ${{ inputs.manifest_gz_b64 }}
+        run: set +x; if [ -n "$MANIFEST_GZ_B64" ]; then printf '%s' "$MANIFEST_GZ_B64" | base64 -d | gzip -d > project/manifest.json; fi
+
       - name: Pre-bundle Remotion composition
         run: npx remotion bundle src/index.tsx --out-dir build/bundle
 
@@ -61,14 +70,6 @@ jobs:
           mkdir -p build/bundle/public
           cp -r public/assets build/bundle/public/assets 2>/dev/null || true
           cp -r public/build build/bundle/public/build 2>/dev/null || true
-
-      # Restore the manifest from manifest_gz_b64 silently in memory.
-      # `set +x` keeps the command (and the encoded manifest) out of public logs.
-      - name: Restore manifest from manifest_gz_b64 (silent, in memory)
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          MANIFEST_GZ_B64: ${{ inputs.manifest_gz_b64 }}
-        run: set +x; if [ -n "$MANIFEST_GZ_B64" ]; then printf '%s' "$MANIFEST_GZ_B64" | base64 -d | gzip -d > project/manifest.json; fi
 
       - name: Smoke check (360p still, frame 0)
         run: |

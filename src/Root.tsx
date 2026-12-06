@@ -44,6 +44,7 @@ export type Scene = {
 };
 
 type Manifest = {
+  totalSeconds?: number;
   totalFrames?: number;
   fps?: number;
   render_mode?: "draft" | "final";
@@ -55,17 +56,21 @@ type Manifest = {
 // match the authoritative manifest (zero blank frames, no hardcoded 1800).
 // `project/manifest.json` is gitignored and restored in CI from manifest_gz_b64,
 // so it exists at render time. Falls back to hardcoded defaults for local dev.
-let manifestTotalFrames = 1800;
+let manifestTotalSeconds = 60;
 let manifestFps = 30;
+let manifestTotalFramesOverride: number | undefined;
 try {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const manifest = require("../project/manifest.json") as Manifest;
-  if (manifest && typeof manifest.totalFrames === "number") manifestTotalFrames = manifest.totalFrames;
+  if (manifest && typeof manifest.totalSeconds === "number") manifestTotalSeconds = manifest.totalSeconds;
+  if (manifest && typeof manifest.totalFrames === "number") manifestTotalFramesOverride = manifest.totalFrames;
   if (manifest && typeof manifest.fps === "number") manifestFps = manifest.fps;
 } catch {
   // manifest.json unavailable (e.g. local dev without a restored manifest);
-  // keep the 1800-frame / 30fps fallback so bundle/still still work.
+  // keep the 60s / 30fps fallback so bundle/still still work.
 }
+
+const manifestTotalFrames = manifestTotalFramesOverride ?? manifestTotalSeconds * manifestFps;
 
 const Root = ({ theme: themeProp }: { theme?: Theme }) => {
   // Read render_mode / theme from CI input props (--props build/synced_manifest.json).
