@@ -345,27 +345,27 @@ const SceneContent = ({
       <svg
         width="1920"
         height="1080"
-        style={{ position: "absolute", inset: 0, zIndex: 40, pointerEvents: "none", display: "block" }}
+        style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", zIndex: 40, pointerEvents: "none", display: "block", margin: 0, padding: 0 }}
       >
         {/* Large lucide-react icon badges: size 80 inside comic-bordered circles */}
         {scene.icons?.map?.((name: string, i: number) => (
           <UniversalIconBadge key={`icon-${name}-${i}`} name={name} size={80} x={260 + i * 560} y={340} />
         ))}
-        {/* Angled price tag callout */}
+        {/* Angled price tag callout — top-left origin, safe inset so never clipped at left edge */}
         {scene.priceTag && (
           <PriceTagBadge
-            x={960}
-            y={880}
+            left={72}
+            top={56}
             text={scene.priceTag.text}
             color={scene.priceTag.color ?? "#FACC15"}
             rotate={scene.priceTag.rotate ?? -4}
           />
         )}
-        {/* Slamming rubber stamp */}
+        {/* Slamming rubber stamp — top-left origin, safe inset so never clipped at left edge */}
         {scene.stamp && (
           <RubberStamp
-            x={960}
-            y={470}
+            left={72}
+            top={56}
             text={scene.stamp.text}
             color={scene.stamp.color ?? "#EF4444"}
             rotate={scene.stamp.rotate ?? -6}

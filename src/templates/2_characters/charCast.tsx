@@ -294,7 +294,7 @@ export const crimson_hero_skin = {
   persona: "iron_man",
   expression: "hopeful",
   headGear: (
-    <g>
+    <g transform="translate(0, -24)">
       {/* Angular red/gold helmet visor */}
       <path
         d="M-30 -26 Q0 -44 30 -26 Q30 18 0 26 Q-30 18 -30 -26 Z"

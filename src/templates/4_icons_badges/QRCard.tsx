@@ -813,7 +813,7 @@ export const UniversalIconBadge = ({
   x = 960,
   y = 540,
   name = "Heart",
-  size = 76, // large bold icon
+  size = 112, // large bold icon badge (112px circle)
   color = "#FACC15",
   inkColor = INK,
   bgColor = "#FFFFFF",
@@ -836,8 +836,8 @@ export const UniversalIconBadge = ({
     >
       {style === "comic_circle" && (
         <>
-          {/* Outer comic circle (116px thick-bordered badge) */}
-          <circle cx={r} cy={r} r={r} fill={bgColor} stroke={inkColor} strokeWidth="6" />
+          {/* Outer comic circle (112px thick-bordered badge) */}
+          <circle cx={r} cy={r} r={r} fill={bgColor} stroke={inkColor} strokeWidth="4" />
           {/* Inner accent ring */}
           <circle cx={r} cy={r} r={r * 0.85} fill="none" stroke={color} strokeWidth="3" opacity="0.6" />
         </>
@@ -882,7 +882,7 @@ export const UniversalIconBadge = ({
       <Icon
         cx={r}
         cy={r}
-        size={size * 0.55}
+        size={size * 0.6}
         color={color}
         stroke={inkColor}
         strokeWidth={2}
@@ -896,6 +896,8 @@ export const UniversalIconBadge = ({
 export type PriceTagBadgeProps = {
   x?: number;
   y?: number;
+  left?: number; // top-left corner position (overrides center x/y)
+  top?: number; // top-left corner position (overrides center x/y)
   text: string; // e.g. "$40 TRILLION", "CLASSIFIED", "CRITICAL"
   size?: number;
   color?: string;
@@ -906,6 +908,8 @@ export type PriceTagBadgeProps = {
 export const PriceTagBadge = ({
   x = 960,
   y = 540,
+  left,
+  top,
   text = "$0",
   size = 200,
   color = "#FACC15",
@@ -916,11 +920,14 @@ export const PriceTagBadge = ({
   const t = currentFrame;
   const pop = badgePopIn(t);
   const r = size / 2;
+  const tx = left != null ? left : x - r;
+  const ty = top != null ? top : y - r;
+  const origin = left != null || top != null ? "top left" : "center center";
 
   return (
     <g
-      transform={`translate(${x - r}, ${y - r}) rotate(${rotate}deg) scale(${pop})`}
-      style={{ transformOrigin: "center center" }}
+      transform={`translate(${tx}, ${ty}) rotate(${rotate}deg) scale(${pop})`}
+      style={{ transformOrigin: origin }}
     >
       {/* Tag background (angled rectangle) */}
       <rect
@@ -961,6 +968,8 @@ export const PriceTagBadge = ({
 export type RubberStampProps = {
   x?: number;
   y?: number;
+  left?: number; // top-left corner position (overrides center x/y)
+  top?: number; // top-left corner position (overrides center x/y)
   text: string; // e.g. "DENIED", "EXPOSED", "TOP SECRET"
   size?: number;
   color?: string; // stamp ink color
@@ -979,6 +988,8 @@ const stampSlam = (t: number) => {
 export const RubberStamp = ({
   x = 960,
   y = 540,
+  left,
+  top,
   text = "STAMP",
   size = 260,
   color = "#EF4444",
@@ -990,11 +1001,14 @@ export const RubberStamp = ({
   const t = currentFrame;
   const pop = slam ? stampSlam(t) : badgePopIn(t);
   const r = size / 2;
+  const tx = left != null ? left : x - r;
+  const ty = top != null ? top : y - r;
+  const origin = left != null || top != null ? "top left" : "center center";
 
   return (
     <g
-      transform={`translate(${x - r}, ${y - r}) rotate(${rotate}deg) scale(${pop})`}
-      style={{ transformOrigin: "center center" }}
+      transform={`translate(${tx}, ${ty}) rotate(${rotate}deg) scale(${pop})`}
+      style={{ transformOrigin: origin }}
     >
       {/* Outer thick ink border */}
       <rect
