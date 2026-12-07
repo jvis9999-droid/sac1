@@ -502,7 +502,9 @@ const SceneContent = ({
             />
           </g>
         )}
-        {/* Angled price tag callout — Core Engine safe-margin badge (left: 48px, top: 48px, zero clipping) */}
+        {/* Angled price tag callout — Core Engine safe-margin badge (left: 48px, top: 48px, zero clipping).
+             Note: the CI 360p render uses --scale 0.3333333333333333 (exact 1/3) so the full 1920x1080
+             composition scales down into 640x360 instead of cropping the top-left corner. */}
         {scene.priceTag && (
           <SafePriceTagBadge
             text={scene.priceTag.text}
