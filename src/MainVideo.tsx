@@ -4,16 +4,29 @@ import type { Scene, Theme } from "./Root";
 import { StickmanRig } from "./templates/2_characters";
 import { doom_monarch_skin, crimson_hero_skin } from "./templates/2_characters/charCast";
 import { SceneBackdrops } from "./templates/1_backgrounds";
-import { cameraDriftStyle, sceneTransitionStyle, crashZoom, whipPan, screenShake, splitScreenVS } from "./templates/6_cameras_motion";
+import {
+  cameraDriftStyle,
+  sceneTransitionStyle,
+  crashZoom,
+  whipPan,
+  screenShake,
+  splitScreenVS,
+  tornPaperSplit,
+} from "./templates/6_cameras_motion";
 import QRCodeOverlay from "./QRCodeOverlay";
 import {
   UniversalIconBadge,
   SpeechThoughtBubble,
   VersusBadge,
+  StickyDateTag,
+  BullionStack,
+  BrassScale,
+  AnalogGauge,
+  QuoteCard,
 } from "./templates/4_icons_badges";
 import { SafePriceTagBadge, SafeRubberStamp, CoreTypewriter } from "../templates/core/engine";
 import { ThemeDepth } from "../templates/core/themes";
-import { StatCompareMeter } from "./templates/5_infographics_text";
+import { StatCompareMeter, BlackScreenTypewriter } from "./templates/5_infographics_text";
 
 const INK = "#111827";
 const PAPER = "#F5F0E6";
@@ -402,6 +415,52 @@ const SceneStage = ({
   const shot = scene.shot ?? "desk_wide";
   const isDarkScene = (scene.environment ?? "").includes("Space") || (scene.environment ?? "").includes("SciFi") || scene.lighting === "night" || scene.environment === "VehiclePOV";
 
+  // ---- blackscreen_typewriter: pure black screen + white handwritten typewriter ----
+  if (shot === "blackscreen_typewriter") {
+    const title = scene.sentence ?? scene.id;
+    const titleOpacity = Math.min(1, Math.max(0, t / 24));
+    const titleScale = 0.85 + 0.15 * Math.min(1, Math.max(0, t / 24));
+    return (
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: "#000000",
+          transform: `scale(${cameraStyle.zoom * scalePunch}) translate(${cameraStyle.panX + slideX}px, ${cameraStyle.panY}px)`,
+          transformOrigin: "center center",
+          zIndex: 10,
+          overflow: "hidden",
+        }}
+      >
+        <svg
+          width="1920"
+          height="1080"
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            opacity: titleOpacity,
+            transform: `scale(${titleScale})`,
+            transformOrigin: "center center",
+            zIndex: 20,
+            pointerEvents: "none",
+            display: "block",
+          }}
+        >
+          <BlackScreenTypewriter
+            x={120}
+            y={720}
+            text={title}
+            fontSize={56}
+            textColor="#FFFFFF"
+            width={1680}
+            lineHeight={64}
+          />
+        </svg>
+      </div>
+    );
+  }
+
   // ---- title_card: crisp high-contrast palette (never pure black) ----
   if (shot === "title_card") {
     const title = scene.sentence ?? scene.id;
@@ -448,6 +507,148 @@ const SceneStage = ({
             highlightColor="transparent"
             width={1680}
             lineHeight={64}
+          />
+        </svg>
+      </div>
+    );
+  }
+
+  // ---- torn_paper_split: 2-panel jagged torn-paper divider ----
+  if (shot === "torn_paper_split") {
+    const { panelStyles, tearStyles } = tornPaperSplit({
+      panelCount: 2,
+      width: 1920,
+      height: 1080,
+      gap: 24,
+      tearColor: "#18181B",
+      paperColor: "#FAF7F0",
+    });
+    const leftContent = scene.leftPanelContent ?? {};
+    const rightContent = scene.rightPanelContent ?? {};
+    return (
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          transform: `scale(${cameraStyle.zoom * scalePunch}) translate(${cameraStyle.panX + slideX}px, ${cameraStyle.panY}px)`,
+          transformOrigin: "center center",
+          zIndex: 10,
+          overflow: "hidden",
+        }}
+      >
+        {/* Left panel */}
+        <div style={{ ...panelStyles[0], zIndex: 5 }}>
+          {leftContent.component === "brass_scale" && (
+            <g transform="translate(200, 400)">
+              <BrassScale x={300} y={350} size={400} leftHeavy={true} />
+              {leftContent.label && (
+                <text
+                  x={300}
+                  y={700}
+                  fill="#18181B"
+                  fontSize={34}
+                  fontWeight="900"
+                  fontFamily="Georgia, serif"
+                  textAnchor="middle"
+                >
+                  {leftContent.label}
+                </text>
+              )}
+            </g>
+          )}
+        </div>
+        {/* Right panel */}
+        <div style={{ ...panelStyles[1], zIndex: 5 }}>
+          {rightContent.component === "analyst_chart" && (
+            <g transform="translate(1100, 300)">
+              <StickmanRig
+                persona="analyst"
+                pose="pointing"
+                expression="smug"
+                prop="card"
+                frame={currentFrame}
+                sceneStart={scene.startFrame}
+                chartPeakFrame={chartPeakFrame}
+                x={0}
+                y={0}
+                rigScale={0.9}
+                darkBg={false}
+              />
+              {rightContent.label && (
+                <text
+                  x={400}
+                  y={700}
+                  fill="#18181B"
+                  fontSize={30}
+                  fontWeight="900"
+                  fontFamily="Georgia, serif"
+                  textAnchor="middle"
+                >
+                  {rightContent.label}
+                </text>
+              )}
+            </g>
+          )}
+        </div>
+        {/* Torn paper divider */}
+        {tearStyles.map((ts, i) => (
+          <div key={i} style={ts} />
+        ))}
+      </div>
+    );
+  }
+
+  // ---- quote_card: dark slate card with gold accent text ----
+  if (shot === "quote_card") {
+    const quoteOpacity = Math.min(1, Math.max(0, t / 24));
+    const quoteScale = 0.9 + 0.1 * Math.min(1, Math.max(0, t / 24));
+    return (
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: "#1E2229",
+          transform: `scale(${quoteScale})`,
+          transformOrigin: "center center",
+          zIndex: 10,
+          overflow: "hidden",
+        }}
+      >
+        {/* Dim vault background hint */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "radial-gradient(circle at 50% 50%, rgba(250, 212, 59, 0.08) 0%, rgba(30, 34, 41, 1) 60%)",
+            pointerEvents: "none",
+            zIndex: 1,
+          }}
+        />
+        <svg
+          width="1920"
+          height="1080"
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            opacity: quoteOpacity,
+            transform: `scale(${quoteScale})`,
+            transformOrigin: "center center",
+            zIndex: 20,
+            pointerEvents: "none",
+            display: "block",
+          }}
+        >
+          <QuoteCard
+            x={960}
+            y={540}
+            width={1320}
+            height={420}
+            text={scene.sentence ?? scene.id}
+            style="slate"
+            textColor="#FFFFFF"
+            highlightColor="#FACC15"
+            fontSize={40}
           />
         </svg>
       </div>
@@ -780,6 +981,47 @@ const SceneContent = ({
             safeZone={{ left: 96, top: 48 }}
           />
         )}
+        {/* In-world financial props (zero floating digital UI badges): BullionStack, StickyDateTag, BrassScale, AnalogGauge */}
+        {scene.financialProps?.map((fp: any, i: number) => {
+          const gx = fp.x ?? 960;
+          const gy = fp.y ?? 540;
+          switch (fp.type) {
+            case "bullion":
+              return (
+                <g key={`fp-${i}`} transform={`translate(${gx - (fp.size ?? 200) / 2}, ${gy - (fp.size ?? 200) / 2}`}>
+                  <BullionStack x={gx} y={gy} label={fp.label} size={fp.size ?? 200} barCount={3} />
+                </g>
+              );
+            case "sticky_date":
+              return (
+                <g key={`fp-${i}`}>
+                  <StickyDateTag
+                    x={gx}
+                    y={gy}
+                    text={fp.label}
+                    size={fp.size ?? 220}
+                    height={64}
+                    rotate={fp.rotate ?? -2}
+                    fontSize={34}
+                  />
+                </g>
+              );
+            case "brass_scale":
+              return (
+                <g key={`fp-${i}`} transform={`translate(${gx - (fp.size ?? 300) / 2}, ${gy - (fp.size ?? 300) / 2}`}>
+                  <BrassScale x={gx} y={gy} size={fp.size ?? 300} leftHeavy={fp.leftHeavy ?? true} />
+                </g>
+              );
+            case "analog_gauge":
+              return (
+                <g key={`fp-${i}`} transform={`translate(${gx - (fp.size ?? 260) / 2}, ${gy - (fp.size ?? 260) / 2}`}>
+                  <AnalogGauge x={gx} y={gy} size={fp.size ?? 260} value={fp.value ?? 85} label={fp.label} />
+                </g>
+              );
+            default:
+              return null;
+          }
+        })}
       </svg>
     </Sequence>
   );

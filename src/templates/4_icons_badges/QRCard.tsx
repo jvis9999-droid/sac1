@@ -1390,3 +1390,244 @@ export const QuoteCard = ({
     </g>
   );
 };
+
+// ============================================================================
+// STICKY DATE TAG — Off-white rounded tag (#F5F1E6), 2px dark border, tilted -3° to +3°
+// Examples: "AUG 2026", "AGE 11", "$40T"
+// ============================================================================
+export type StickyDateTagProps = {
+  x?: number;
+  y?: number;
+  text: string;
+  size?: number;      // tag width
+  height?: number;    // tag height
+  rotate?: number;    // degrees, default random -3 to +3
+  fillColor?: string; // default #F5F1E6
+  outlineColor?: string; // default #18181B
+  textColor?: string; // default #18181B
+  fontSize?: number;
+};
+
+export const StickyDateTag = ({
+  x = 960,
+  y = 540,
+  text = "AUG 2026",
+  size = 160,
+  height = 56,
+  rotate,
+  fillColor = "#F5F1E6",
+  outlineColor = INK,
+  textColor = "#18181B",
+  fontSize = 28,
+}: StickyDateTagProps) => {
+  const currentFrame = typeof window !== "undefined" ? 0 : 0;
+  const r = rotate != null ? rotate : (Math.sin(currentFrame / 10) * 6 - 3); // -3 to +3
+  const rx = height * 0.5;
+
+  return (
+    <g transform={`translate(${x - size / 2}, ${y - height / 2}) rotate(${r}deg)`} style={{ transformOrigin: "center center" }}>
+      <rect
+        x="0"
+        y="0"
+        width={size}
+        height={height}
+        rx={rx}
+        fill={fillColor}
+        stroke={outlineColor}
+        strokeWidth="2"
+      />
+      <text
+        x={size / 2}
+        y={height / 2 + fontSize * 0.3}
+        fill={textColor}
+        fontSize={fontSize}
+        fontWeight="900"
+        fontFamily="Georgia, serif"
+        textAnchor="middle"
+        dominantBaseline="middle"
+      >
+        {text}
+      </text>
+    </g>
+  );
+};
+
+// ============================================================================
+// BULLION STACK — 3D-shaded red/gold bars (#C92A2A / #FFD43B) stamped with "$40T"
+// ============================================================================
+export type BullionStackProps = {
+  x?: number;
+  y?: number;
+  label?: string;       // e.g. "$40T"
+  size?: number;        // overall scale
+  barCount?: number;    // default 3
+};
+
+export const BullionStack = ({
+  x = 960,
+  y = 540,
+  label = "$40T",
+  size = 140,
+  barCount = 3,
+}: BullionStackProps) => {
+  const gx = x - size / 2;
+  const gy = y - size / 2;
+  const barH = size * 0.22;
+  const gap = size * 0.04;
+
+  return (
+    <g transform={`translate(${gx}, ${gy})`}>
+      {[0, 1, 2].slice(0, barCount).map((i) => (
+        <g key={i} transform={`translate(${i * gap}, ${i * gap})`}>
+          {/* 3D side shading */}
+          <path
+            d={`M${size} ${barH * 0.2} L${size * 1.06} ${barH * 0.2 + size * 0.08} L${size * 1.06} ${barH * 1.2 + size * 0.08} L${size} ${barH * 1.2} Z`}
+            fill="#8B1A1A"
+          />
+          {/* Main bar face */}
+          <rect
+            x="0"
+            y="0"
+            width={size}
+            height={barH}
+            rx={size * 0.06}
+            fill={i % 2 === 0 ? "#FFD43B" : "#C92A2A"}
+            stroke={INK}
+            strokeWidth="2"
+          />
+          {/* Top highlight */}
+          <rect x="2" y="2" width={size * 0.9} height={barH * 0.15} rx={size * 0.04} fill="#FFFFFF" opacity="0.3" />
+        </g>
+      ))}
+      {label && (
+        <text
+          x={size / 2}
+          y={size * 0.85}
+          fill="#18181B"
+          fontSize={size * 0.3}
+          fontWeight="900"
+          fontFamily="Georgia, serif"
+          textAnchor="middle"
+          dominantBaseline="middle"
+        >
+          {label}
+        </text>
+      )}
+    </g>
+  );
+};
+
+// ============================================================================
+// BRASS SCALE — Physical balance scales with brass fulcrum & pans
+// ============================================================================
+export type BrassScaleProps = {
+  x?: number;
+  y?: number;
+  size?: number;
+  leftHeavy?: boolean; // left pan tips down
+};
+
+export const BrassScale = ({
+  x = 960,
+  y = 540,
+  size = 140,
+  leftHeavy = true,
+}: BrassScaleProps) => {
+  const gx = x - size / 2;
+  const gy = y - size / 2;
+  const r = size * 0.4;
+  const cx = size / 2;
+  const cy = size * 0.55;
+
+  return (
+    <g transform={`translate(${gx}, ${gy})`}>
+      {/* Fulcrum post */}
+      <rect x={cx - size * 0.03} y={size * 0.1} width={size * 0.06} height={size * 0.45} fill="#8B4513" stroke={INK} strokeWidth="2" />
+      {/* Beam */}
+      <line x1={cx - r} y1={cy} x2={cx + r} y2={cy} stroke="#FBBF24" strokeWidth={size * 0.05} strokeLinecap="round" />
+      {/* Pivot */}
+      <circle cx={cx} cy={cy} r={size * 0.05} fill="#FBBF24" stroke={INK} strokeWidth="2" />
+      {/* Left pan */}
+      <rect x={cx - r - size * 0.15} y={cy + size * 0.05} width={size * 0.3} height={size * 0.08} fill="#FBBF24" stroke={INK} strokeWidth="2" />
+      <line x1={cx - r} y1={cy} x2={cx - r + size * 0.15} y2={cy + size * 0.15} stroke="#8B4513" strokeWidth={size * 0.03} />
+      {/* Right pan */}
+      <rect x={cx + r - size * 0.15} y={cy + (leftHeavy ? size * 0.05 : size * 0.15)} width={size * 0.3} height={size * 0.08} fill="#FBBF24" stroke={INK} strokeWidth="2" />
+      <line x1={cx + r} y1={cy} x2={cx + r - size * 0.15} y2={cy + (leftHeavy ? size * 0.15 : size * 0.05)} stroke="#8B4513" strokeWidth={size * 0.03} />
+    </g>
+  );
+};
+
+// ============================================================================
+// ANALOG GAUGE — Clock-face pressure gauge with red danger zone (75%+)
+// ============================================================================
+export type AnalogGaugeProps = {
+  x?: number;
+  y?: number;
+  size?: number;
+  value?: number; // 0-100
+  label?: string;
+};
+
+export const AnalogGauge = ({
+  x = 960,
+  y = 540,
+  size = 140,
+  value = 85,
+  label,
+}: AnalogGaugeProps) => {
+  const gx = x - size / 2;
+  const gy = y - size / 2;
+  const r = size * 0.42;
+  const cx = size / 2;
+  const cy = size * 0.62;
+  const dangerStart = (75 / 100) * 180; // degrees from left
+  const needleAngle = (value / 100) * 180;
+
+  return (
+    <g transform={`translate(${gx}, ${gy})`}>
+      {/* Outer ring */}
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke={INK} strokeWidth="3" />
+      {/* Red danger zone arc */}
+      <path
+        d={`M${cx - r * Math.cos((dangerStart * Math.PI) / 180)} ${cy - r * Math.sin((dangerStart * Math.PI) / 180)} A${r} ${r} 0 0 1 ${cx + r} ${cy}`}
+        fill="none"
+        stroke="#EF4444"
+        strokeWidth={size * 0.08}
+        strokeLinecap="round"
+      />
+      {/* Green safe zone arc */}
+      <path
+        d={`M${cx - r} ${cy} A${r} ${r} 0 0 1 ${cx - r * Math.cos((dangerStart * Math.PI) / 180)} ${cy - r * Math.sin((dangerStart * Math.PI) / 180)}`}
+        fill="none"
+        stroke="#10B981"
+        strokeWidth={size * 0.08}
+        strokeLinecap="round"
+      />
+      {/* Needle */}
+      <line
+        x1={cx}
+        y1={cy}
+        x2={cx + r * 0.8 * Math.cos((needleAngle * Math.PI) / 180)}
+        y2={cy - r * 0.8 * Math.sin((needleAngle * Math.PI) / 180)}
+        stroke={INK}
+        strokeWidth={size * 0.04}
+        strokeLinecap="round"
+      />
+      <circle cx={cx} cy={cy} r={size * 0.04} fill={INK} />
+      {label && (
+        <text
+          x={cx}
+          y={cy + r * 1.25}
+          fill="#18181B"
+          fontSize={size * 0.28}
+          fontWeight="900"
+          fontFamily="Georgia, serif"
+          textAnchor="middle"
+          dominantBaseline="middle"
+        >
+          {label}
+        </text>
+      )}
+    </g>
+  );
+};

@@ -3,7 +3,7 @@ import { useCurrentFrame } from "remotion";
 
 const INK = "#18181B";
 const INK_DARK = "#1A1A1A";    // 2.5px dark outline for pill torsos
-const SKIN = "#F1C9A5";        // warm peach head
+const SKIN = "#F3C69F";        // warm peach head (#F3C69F per blueprint)
 const HAIR_DARK = "#1E293B";
 const HAIR_SILVER = "#CBD5E1"; // silver for buffett/executives
 const HAIR_BROWN = "#92400E";  // brown hair
@@ -12,10 +12,11 @@ const NAVY = "#1E293B";
 const SHIRT = "#FFFFFF";
 const RED_TIE = "#DC2626";
 const SWEATER = "#475569";
+const UNCLE_SAM_BLUE = "#1E3A8A";
 const DARK_BG_STROKE = "#F8FAFC"; // crisp outer stroke on dark #0F172A
 
 export type StickmanRigProps = {
-  persona?: "default" | "buffett" | "dr_doom" | "iron_man" | "investor_suit" | "crowd";
+  persona?: "default" | "analyst" | "uncle_sam" | "citizen" | "buffett" | "dr_doom" | "iron_man" | "investor_suit" | "crowd";
   pose?: string;
   expression?: string;
   prop?: string;
@@ -250,6 +251,9 @@ const StickmanRig = ({
   let glasses = false;
   let skin = SKIN;
   if (persona === "buffett") { hairStyle = "silver"; glasses = true; }
+  if (persona === "analyst") { hairStyle = "brown"; glasses = true; }
+  if (persona === "uncle_sam") { hairStyle = "none"; } // top hat via headGear
+  if (persona === "citizen") { hairStyle = "brown"; }
   if (persona === "dr_doom") { hairStyle = "none"; }
   if (persona === "iron_man") { hairStyle = "none"; }
   if (persona === "investor_suit") { hairStyle = "brown"; }
@@ -324,8 +328,8 @@ const StickmanRig = ({
           stroke={INK_DARK}
           strokeWidth="2.5"
         />
-        {/* Suit jacket overlay (dark navy) for executive personas */}
-        {(persona === "buffett" || persona === "investor_suit") && (
+        {/* Suit jacket overlay (dark navy) for analyst & investor_suit & buffett */}
+        {(persona === "buffett" || persona === "investor_suit" || persona === "analyst") && (
           <rect
             x={torsoCx - torsoW / 2 + 8}
             y={torsoTop + 8}
@@ -337,8 +341,21 @@ const StickmanRig = ({
             strokeWidth="2.5"
           />
         )}
-        {/* Sweater overlay */}
-        {persona === "default" && (
+        {/* Uncle Sam blue tailcoat */}
+        {persona === "uncle_sam" && (
+          <rect
+            x={torsoCx - torsoW / 2 + 8}
+            y={torsoTop + 8}
+            width={torsoW - 16}
+            height={torsoH - 16}
+            rx={torsoRx - 8}
+            fill={UNCLE_SAM_BLUE}
+            stroke={INK_DARK}
+            strokeWidth="2.5"
+          />
+        )}
+        {/* Sweater overlay for citizen & default */}
+        {(persona === "default" || persona === "citizen") && (
           <rect
             x={torsoCx - torsoW / 2 + 8}
             y={torsoTop + 8}
@@ -350,8 +367,8 @@ const StickmanRig = ({
             strokeWidth="2.5"
           />
         )}
-        {/* Red tie */}
-        {(persona === "buffett" || persona === "investor_suit") && (
+        {/* Red tie for analyst & investor_suit & buffett */}
+        {(persona === "buffett" || persona === "investor_suit" || persona === "analyst") && (
           <path
             d={`M${torsoCx} ${torsoTop + 18} L${torsoCx - 8} ${torsoTop + 56} L${torsoCx} ${torsoTop + 80} L${torsoCx + 8} ${torsoTop + 56} Z`}
             fill={RED_TIE}
@@ -417,12 +434,46 @@ const StickmanRig = ({
         )}
         <circle cx={headCx} cy={headCy} r={headR} fill={skin} stroke={INK} strokeWidth="4" />
 
-        {/* Ears */}
-        <circle cx={headCx - headR} cy={headCy} r="12" fill={skin} stroke={INK} strokeWidth="3" />
-        <circle cx={headCx + headR} cy={headCy} r="12" fill={skin} stroke={INK} strokeWidth="3" />
+        {/* C-shaped ears (outer arc only) */}
+        <path
+          d={`M${headCx - headR - 4} ${headCy - 8} A12 12 0 0 1 ${headCx - headR - 4} ${headCy + 8}`}
+          fill="none"
+          stroke={INK}
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+        <path
+          d={`M${headCx + headR + 4} ${headCy - 8} A12 12 0 0 0 ${headCx + headR + 4} ${headCy + 8}`}
+          fill="none"
+          stroke={INK}
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
 
         {/* Hair cap */}
         {hairStyle !== "none" && hairCap(hairStyle, headCx, headCy - 6)}
+
+        {/* Uncle Sam top hat */}
+        {persona === "uncle_sam" && (
+          <g transform={`translate(${headCx - 30}, ${headCy - headR - 40})`}>
+            <rect x="0" y="0" width="60" height="34" fill={INK} />
+            <rect x="-8" y="32" width="76" height="12" fill={INK} />
+            {/* Gold band */}
+            <rect x="0" y="28" width="60" height="6" fill="#FBBF24" />
+            {/* Stars */}
+            <text x="14" y="36" fontSize="10" fill="#FBBF24" fontWeight="bold" textAnchor="middle">★</text>
+            <text x="30" y="36" fontSize="10" fill="#FBBF24" fontWeight="bold" textAnchor="middle">★</text>
+            <text x="46" y="36" fontSize="10" fill="#FBBF24" fontWeight="bold" textAnchor="middle">★</text>
+          </g>
+        )}
+        {/* Analyst round glasses */}
+        {persona === "analyst" && glasses && (
+          <g transform={`translate(${headCx - 44}, ${headCy - 44})`}>
+            <circle cx="22" cy="8" r="14" fill="none" stroke={INK} strokeWidth="3" />
+            <circle cx="42" cy="8" r="14" fill="none" stroke={INK} strokeWidth="3" />
+            <rect x="26" y="2" width="16" height="4" fill={INK} />
+          </g>
+        )}
 
         {/* Skin slot: headGear (helmet, hood, crown, etc.) centered on the head (cx, cy) */}
         {headGear && (
@@ -460,6 +511,13 @@ const StickmanRig = ({
 
         {/* Mouth */}
         {mouthShape(expression, headCx, headCy + 32, talking)}
+
+        {/* Uncle Sam goatee */}
+        {persona === "uncle_sam" && (
+          <g transform={`translate(${headCx - 8}, ${headCy + 40})`}>
+            <path d="M0 0 Q4 -6 8 0 T16 0" fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" />
+          </g>
+        )}
 
         {/* Sweat drop for stressed */}
         {expression === "stressed" && (

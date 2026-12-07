@@ -13,6 +13,10 @@ export {
   DateLabelTag,
   FinancialMetaphor,
   QuoteCard,
+  StickyDateTag,
+  BullionStack,
+  BrassScale,
+  AnalogGauge,
 } from "./QRCard";
 export type {
   SpeechThoughtBubbleProps,
@@ -25,4 +29,8 @@ export type {
   DateLabelTagProps,
   FinancialMetaphorProps,
   QuoteCardProps,
+  StickyDateTagProps,
+  BullionStackProps,
+  BrassScaleProps,
+  AnalogGaugeProps,
 } from "./QRCard";
