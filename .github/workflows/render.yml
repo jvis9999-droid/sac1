@@ -58,7 +58,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
-          import json, subprocess, os, base64, gzip, io
+          import json, os, base64, gzip, traceback, asyncio
           from pathlib import Path
 
           ROOT = Path(".")
@@ -78,26 +78,39 @@ jobs:
           scenes = manifest.get("scenes", [])
           print(f"[voiceover] Generating audio for {len(scenes)} scenes")
 
-          # Generate per-scene neural voiceover via edge-tts (Python API)
-          import asyncio, traceback
-          import edge_tts
+          edge_tts = None
+          try:
+              import edge_tts as _edge_tts
+              edge_tts = _edge_tts
+              print(f"[voiceover] edge_tts imported OK")
+          except Exception as e:
+              print(f"[voiceover] WARNING: cannot import edge_tts: {e}")
+              traceback.print_exc()
 
-          async def generate_voiceover(text, voice, out_path):
-              communicate = edge_tts.Communicate(text, voice)
-              await communicate.save(str(out_path))
+          async def generate_all():
+              if not edge_tts:
+                  return
+              for i, scene in enumerate(scenes, start=1):
+                  narration = scene.get("narration") or scene.get("sentence", "")
+                  out_mp3 = sfx_dir / f"vo_scene_{i}.mp3"
+                  print(f"[voiceover] Scene {i}: {narration[:60]}...")
+                  try:
+                      communicate = edge_tts.Communicate(narration, "en-US-ChristopherNeural")
+                      await communicate.save(str(out_mp3))
+                      print(f"[voiceover] Wrote {out_mp3} ({out_mp3.stat().st_size} bytes)")
+                  except Exception as e:
+                      print(f"[voiceover] ERROR on scene {i}: {e}")
+                      traceback.print_exc()
+                      out_mp3.write_bytes(b"")
 
-          for i, scene in enumerate(scenes, start=1):
-              narration = scene.get("narration") or scene.get("sentence", "")
-              out_mp3 = sfx_dir / f"vo_scene_{i}.mp3"
-              print(f"[voiceover] Scene {i}: {narration[:60]}...")
-              try:
-                  asyncio.run(generate_voiceover(narration, "en-US-ChristopherNeural", out_mp3))
-                  print(f"[voiceover] Wrote {out_mp3} ({out_mp3.stat().st_size} bytes)")
-              except Exception as e:
-                  print(f"[voiceover] ERROR on scene {i}: {e}")
-                  traceback.print_exc()
-                  out_mp3.write_bytes(b"")
-                  print(f"[voiceover] Wrote empty fallback {out_mp3}")
+          try:
+              asyncio.run(generate_all())
+          except Exception as e:
+              print(f"[voiceover] FATAL asyncio error: {e}")
+              traceback.print_exc()
+              # Write silent fallbacks for all scenes
+              for i in range(1, len(scenes) + 1):
+                  (sfx_dir / f"vo_scene_{i}.mp3").write_bytes(b"")
 
           # Generate crisp <0.3s pop.wav and whoosh.wav SFX (no long tones)
           def write_wav(path, samples):
