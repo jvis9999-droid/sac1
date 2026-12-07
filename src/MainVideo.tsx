@@ -225,6 +225,15 @@ const DenseSceneProps = ({
         <path d={`M1120 300 Q1300 ${340 + 60 * barGrow} 1450 ${380 + 40 * barGrow} T1700 ${420 + 20 * barGrow}`} fill="none" stroke="#EF4444" strokeWidth="5" strokeDasharray={`180 ${180 * (1 - barGrow)}`} opacity={0.9} />
         {/* Screen title */}
         <text x="1410" y="150" fontSize="30" fill="#FFFFFF" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle">DEBT CURVE</text>
+        {/* RATES 7% gauge on wall to the left of DEBT CURVE (no z-index overlap) */}
+        <g transform="translate(750, 200)">
+          <circle cx="0" cy="0" r="100" fill="#0B0C10" stroke={INK} strokeWidth="4" />
+          <circle cx="0" cy="0" r="90" fill="#1E293B" />
+          <text x="0" y="-70" fontSize="22" fill="#FACC15" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle">RATES</text>
+          <text x="0" y="-40" fontSize="36" fill="#FFFFFF" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle">7%</text>
+          <path d="M-70 0 Q0 -70 70 0" fill="none" stroke="#EF4444" strokeWidth="4" strokeLinecap="round" />
+          <path d="M0 0 L0 -60" stroke="#FACC15" strokeWidth="3" strokeLinecap="round" />
+        </g>
         {/* Floating dollar bills across boardroom */}
         {floatingBills}
         {/* Stacked coins bottom-left */}
@@ -448,13 +457,13 @@ const SceneStage = ({
           }}
         >
           <BlackScreenTypewriter
-            x={120}
-            y={720}
+            x={960}
+            y={540}
             text={title}
-            fontSize={56}
+            fontSize={42}
             textColor="#FFFFFF"
-            width={1680}
-            lineHeight={64}
+            width={1920}
+            lineHeight={56}
           />
         </svg>
       </div>
@@ -539,14 +548,14 @@ const SceneStage = ({
         {/* Left panel */}
         <div style={{ ...panelStyles[0], zIndex: 5 }}>
           {leftContent.component === "brass_scale" && (
-            <g transform="translate(200, 400)">
-              <BrassScale x={300} y={350} size={400} leftHeavy={true} />
+            <g transform="translate(240, 320)">
+              <BrassScale x={240} y={260} size={420} leftHeavy={true} />
               {leftContent.label && (
                 <text
-                  x={300}
-                  y={700}
+                  x={450}
+                  y={640}
                   fill="#18181B"
-                  fontSize={34}
+                  fontSize={28}
                   fontWeight="900"
                   fontFamily="Georgia, serif"
                   textAnchor="middle"
@@ -579,7 +588,7 @@ const SceneStage = ({
                   x={400}
                   y={700}
                   fill="#18181B"
-                  fontSize={30}
+                  fontSize={28}
                   fontWeight="900"
                   fontFamily="Georgia, serif"
                   textAnchor="middle"
@@ -648,7 +657,7 @@ const SceneStage = ({
             style="slate"
             textColor="#FFFFFF"
             highlightColor="#FACC15"
-            fontSize={40}
+            fontSize={36}
           />
         </svg>
       </div>
@@ -745,7 +754,7 @@ const SceneStage = ({
                 prop: scene.prop,
                 anchor: "center",
                 x: shot === "close_up" ? 960 : scene.environment === "office_desk" ? 260 : 220,
-                y: shot === "close_up" ? 470 : scene.environment === "office_desk" ? 320 : 470,
+                y: shot === "close_up" ? 470 : scene.environment === "office_desk" ? 420 : 470,
                 rigScale: shot === "close_up" ? 1.65 : 1,
                 darkBg: scene.template === "qr_midroll" || scene.template === "qr_endcard",
                 zIndex: scene.environment === "office_desk" ? 5 : 15,

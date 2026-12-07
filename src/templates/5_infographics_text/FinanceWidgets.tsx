@@ -313,6 +313,7 @@ export const BlackScreenTypewriter = ({
         fontWeight="800"
         fontStyle="italic"
         fontFamily="Georgia, serif"
+        textAnchor="middle"
       >
         {visibleText}{cursorBlink}
       </text>

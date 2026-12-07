@@ -1,508 +1,176 @@
 {
   "render_mode": "draft",
-  "build_id": 44,
-  "episode_id": "paper-billions-electric-pink",
+  "build_id": 49,
+  "episode_id": "test-sample-debt-18s",
   "width": 1920,
   "height": 1080,
   "fps": 30,
-  "target_duration_sec": 60,
-  "totalFrames": 1800,
-  "defaultVoice": "en-US-ChristopherNeural",
-  "defaultCharacterVoice": "en-US-ChristopherNeural",
+  "target_duration_sec": 18,
+  "totalFrames": 280,
+  "defaultVoice": "en-US-AndrewMultilingualNeural",
+  "defaultCharacterVoice": "en-US-AndrewMultilingualNeural",
   "theme": {
-    "paperTint": "#F5F0E6",
+    "paperTint": "#FAF7F0",
     "accentPrimary": "#10B981",
     "accentDanger": "#EF4444",
-    "accentHighlight": "#FF2E93",
+    "accentHighlight": "#FBBF24",
     "bgProp": "none"
   },
   "scenes": [
     {
-      "id": "scene-1",
-      "sentence": "Forty trillion dollars. And nobody knows where it went.",
-      "narration": "Forty trillion dollars. And nobody knows where it went.",
-      "audioFile": "public/assets/scene-1.wav",
+      "id": "test-1",
+      "sentence": "America owes more than forty trillion dollars.",
+      "narration": "America owes more than forty trillion dollars.",
+      "audioFile": "public/assets/vo_scene_1.mp3",
       "startFrame": 0,
-      "durationInFrames": 180,
-      "chartPeakFrame": 90,
-      "template": "stickman_scene",
-      "shot": "title_card",
-      "camera": "drift",
-      "persona": "default",
-      "stickmanPose": "pointing",
-      "expression": "shocked",
-      "prop": "briefcase",
-      "environment": "SpaceAndCosmos",
-      "variant": "multiverse_rift",
-      "lighting": "night",
-      "sfx": "whoosh",
-      "voice": "en-US-AndrewMultilingualNeural",
-      "pattern_interrupt": "character_callout",
-      "background": "SpaceAndCosmos",
-      "character": "default",
-      "pose": "pointing",
-      "icons": [
-        "DollarSign",
-        "Download"
-      ],
-      "priceTag": {
-        "text": "$40 TRILLION",
-        "color": "#FF2E93",
-        "rotate": -4
-      },
-      "stamp": null,
-      "visual_prompt": "Deep space multiverse rift with glowing Paper Billions aesthetic, warm paper #F5F0E6 tint, crisp comic ink outlines, flat vector cartoon style, no text",
-      "theme": {
-        "paperTint": "#16213E",
-        "envProp": "none",
-        "vignetteStrength": 0.5,
-        "dotGridOpacity": 0.12
-      }
-    },
-    {
-      "id": "scene-2",
-      "sentence": "Debt's climbing. Right there in the boardroom.",
-      "narration": "Debt's climbing. Right there in the boardroom.",
-      "audioFile": "public/assets/scene-2.wav",
-      "startFrame": 180,
-      "durationInFrames": 180,
-      "chartPeakFrame": 90,
+      "durationInFrames": 60,
+      "chartPeakFrame": 30,
       "template": "stickman_scene",
       "shot": "desk_wide",
       "camera": "drift",
-      "persona": "investor_suit",
-      "stickmanPose": "pointing",
+      "persona": "uncle_sam",
+      "stickmanPose": "presenting",
       "expression": "smug",
-      "prop": "card",
-      "environment": "EpicAndOfficialInterior",
-      "variant": "boardroom",
-      "bgTheme": "boardroom",
+      "prop": "briefcase",
+      "environment": "vault",
+      "lighting": "day",
+      "sfx": "whoosh",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "pattern_interrupt": "character_callout",
+      "characters": [
+        {
+          "persona": "uncle_sam",
+          "pose": "presenting",
+          "expression": "smug",
+          "anchor": "left",
+          "x": 400,
+          "y": 400,
+          "rigScale": 1,
+          "darkBg": false
+        }
+      ],
+      "financialProps": [
+        { "type": "bullion", "x": 680, "y": 740, "size": 340, "label": "$40T" },
+        { "type": "sticky_date", "x": 1450, "y": 740, "size": 260, "height": 70, "rotate": -2, "label": "AUG 2026", "fontSize": 36 }
+      ]
+    },
+    {
+      "id": "test-2",
+      "sentence": "And nobody plans to pay it back.",
+      "narration": "And nobody plans to pay it back.",
+      "audioFile": "public/assets/vo_scene_2.mp3",
+      "startFrame": 60,
+      "durationInFrames": 37,
+      "chartPeakFrame": 18,
+      "template": "stickman_scene",
+      "shot": "blackscreen_typewriter",
+      "camera": "drift",
+      "persona": "default",
+      "stickmanPose": "default",
+      "expression": "neutral",
+      "prop": "none",
+      "environment": "office_desk",
       "lighting": "day",
       "sfx": "pop",
       "voice": "en-US-AndrewMultilingualNeural",
-      "pattern_interrupt": "chart_focus",
-      "background": "boardroom",
-      "character": "investor_suit",
-      "pose": "pointing",
-      "icons": [
-        "Landmark",
-        "AlertTriangle",
-        "DollarSign"
-      ],
-      "priceTag": {
-        "text": "$40 TRILLION",
-        "color": "#FF2E93",
-        "rotate": -4
-      },
-      "stamp": null,
-      "visual_prompt": "Boardroom with framed charts and bookshelves, investor in suit pointing at rising debt chart, warm paper aesthetic, crisp ink outlines",
-      "theme": {
-        "paperTint": "#F5F2EB",
-        "envProp": "desk",
-        "vignetteStrength": 0.25,
-        "dotGridOpacity": 0.12
-      }
+      "pattern_interrupt": "character_callout"
     },
     {
-      "id": "scene-3",
-      "sentence": "Print money. Borrow more. Inflate everything. That's the system.",
-      "narration": "Print money. Borrow more. Inflate everything. That's the system.",
-      "audioFile": "public/assets/scene-3.wav",
-      "startFrame": 360,
-      "durationInFrames": 180,
-      "chartPeakFrame": 90,
+      "id": "test-3",
+      "sentence": "Interest alone now costs more than the entire US military.",
+      "narration": "Interest alone now costs more than the entire US military.",
+      "audioFile": "public/assets/vo_scene_3.mp3",
+      "startFrame": 97,
+      "durationInFrames": 105,
+      "chartPeakFrame": 37,
       "template": "stickman_scene",
-      "shot": "desk_wide",
-      "camera": "whipan",
-      "persona": "default",
-      "stickmanPose": "swiping",
-      "expression": "shocked",
-      "prop": "warning",
-      "environment": "HighTechLab",
-      "variant": "secret_lab",
-      "lighting": "night",
-      "sfx": "ding",
-      "voice": "en-US-AndrewMultilingualNeural",
-      "pattern_interrupt": "chart_focus",
-      "background": "HighTechLab",
-      "character": "default",
-      "pose": "swiping",
-      "icons": [
-        "DollarSign",
-        "CreditCard",
-        "Zap"
-      ],
-      "priceTag": null,
-      "stamp": null,
-      "visual_prompt": "High-tech lab with glowing conduits and monitors, print borrow inflate money icons, warm paper aesthetic",
-      "theme": {
-        "paperTint": "#16213E",
-        "envProp": "wall_monitors",
-        "vignetteStrength": 0.5,
-        "dotGridOpacity": 0.12
-      }
-    },
-    {
-      "id": "scene-4",
-      "sentence": "Top secret lab. Crimson hero at the console. Of course.",
-      "narration": "Top secret lab. Crimson hero at the console. Of course.",
-      "audioFile": "public/assets/scene-4.wav",
-      "startFrame": 540,
-      "durationInFrames": 180,
-      "chartPeakFrame": 90,
-      "template": "stickman_scene",
-      "shot": "close_up",
-      "camera": "crashzoom",
-      "persona": "iron_man",
-      "stickmanPose": "calculating",
-      "expression": "hopeful",
-      "prop": "card",
-      "environment": "SciFiAndLabInterior",
-      "variant": "secret_lab",
-      "lighting": "night",
-      "sfx": "whoosh",
-      "voice": "en-US-AndrewMultilingualNeural",
-      "pattern_interrupt": "character_callout",
-      "background": "secret_lab",
-      "character": "crimson_hero",
-      "pose": "calculating",
-      "icons": [
-        "Cpu",
-        "ShieldAlert"
-      ],
-      "priceTag": null,
-      "stamp": {
-        "text": "TOP SECRET",
-        "color": "#EF4444"
-      },
-      "visual_prompt": "Secret lab with glowing console and animated waveforms, crimson hero beside console, warm paper aesthetic",
-      "theme": {
-        "paperTint": "#16213E",
-        "envProp": "wall_monitors",
-        "vignetteStrength": 0.5,
-        "dotGridOpacity": 0.12
-      }
-    },
-    {
-      "id": "scene-5",
-      "sentence": "Where did the money go? The crowd's shocked. I'm not.",
-      "narration": "Where did the money go? The crowd's shocked. I'm not.",
-      "audioFile": "public/assets/scene-5.wav",
-      "startFrame": 720,
-      "durationInFrames": 180,
-      "chartPeakFrame": 90,
-      "template": "stickman_scene",
-      "shot": "desk_wide",
-      "camera": "drift",
-      "persona": "default",
-      "stickmanPose": "swiping",
-      "expression": "shocked",
-      "prop": "warning",
-      "environment": "CityStreet",
-      "variant": "city_street",
-      "lighting": "night",
-      "sfx": "thud",
-      "voice": "en-US-AndrewMultilingualNeural",
-      "pattern_interrupt": "dialogue_banter",
-      "background": "CityStreet",
-      "character": "default",
-      "pose": "swiping",
-      "icons": [
-        "AlertTriangle",
-        "DollarSign"
-      ],
-      "priceTag": null,
-      "stamp": null,
-      "bubble": {
-        "text": "WHERE DID IT GO?",
-        "type": "thought",
-        "x": 1100,
-        "y": 200,
-        "tailDirection": "down"
-      },
-      "characters": [
-        {
-          "persona": "default",
-          "pose": "swiping",
-          "expression": "shocked",
-          "anchor": "center",
-          "x": 500,
-          "y": 430,
-          "rigScale": 1,
-          "darkBg": true
-        }
-      ],
-      "crowd": {
-        "count": 5,
-        "reaction": "shocked"
-      },
-      "visual_prompt": "City street at night, layered skyline with lit windows, shocked crowd on sidewalk, warm paper aesthetic, crisp comic ink",
-      "theme": {
-        "paperTint": "#16213E",
-        "envProp": "city_silhouette",
-        "vignetteStrength": 0.5,
-        "dotGridOpacity": 0.12
-      }
-    },
-    {
-      "id": "scene-6",
-      "sentence": "The clock's ticking. Your purchasing power's disappearing.",
-      "narration": "The clock's ticking. Your purchasing power's disappearing.",
-      "audioFile": "public/assets/scene-6.wav",
-      "startFrame": 900,
-      "durationInFrames": 180,
-      "chartPeakFrame": 90,
-      "template": "stickman_scene",
-      "shot": "close_up",
-      "camera": "whipan",
-      "persona": "default",
-      "stickmanPose": "pointing",
-      "expression": "worried",
-      "prop": "card",
-      "environment": "VehiclePOV",
-      "variant": "car_interior_pov",
-      "lighting": "night",
-      "sfx": "whoosh",
-      "voice": "en-US-AndrewMultilingualNeural",
-      "pattern_interrupt": "character_callout",
-      "background": "VehiclePOV",
-      "character": "default",
-      "pose": "pointing",
-      "icons": [
-        "Clock",
-        "AlertTriangle"
-      ],
-      "priceTag": {
-        "text": "TICKING CLOCK",
-        "color": "#FF2E93",
-        "rotate": -4
-      },
-      "stamp": null,
-      "visual_prompt": "Car interior POV driving at night, dashboard with ticking clock, warning light on, warm paper aesthetic",
-      "theme": {
-        "paperTint": "#16213E",
-        "envProp": "none",
-        "vignetteStrength": 0.5,
-        "dotGridOpacity": 0.12
-      }
-    },
-    {
-      "id": "scene-7",
-      "sentence": "Villain on the throne. Green aura. Classic story.",
-      "narration": "Villain on the throne. Green aura. Classic story.",
-      "audioFile": "public/assets/scene-7.wav",
-      "startFrame": 1080,
-      "durationInFrames": 180,
-      "chartPeakFrame": 90,
-      "template": "stickman_scene",
-      "shot": "close_up",
-      "camera": "crashzoom",
-      "persona": "dr_doom",
-      "stickmanPose": "calculating",
-      "expression": "smug",
-      "prop": "briefcase",
-      "environment": "EverydayRoom",
-      "variant": "interrogation_room",
-      "lighting": "day",
-      "sfx": "ding",
-      "voice": "en-US-AndrewMultilingualNeural",
-      "pattern_interrupt": "character_callout",
-      "background": "interrogation_room",
-      "character": "doom_monarch",
-      "pose": "calculating",
-      "icons": [
-        "Crown",
-        "Eye"
-      ],
-      "priceTag": null,
-      "stamp": null,
-      "characters": [
-        {
-          "persona": "dr_doom",
-          "pose": "calculating",
-          "expression": "smug",
-          "anchor": "center",
-          "x": 960,
-          "y": 430,
-          "rigScale": 1,
-          "darkBg": false,
-          "skin": "doom_monarch",
-          "handAura": {
-            "color": "#15803D",
-            "glowSize": 30,
-            "pulse": true
-          }
-        }
-      ],
-      "props": [
-        "throne",
-        "floatingScroll"
-      ],
-      "handAura": {
-        "color": "#15803D",
-        "glowSize": 30,
-        "pulse": true
-      },
-      "visual_prompt": "Interrogation room, doom monarch with emerald hood and mask, green hand aura, floating scroll, warm paper aesthetic",
-      "theme": {
-        "paperTint": "#F5F2EB",
-        "envProp": "none",
-        "vignetteStrength": 0.25,
-        "dotGridOpacity": 0.12
-      }
-    },
-    {
-      "id": "scene-8",
-      "sentence": "Interrogation room. Truth comes out. Eventually.",
-      "narration": "Interrogation room. Truth comes out. Eventually.",
-      "audioFile": "public/assets/scene-8.wav",
-      "startFrame": 1260,
-      "durationInFrames": 180,
-      "chartPeakFrame": 90,
-      "template": "stickman_scene",
-      "shot": "desk_wide",
-      "camera": "drift",
-      "persona": "default",
-      "stickmanPose": "pointing",
-      "expression": "stressed",
-      "prop": "magnifier",
-      "environment": "WorldMap",
-      "lighting": "day",
-      "sfx": "thud",
-      "voice": "en-US-AndrewMultilingualNeural",
-      "pattern_interrupt": "character_callout",
-      "background": "WorldMap",
-      "character": "default",
-      "pose": "pointing",
-      "icons": [
-        "Globe",
-        "MapPin"
-      ],
-      "priceTag": null,
-      "stamp": {
-        "text": "EXPOSED",
-        "color": "#DC2626"
-      },
-      "visual_prompt": "World map with animated pins and glowing routes, exposed stamp, warm paper aesthetic",
-      "theme": {
-        "paperTint": "#F5F2EB",
-        "envProp": "map_silhouette",
-        "vignetteStrength": 0.25,
-        "dotGridOpacity": 0.12
-      }
-    },
-    {
-      "id": "scene-9",
-      "sentence": "Doom Monarch versus Crimson Hero. Who wins? Probably nobody.",
-      "narration": "Doom Monarch versus Crimson Hero. Who wins? Probably nobody.",
-      "audioFile": "public/assets/scene-9.wav",
-      "startFrame": 1440,
-      "durationInFrames": 180,
-      "chartPeakFrame": 90,
-      "template": "stickman_scene",
-      "shot": "split_comparison",
+      "shot": "torn_paper_split",
       "camera": "split",
-      "panelCount": 2,
-      "persona": "dr_doom",
-      "stickmanPose": "calculating",
+      "persona": "analyst",
+      "stickmanPose": "pointing",
       "expression": "smug",
-      "prop": "briefcase",
+      "prop": "card",
       "environment": "split_comparison",
       "lighting": "day",
       "sfx": "ding",
       "voice": "en-US-AndrewMultilingualNeural",
       "pattern_interrupt": "split_comparison",
-      "background": "SplitScreenVS",
-      "character": "doom_monarch",
-      "pose": "calculating",
-      "icons": [],
-      "priceTag": null,
-      "stamp": null,
-      "versus": {
-        "text": "VS"
+      "leftPanelContent": {
+        "component": "brass_scale",
+        "label": "$1.05T INTEREST  vs  MILITARY $965B"
       },
-      "statCompare": {
-        "leftLabel": "DOOM",
-        "rightLabel": "HERO",
-        "leftValue": 85,
-        "rightValue": 75,
-        "leftColor": "#15803D",
-        "rightColor": "#DC2626"
-      },
-      "characters": [
-        {
-          "persona": "dr_doom",
-          "pose": "calculating",
-          "expression": "smug",
-          "anchor": "left",
-          "x": 400,
-          "y": 430,
-          "rigScale": 1,
-          "darkBg": true,
-          "skin": "doom_monarch"
-        },
-        {
-          "persona": "iron_man",
-          "pose": "calculating",
-          "expression": "hopeful",
-          "anchor": "right",
-          "x": 1400,
-          "y": 430,
-          "rigScale": 1,
-          "darkBg": true,
-          "skin": "crimson_hero"
-        }
-      ],
-      "visual_prompt": "Split screen versus doom monarch vs crimson hero with bold VS badge and stat compare meter, warm paper aesthetic",
-      "theme": {
-        "paperTint": "#FAF7F0",
-        "envProp": "none",
-        "vignetteStrength": 0.3,
-        "dotGridOpacity": 0.12
+      "rightPanelContent": {
+        "component": "analyst_chart",
+        "label": "Analyst: interest exceeds defense"
       }
     },
     {
-      "id": "scene-10",
-      "sentence": "Subscribe for Part 2. Or don't. Your choice.",
-      "narration": "Subscribe for Part 2. Or don't. Your choice.",
-      "audioFile": "public/assets/scene-10.wav",
-      "startFrame": 1620,
-      "durationInFrames": 180,
-      "chartPeakFrame": 90,
+      "id": "test-4",
+      "sentence": "And that rate spike lands straight on your monthly bills.",
+      "narration": "And that rate spike lands straight on your monthly bills.",
+      "audioFile": "public/assets/vo_scene_4.mp3",
+      "startFrame": 172,
+      "durationInFrames": 60,
+      "chartPeakFrame": 30,
       "template": "stickman_scene",
       "shot": "desk_wide",
       "camera": "drift",
-      "persona": "investor_suit",
-      "stickmanPose": "presenting",
-      "expression": "hopeful",
-      "prop": "briefcase",
-      "environment": "wall_street",
+      "persona": "default",
+      "stickmanPose": "pointing",
+      "expression": "worried",
+      "prop": "warning",
+      "environment": "office_desk",
       "lighting": "day",
-      "sfx": "pop",
+      "sfx": "thud",
       "voice": "en-US-AndrewMultilingualNeural",
-      "pattern_interrupt": "character_callout",
-      "background": "wall_street",
-      "character": "investor_suit",
-      "pose": "presenting",
-      "icons": [
-        "DollarSign",
-        "Send",
-        "Zap"
+      "pattern_interrupt": "dialogue_banter",
+      "characters": [
+        {
+          "persona": "citizen",
+          "pose": "swiping",
+          "expression": "shocked",
+          "anchor": "left",
+          "x": 500,
+          "y": 400,
+          "rigScale": 1,
+          "darkBg": false
+        },
+        {
+          "persona": "analyst",
+          "pose": "pointing",
+          "expression": "smug",
+          "anchor": "right",
+          "x": 1300,
+          "y": 400,
+          "rigScale": 1,
+          "darkBg": false
+        }
       ],
-      "priceTag": {
-        "text": "SUBSCRIBE FOR PART 2",
-        "color": "#FF2E93",
-        "rotate": -4
-      },
-      "stamp": null,
-      "visual_prompt": "Wall Street trading floor with ticker boards and rising charts, subscribe call to action, warm paper aesthetic",
-      "theme": {
-        "paperTint": "#F5F2EB",
-        "envProp": "ticker",
-        "vignetteStrength": 0.25,
-        "dotGridOpacity": 0.12
-      }
+      "financialProps": [
+        { "type": "analog_gauge", "x": 1850, "y": 500, "size": 200, "value": 90, "label": "RATES 7%" }
+      ]
+    },
+    {
+      "id": "test-5",
+      "sentence": "The bond market has taken out more governments than howitzers.",
+      "narration": "The bond market has taken out more governments than howitzers.",
+      "audioFile": "public/assets/vo_scene_5.mp3",
+      "startFrame": 232,
+      "durationInFrames": 48,
+      "chartPeakFrame": 24,
+      "template": "stickman_scene",
+      "shot": "quote_card",
+      "camera": "drift",
+      "persona": "default",
+      "stickmanPose": "default",
+      "expression": "neutral",
+      "prop": "none",
+      "environment": "vault",
+      "lighting": "night",
+      "sfx": "whoosh",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "pattern_interrupt": "character_callout"
     }
   ],
-  "renderTrigger": "paper-billions-v2"
+  "renderTrigger": "test-sample-debt-18s-fix"
 }

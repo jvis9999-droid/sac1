@@ -89,6 +89,16 @@ const hairCap = (style: string, cx: number, cy: number) => {
       />
     );
   }
+  if (style === "white") {
+    return (
+      <path
+        d={`M${cx - 36} ${cy - 26} Q${cx} ${cy - 48} ${cx + 36} ${cy - 26} L${cx + 32} ${cy + 6} Q${cx} ${cy + 16} ${cx - 32} ${cy + 6} Z`}
+        fill="#FFFFFF"
+        stroke={INK}
+        strokeWidth="3"
+      />
+    );
+  }
   // default dark hair
   return (
     <path
@@ -252,7 +262,7 @@ const StickmanRig = ({
   let skin = SKIN;
   if (persona === "buffett") { hairStyle = "silver"; glasses = true; }
   if (persona === "analyst") { hairStyle = "brown"; glasses = true; }
-  if (persona === "uncle_sam") { hairStyle = "none"; } // top hat via headGear
+  if (persona === "uncle_sam") { hairStyle = "white"; } // white hair under top hat
   if (persona === "citizen") { hairStyle = "brown"; }
   if (persona === "dr_doom") { hairStyle = "none"; }
   if (persona === "iron_man") { hairStyle = "none"; }
