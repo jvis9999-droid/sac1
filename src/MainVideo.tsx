@@ -502,7 +502,7 @@ const SceneContent = ({
             />
           </g>
         )}
-        {/* Angled price tag callout — Core Engine safe-margin badge (left: 32px, top: 32px, zero clipping) */}
+        {/* Angled price tag callout — Core Engine safe-margin badge (left: 48px, top: 48px, zero clipping) */}
         {scene.priceTag && (
           <SafePriceTagBadge
             text={scene.priceTag.text}
@@ -510,9 +510,10 @@ const SceneContent = ({
             textColor="#FFFFFF"
             rotate={scene.priceTag.rotate ?? -4}
             size={340}
+            safeZone={{ left: 48, top: 48 }}
           />
         )}
-        {/* Slamming rubber stamp — Core Engine safe-margin badge (left: 32px, top: 32px, zero clipping) */}
+        {/* Slamming rubber stamp — Core Engine safe-margin badge (left: 48px, top: 48px, zero clipping) */}
         {scene.stamp && (
           <SafeRubberStamp
             text={scene.stamp.text}
@@ -520,6 +521,7 @@ const SceneContent = ({
             textColor="#FFFFFF"
             rotate={scene.stamp.rotate ?? -6}
             size={300}
+            safeZone={{ left: 48, top: 48 }}
           />
         )}
       </svg>
@@ -534,6 +536,22 @@ type MainVideoProps = {
   totalFrames?: number;
 };
 
+// Default 10-scene fallback manifest (mirrors project/manifest.json). Used when
+// project/manifest.json is unavailable so plain `git push` still renders all 10
+// scenes with envProp + ThemeDepth instead of a single blank fallback scene.
+const DEFAULT_SCENES: Scene[] = [
+  { id: "scene-1", sentence: "Forty trillion dollars. And nobody knows where it went.", startFrame: 0, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "title_card", camera: "drift", persona: "default", stickmanPose: "pointing", expression: "shocked", prop: "briefcase", environment: "SpaceAndCosmos", variant: "multiverse_rift", lighting: "day", sfx: "whoosh", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "SpaceAndCosmos", character: "default", pose: "pointing", icons: ["DollarSign", "Download"], priceTag: { text: "$40 TRILLION", color: "#FF2E93", rotate: -4 }, stamp: null, audioFile: "public/assets/scene-1.wav", theme: { paperTint: "#FAF7F0", envProp: "map_silhouette", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
+  { id: "scene-2", sentence: "Debt's climbing. Right there in the boardroom.", startFrame: 180, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "drift", persona: "investor_suit", stickmanPose: "pointing", expression: "smug", prop: "card", environment: "EpicAndOfficialInterior", variant: "boardroom", bgTheme: "boardroom", lighting: "day", sfx: "pop", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "chart_focus", background: "boardroom", character: "investor_suit", pose: "pointing", icons: ["Landmark", "AlertTriangle"], priceTag: { text: "$40 TRILLION", color: "#FF2E93", rotate: -4 }, stamp: null, audioFile: "public/assets/scene-2.wav", theme: { paperTint: "#FAF7F0", envProp: "desk", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
+  { id: "scene-3", sentence: "Print money. Borrow more. Inflate everything. That's the system.", startFrame: 360, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "split", panelCount: 3, persona: "default", stickmanPose: "swiping", expression: "shocked", prop: "warning", environment: "split_comparison", lighting: "day", sfx: "ding", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "split_comparison", background: "split_comparison", character: "default", pose: "swiping", icons: ["DollarSign", "CreditCard", "Zap"], priceTag: null, stamp: null, audioFile: "public/assets/scene-3.wav", theme: { paperTint: "#FAF7F0", envProp: "none", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
+  { id: "scene-4", sentence: "Top secret lab. Crimson hero at the console. Of course.", startFrame: 540, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "close_up", camera: "crashzoom", persona: "iron_man", stickmanPose: "calculating", expression: "hopeful", prop: "card", environment: "SciFiAndLabInterior", variant: "secret_lab", lighting: "day", sfx: "whoosh", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "secret_lab", character: "crimson_hero", pose: "calculating", icons: ["Cpu", "ShieldAlert"], priceTag: null, stamp: { text: "TOP SECRET", color: "#EF4444" }, audioFile: "public/assets/scene-4.wav", theme: { paperTint: "#FAF7F0", envProp: "wall_monitors", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
+  { id: "scene-5", sentence: "Where did the money go? The crowd's shocked. I'm not.", startFrame: 720, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "drift", persona: "default", stickmanPose: "swiping", expression: "shocked", prop: "warning", environment: "UrbanAndExterior", variant: "city_street", lighting: "night", sfx: "thud", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "dialogue_banter", background: "city_street", character: "default", pose: "swiping", icons: [], priceTag: null, stamp: null, bubble: { text: "WHERE DID IT GO?", type: "thought", x: 1100, y: 200, tailDirection: "down" }, characters: [{ persona: "default", pose: "swiping", expression: "shocked", anchor: "center", x: 500, y: 430, rigScale: 1, darkBg: false }], crowd: { count: 5, reaction: "shocked" }, audioFile: "public/assets/scene-5.wav", theme: { paperTint: "#FAF7F0", envProp: "city_silhouette", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
+  { id: "scene-6", sentence: "The clock's ticking. Your purchasing power's disappearing.", startFrame: 900, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "close_up", camera: "whipan", persona: "default", stickmanPose: "pointing", expression: "worried", prop: "card", environment: "VehiclePOV", variant: "car_interior_pov", lighting: "night", sfx: "whoosh", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "VehiclePOV", character: "default", pose: "pointing", icons: ["Clock", "AlertTriangle"], priceTag: { text: "TICKING CLOCK", color: "#FF2E93", rotate: -4 }, stamp: null, audioFile: "public/assets/scene-6.wav", theme: { paperTint: "#FAF7F0", envProp: "none", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
+  { id: "scene-7", sentence: "Villain on the throne. Green aura. Classic story.", startFrame: 1080, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "drift", persona: "dr_doom", stickmanPose: "calculating", expression: "smug", prop: "briefcase", environment: "EpicAndOfficialInterior", variant: "castle_throne", bgTheme: "castle", lighting: "day", sfx: "ding", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "castle_throne", character: "doom_monarch", pose: "calculating", icons: ["Crown"], priceTag: null, stamp: null, characters: [{ persona: "dr_doom", pose: "calculating", expression: "smug", anchor: "center", x: 960, y: 430, rigScale: 1, darkBg: false }], props: ["throne", "floatingScroll"], handAura: { color: "#15803D", glowSize: 30, pulse: true }, audioFile: "public/assets/scene-7.wav", theme: { paperTint: "#FAF7F0", envProp: "desk", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
+  { id: "scene-8", sentence: "Interrogation room. Truth comes out. Eventually.", startFrame: 1260, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "close_up", camera: "crashzoom", persona: "default", stickmanPose: "pointing", expression: "stressed", prop: "magnifier", environment: "EverydayRoom", variant: "interrogation_room", lighting: "day", sfx: "thud", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "interrogation_room", character: "default", pose: "pointing", icons: ["Eye"], priceTag: null, stamp: { text: "EXPOSED", color: "#DC2626" }, audioFile: "public/assets/scene-8.wav", theme: { paperTint: "#FAF7F0", envProp: "none", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
+  { id: "scene-9", sentence: "Doom Monarch versus Crimson Hero. Who wins? Probably nobody.", startFrame: 1440, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "split_comparison", camera: "split", panelCount: 2, persona: "dr_doom", stickmanPose: "calculating", expression: "smug", prop: "briefcase", environment: "split_comparison", lighting: "day", sfx: "ding", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "split_comparison", background: "SplitScreenVS", character: "doom_monarch", pose: "calculating", icons: [], priceTag: null, stamp: null, versus: { text: "VS" }, statCompare: { leftLabel: "DOOM", rightLabel: "HERO", leftValue: 85, rightValue: 75, leftColor: "#15803D", rightColor: "#DC2626" }, characters: [{ persona: "dr_doom", pose: "calculating", expression: "smug", anchor: "left", x: 400, y: 430, rigScale: 1, darkBg: true }, { persona: "iron_man", pose: "calculating", expression: "hopeful", anchor: "right", x: 1400, y: 430, rigScale: 1, darkBg: true }], audioFile: "public/assets/scene-9.wav", theme: { paperTint: "#FAF7F0", envProp: "none", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
+  { id: "scene-10", sentence: "Subscribe for Part 2. Or don't. Your choice.", startFrame: 1620, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "drift", persona: "default", stickmanPose: "presenting", expression: "hopeful", prop: "briefcase", environment: "WorldMap", lighting: "day", sfx: "pop", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "WorldMap", character: "default", pose: "presenting", icons: ["Globe", "Send"], priceTag: { text: "SUBSCRIBE FOR PART 2", color: "#FF2E93", rotate: -4 }, stamp: null, audioFile: "public/assets/scene-10.wav", theme: { paperTint: "#FAF7F0", envProp: "map_silhouette", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
+];
+
 const MainVideo = ({ scenes, renderMode, theme, totalFrames }: MainVideoProps) => {
   const { width, height } = useVideoConfig();
   const scale = width / 1920;
@@ -541,21 +559,19 @@ const MainVideo = ({ scenes, renderMode, theme, totalFrames }: MainVideoProps) =
   const themeFinal = theme ?? manifestTheme;
 
   const scenesList: Scene[] = scenes ?? manifestScenes;
-  const displayScenes = scenesList.length > 0 ? scenesList : [
-    { id: "fallback", sentence: "Scene data not loaded", startFrame: 0, durationInFrames: totalFrames ?? 1800, template: "stickman_scene" as const, chart: "bar_growth", environment: "office_desk", shot: "desk_wide", audioFile: "" },
-  ];
+  const displayScenes = scenesList.length > 0 ? scenesList : DEFAULT_SCENES;
 
   return (
     <div style={{ width, height, background: themeFinal?.paperTint ?? PAPER, position: "relative", overflow: "hidden", zIndex: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
       <div
         style={{
-          width: 1920,
-          height: 1080,
           position: "absolute",
-          top: "50%",
-          left: "50%",
-          transform: `translate(-50%, -50%) scale(${scale})`,
-          transformOrigin: "center center",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          transform: `scale(${scale})`,
+          transformOrigin: "top left",
           overflow: "hidden",
           boxShadow: "inset 0 0 200px rgba(0,0,0,0.06)",
         }}
