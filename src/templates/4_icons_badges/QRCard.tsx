@@ -1539,21 +1539,25 @@ export const BrassScale = ({
   const r = size * 0.4;
   const cx = size / 2;
   const cy = size * 0.55;
+  const BRASS_DARK = "#D97706";
+  const BRASS_LIGHT = "#F59E0B";
+  const STROKE_COLOR = "#1A1A1A";
+  const STROKE_WIDTH = 4;
 
   return (
     <g transform={`translate(${gx}, ${gy})`}>
       {/* Fulcrum post */}
-      <rect x={cx - size * 0.03} y={size * 0.1} width={size * 0.06} height={size * 0.45} fill="#8B4513" stroke={INK} strokeWidth="2" />
+      <rect x={cx - size * 0.03} y={size * 0.1} width={size * 0.06} height={size * 0.45} fill={BRASS_DARK} stroke={STROKE_COLOR} strokeWidth={STROKE_WIDTH} />
       {/* Beam */}
-      <line x1={cx - r} y1={cy} x2={cx + r} y2={cy} stroke="#FBBF24" strokeWidth={size * 0.05} strokeLinecap="round" />
+      <line x1={cx - r} y1={cy} x2={cx + r} y2={cy} stroke={BRASS_LIGHT} strokeWidth={size * 0.05} strokeLinecap="round" />
       {/* Pivot */}
-      <circle cx={cx} cy={cy} r={size * 0.05} fill="#FBBF24" stroke={INK} strokeWidth="2" />
+      <circle cx={cx} cy={cy} r={size * 0.05} fill={BRASS_LIGHT} stroke={STROKE_COLOR} strokeWidth={STROKE_WIDTH} />
       {/* Left pan */}
-      <rect x={cx - r - size * 0.15} y={cy + size * 0.05} width={size * 0.3} height={size * 0.08} fill="#FBBF24" stroke={INK} strokeWidth="2" />
-      <line x1={cx - r} y1={cy} x2={cx - r + size * 0.15} y2={cy + size * 0.15} stroke="#8B4513" strokeWidth={size * 0.03} />
+      <rect x={cx - r - size * 0.15} y={cy + size * 0.05} width={size * 0.3} height={size * 0.08} fill={BRASS_LIGHT} stroke={STROKE_COLOR} strokeWidth={STROKE_WIDTH} />
+      <line x1={cx - r} y1={cy} x2={cx - r + size * 0.15} y2={cy + size * 0.15} stroke={BRASS_DARK} strokeWidth={size * 0.03} />
       {/* Right pan */}
-      <rect x={cx + r - size * 0.15} y={cy + (leftHeavy ? size * 0.05 : size * 0.15)} width={size * 0.3} height={size * 0.08} fill="#FBBF24" stroke={INK} strokeWidth="2" />
-      <line x1={cx + r} y1={cy} x2={cx + r - size * 0.15} y2={cy + (leftHeavy ? size * 0.15 : size * 0.05)} stroke="#8B4513" strokeWidth={size * 0.03} />
+      <rect x={cx + r - size * 0.15} y={cy + (leftHeavy ? size * 0.05 : size * 0.15)} width={size * 0.3} height={size * 0.08} fill={BRASS_LIGHT} stroke={STROKE_COLOR} strokeWidth={STROKE_WIDTH} />
+      <line x1={cx + r} y1={cy} x2={cx + r - size * 0.15} y2={cy + (leftHeavy ? size * 0.15 : size * 0.05)} stroke={BRASS_DARK} strokeWidth={size * 0.03} />
     </g>
   );
 };

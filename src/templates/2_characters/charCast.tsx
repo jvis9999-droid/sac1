@@ -302,8 +302,7 @@ export const crimson_hero_skin = {
         stroke="#B45309"
         strokeWidth="4"
       />
-      {/* Visor slit */}
-      <rect x="-20" y="-10" width="40" height="8" rx="2" fill="#1E293B" />
+
       {/* Gold trim around helmet */}
       <path
         d="M-30 -26 Q0 -44 30 -26"
