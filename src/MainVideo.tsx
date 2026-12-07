@@ -513,7 +513,7 @@ const SceneContent = ({
             safeZone={{ left: 48, top: 48 }}
           />
         )}
-        {/* Slamming rubber stamp — Core Engine safe-margin badge (left: 48px, top: 48px, zero clipping) */}
+        {/* Slamming rubber stamp — Core Engine safe-margin badge (left: 96px, top: 48px, zero clipping) */}
         {scene.stamp && (
           <SafeRubberStamp
             text={scene.stamp.text}
@@ -521,7 +521,7 @@ const SceneContent = ({
             textColor="#FFFFFF"
             rotate={scene.stamp.rotate ?? -6}
             size={300}
-            safeZone={{ left: 48, top: 48 }}
+            safeZone={{ left: 96, top: 48 }}
           />
         )}
       </svg>

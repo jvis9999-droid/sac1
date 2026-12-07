@@ -902,6 +902,7 @@ export type PriceTagBadgeProps = {
   top?: number; // top-left corner position (overrides center x/y)
   text: string; // e.g. "$40 TRILLION", "CLASSIFIED", "CRITICAL"
   size?: number;
+  fontSize?: number; // explicit font size (SafePriceTagBadge auto-scales this)
   color?: string;
   textColor?: string;
   rotate?: number;
@@ -914,6 +915,7 @@ export const PriceTagBadge = ({
   top,
   text = "$0",
   size = 200,
+  fontSize,
   color = "#FACC15",
   textColor = "#18181B",
   rotate = -4,
@@ -954,7 +956,7 @@ export const PriceTagBadge = ({
         x={size * 0.12}
         y={size * 0.34}
         fill={textColor}
-        fontSize={size * 0.22}
+        fontSize={fontSize ?? size * 0.22}
         fontWeight="900"
         fontFamily="Georgia, serif"
         textAnchor="start"

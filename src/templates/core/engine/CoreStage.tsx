@@ -115,17 +115,28 @@ export const SafePriceTagBadge = ({
   rotate?: number;
   size?: number;
   safeZone?: SafeZone;
-}) => (
-  <PriceTagBadge
-    left={safeZone.left}
-    top={safeZone.top}
-    text={text}
-    color={color}
-    textColor={textColor}
-    rotate={rotate}
-    size={size}
-  />
-);
+}) => {
+  // Auto-scale font so long strings (e.g. "SUBSCRIBE FOR PART 2") stay inside
+  // the badge width instead of clipping the right edge. Badge inner width is
+  // ~85% of `size`; estimate char width as ~0.55px per fontSize unit.
+  const innerWidth = size * 0.82;
+  const estCharWidth = size * 0.13;
+  const fitScale = Math.min(1, innerWidth / Math.max(1, text.length * estCharWidth));
+  const fontSize = size * 0.22 * fitScale;
+
+  return (
+    <PriceTagBadge
+      left={safeZone.left}
+      top={safeZone.top}
+      text={text}
+      color={color}
+      textColor={textColor}
+      rotate={rotate}
+      size={size}
+      fontSize={fontSize}
+    />
+  );
+};
 
 // ---- Safe-margin rubber stamp ----
 export const SafeRubberStamp = ({

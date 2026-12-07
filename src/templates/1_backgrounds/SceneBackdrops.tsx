@@ -765,8 +765,8 @@ const SceneBackdrops = ({
         const groundFill = isOcean ? "#0F172A" : lighting === "night" ? "#1E293B" : lighting === "storm" ? "#475569" : "#E2E8F0";
         return (
           <g>
-            {/* Sky */}
-            <rect x="0" y="0" width="1920" height="500" fill={skyFill} />
+            {/* Sky (extends down to street level so no cream paperTint shows through the gap) */}
+            <rect x="0" y="0" width="1920" height="800" fill={skyFill} />
             {/* Storm clouds */}
             {lighting === "storm" && (
               <g fill="#475569" stroke={INK} strokeWidth="3">
