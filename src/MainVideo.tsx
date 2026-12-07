@@ -233,19 +233,11 @@ const SceneStage = ({
   const combinedTransform = cameraTransform ? cameraTransform : (shakeTransform ?? baseTransform);
 
   return (
-    <div
-      style={{
-        position: "absolute",
-        inset: 0,
-        transform: combinedTransform,
-        transformOrigin: "center center",
-        zIndex: 10,
-        overflow: "hidden",
-      }}
-    >
-      {/* Full-screen illustrated environment backdrop */}
-      <div style={{ position: "absolute", inset: 0, zIndex: 1, overflow: "hidden" }}>
-        {/* Core Engine: background always starts at x = 0 (no left-edge viewport shift, no beige strip). */}
+    <>
+      {/* ===== FIXED BACKGROUND (pinned at x = 0, never camera-shifted → no beige strip) =====
+           Every layer spans left: 0 / top: 0 / width: 100% / height: 100% via inset: 0,
+           fully covering the #F5F0E6 root background so nothing is ever exposed on the left edge. */}
+      <div style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", zIndex: 0, overflow: "hidden" }}>
         {/* ThemeDepth base: paper tint + floor shadow + soft spotlight + environment art */}
         <ThemeDepth
           layer="base"
@@ -266,121 +258,136 @@ const SceneStage = ({
           vignetteStrength={scene.theme?.vignetteStrength ?? 0.3}
           technicalGrid={scene.theme?.technicalGrid ?? false}
         />
+        {/* Lightweight scenic prop layer */}
+        <BgPropSilhouette bgProp={theme?.bgProp} />
+        {/* Warm radial spotlight vignette (desk_wide only) */}
+        {spotlight}
       </div>
 
-      {/* Lightweight scenic prop layer */}
-      <BgPropSilhouette bgProp={theme?.bgProp} />
+      {/* ===== CAMERA-TRANSFORMED FOREGROUND (characters, desk, split panels) =====
+           Zero horizontal offset on the wrapper itself; only scale + subtle drift pan move content,
+           never shifting the full canvas off-screen to expose the root background. */}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: "100%",
+          height: "100%",
+          transform: combinedTransform,
+          transformOrigin: "center center",
+          zIndex: 10,
+          overflow: "hidden",
+        }}
+      >
+        {/* Stage: characters grounded on floor/desk, never floating. Supports multi-character `characters` array (left/center/right/crowd) or single-character fallback. */}
+        <div style={{ position: "absolute", zIndex: 20 }}>
+          {/* Build a normalized list of {persona, pose, expression, prop, x, y, rigScale, darkBg} */}
+          {(() => {
+            const chars = ((scene as any).characters && (scene as any).characters.length > 0) ? (scene as any).characters : [
+              {
+                persona: scene.persona,
+                pose: scene.stickmanPose,
+                expression: scene.expression,
+                prop: scene.prop,
+                anchor: "center",
+                x: shot === "close_up" ? 960 : scene.environment === "office_desk" ? 260 : 220,
+                y: shot === "close_up" ? 470 : scene.environment === "office_desk" ? 320 : 470,
+                rigScale: shot === "close_up" ? 1.65 : 1,
+                darkBg: scene.template === "qr_midroll" || scene.template === "qr_endcard",
+                zIndex: scene.environment === "office_desk" ? 5 : 15,
+              },
+            ];
+            return chars.map((c: { persona?: string; pose?: string; expression?: string; prop?: string; anchor?: string; x?: number; y?: number; rigScale?: number; darkBg?: boolean; zIndex?: number; headGear?: React.ReactNode; torsoOverlay?: React.ReactNode; handAura?: { color?: string; glowSize?: number; pulse?: boolean } }, i: number) => {
+              const isCloseUp = shot === "close_up";
+              const desk = scene.environment === "office_desk";
+              const scaleStr = isCloseUp ? `scale(${c.rigScale ?? 1.65})` : `scale(${c.rigScale ?? 1})`;
+              const containerStyle: React.CSSProperties = {
+                position: "absolute",
+                left: c.x ?? 0,
+                top: c.y ?? 0,
+                zIndex: c.zIndex ?? (desk ? 5 : 15),
+                transformOrigin: "bottom center",
+              };
+              if (isCloseUp) {
+                containerStyle.transform = `scale(1.65)`;
+                containerStyle.transformOrigin = "center center";
+              } else {
+                containerStyle.transform = scaleStr as any;
+              }
+              return (
+                <div key={`char-${i}`} style={containerStyle}>
+                  <StickmanRig
+                    persona={c.persona as any}
+                    pose={c.pose as any}
+                    expression={c.expression as any}
+                    prop={c.prop as any}
+                    frame={currentFrame}
+                    sceneStart={scene.startFrame}
+                    chartPeakFrame={chartPeakFrame}
+                    x={0}
+                    y={0}
+                    rigScale={isCloseUp ? 1 : (c.rigScale ?? 1)}
+                    darkBg={c.darkBg ?? false}
+                    headGear={c.headGear}
+                    torsoOverlay={c.torsoOverlay}
+                    handAura={c.handAura}
+                  />
+                </div>
+              );
+            });
+          })()}
 
-      {/* Warm radial spotlight vignette (desk_wide only) */}
-      {spotlight}
+          {/* Split screen VS panels for face-off scenes (cameraType === "split") */}
+          {cameraType === "split" && (
+            <div style={{ position: "absolute", inset: 0, zIndex: 30, pointerEvents: "none" }}>
+              {splitScreenVS({ panelCount: 2, width: 1920, height: 1080, gap: 12, activePanel: 0 }).panelStyles.map((ps, i) => (
+                <div key={i} style={ps}>
+                  <StickmanRig
+                    persona={i === 0 ? "dr_doom" : "iron_man"}
+                    pose="calculating"
+                    expression={i === 0 ? "smug" : "hopeful"}
+                    prop={i === 0 ? "briefcase" : "card"}
+                    frame={currentFrame}
+                    sceneStart={scene.startFrame}
+                    chartPeakFrame={chartPeakFrame}
+                    x={0}
+                    y={300}
+                    rigScale={0.85}
+                    darkBg={true}
+                    headGear={i === 0 ? doom_monarch_skin.headGear : crimson_hero_skin.headGear}
+                    torsoOverlay={i === 0 ? doom_monarch_skin.torsoOverlay : crimson_hero_skin.torsoOverlay}
+                    handAura={i === 0 ? doom_monarch_skin.handAura : crimson_hero_skin.handAura}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
 
-      {/* Stage: characters grounded on floor/desk, never floating. Supports multi-character `characters` array (left/center/right/crowd) or single-character fallback. */}
-      <div style={{ position: "absolute", zIndex: 20 }}>
-        {/* Build a normalized list of {persona, pose, expression, prop, x, y, rigScale, darkBg} */}
-        {(() => {
-          const chars = ((scene as any).characters && (scene as any).characters.length > 0) ? (scene as any).characters : [
-            {
-              persona: scene.persona,
-              pose: scene.stickmanPose,
-              expression: scene.expression,
-              prop: scene.prop,
-              anchor: "center",
-              x: shot === "close_up" ? 960 : scene.environment === "office_desk" ? 260 : 220,
-              y: shot === "close_up" ? 470 : scene.environment === "office_desk" ? 320 : 470,
-              rigScale: shot === "close_up" ? 1.65 : 1,
-              darkBg: scene.template === "qr_midroll" || scene.template === "qr_endcard",
-              zIndex: scene.environment === "office_desk" ? 5 : 15,
-            },
-          ];
-          return chars.map((c: { persona?: string; pose?: string; expression?: string; prop?: string; anchor?: string; x?: number; y?: number; rigScale?: number; darkBg?: boolean; zIndex?: number; headGear?: React.ReactNode; torsoOverlay?: React.ReactNode; handAura?: { color?: string; glowSize?: number; pulse?: boolean } }, i: number) => {
-            const isCloseUp = shot === "close_up";
-            const desk = scene.environment === "office_desk";
-            const scaleStr = isCloseUp ? `scale(${c.rigScale ?? 1.65})` : `scale(${c.rigScale ?? 1})`;
-            const containerStyle: React.CSSProperties = {
-              position: "absolute",
-              left: c.x ?? 0,
-              top: c.y ?? 0,
-              zIndex: c.zIndex ?? (desk ? 5 : 15),
-              transformOrigin: "bottom center",
-            };
-            if (isCloseUp) {
-              containerStyle.transform = `scale(1.65)`;
-              containerStyle.transformOrigin = "center center";
-            } else {
-              containerStyle.transform = scaleStr as any;
-            }
-            return (
-              <div key={`char-${i}`} style={containerStyle}>
-                <StickmanRig
-                  persona={c.persona as any}
-                  pose={c.pose as any}
-                  expression={c.expression as any}
-                  prop={c.prop as any}
-                  frame={currentFrame}
-                  sceneStart={scene.startFrame}
-                  chartPeakFrame={chartPeakFrame}
-                  x={0}
-                  y={0}
-                  rigScale={isCloseUp ? 1 : (c.rigScale ?? 1)}
-                  darkBg={c.darkBg ?? false}
-                  headGear={c.headGear}
-                  torsoOverlay={c.torsoOverlay}
-                  handAura={c.handAura}
-                />
-              </div>
-            );
-          });
-        })()}
-
-        {/* Split screen VS panels for face-off scenes (cameraType === "split") */}
-        {cameraType === "split" && (
-          <div style={{ position: "absolute", inset: 0, zIndex: 30, pointerEvents: "none" }}>
-            {splitScreenVS({ panelCount: 2, width: 1920, height: 1080, gap: 12, activePanel: 0 }).panelStyles.map((ps, i) => (
-              <div key={i} style={ps}>
-                <StickmanRig
-                  persona={i === 0 ? "dr_doom" : "iron_man"}
-                  pose="calculating"
-                  expression={i === 0 ? "smug" : "hopeful"}
-                  prop={i === 0 ? "briefcase" : "card"}
-                  frame={currentFrame}
-                  sceneStart={scene.startFrame}
-                  chartPeakFrame={chartPeakFrame}
-                  x={0}
-                  y={300}
-                  rigScale={0.85}
-                  darkBg={true}
-                  headGear={i === 0 ? doom_monarch_skin.headGear : crimson_hero_skin.headGear}
-                  torsoOverlay={i === 0 ? doom_monarch_skin.torsoOverlay : crimson_hero_skin.torsoOverlay}
-                  handAura={i === 0 ? doom_monarch_skin.handAura : crimson_hero_skin.handAura}
-                />
-              </div>
-            ))}
-          </div>
-        )}
-
-        {scene.environment === "office_desk" && shot !== "close_up" && (
-          <>
-            {/* Wooden desk foreground (zIndex: 10) overlaps the character's lower body */}
-            <div
-            style={{
-              position: "absolute",
-              left: 0,
-              top: 640,
-              width: 1920,
-              height: 160,
-              zIndex: 10,
-              pointerEvents: "none",
-            }}
-          >
-            <svg width="1920" height="160" style={{ display: "block" }}>
-              <rect x="0" y="0" width="1920" height="160" fill="#A67C52" stroke="#18181B" strokeWidth="6" />
-              <rect x="0" y="0" width="1920" height="10" fill="#18181B" />
-            </svg>
-          </div>
-          </>
-        )}
+          {scene.environment === "office_desk" && shot !== "close_up" && (
+            <>
+              {/* Wooden desk foreground (zIndex: 10) overlaps the character's lower body */}
+              <div
+              style={{
+                position: "absolute",
+                left: 0,
+                top: 640,
+                width: 1920,
+                height: 160,
+                zIndex: 10,
+                pointerEvents: "none",
+              }}
+            >
+              <svg width="1920" height="160" style={{ display: "block" }}>
+                <rect x="0" y="0" width="1920" height="160" fill="#A67C52" stroke="#18181B" strokeWidth="6" />
+                <rect x="0" y="0" width="1920" height="10" fill="#18181B" />
+              </svg>
+            </div>
+            </>
+          )}
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 

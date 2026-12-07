@@ -11,10 +11,10 @@ export type SafeZone = {
 
 // Default safe margins so badges/overlays never clip at the viewport edge.
 export const DEFAULT_SAFE_ZONE: SafeZone = {
-  left: 32,
-  top: 32,
-  right: 32,
-  bottom: 32,
+  left: 48,
+  top: 40,
+  right: 48,
+  bottom: 40,
 };
 
 // Camera transition style (slide + scale punch) for scene entry/exit.
