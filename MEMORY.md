@@ -88,3 +88,11 @@
 - CI: `.github/workflows/render.yml` installs `edge-tts` (`pip install edge-tts`), runs Python step to generate voiceover + SFX from scene `"narration"` text, copies `public/assets/` into bundle. SFX path: `assets/${sceneSfx}.wav`; voiceover path: `assets/vo_scene_${i}.mp3`.
 - All scene types read cleanly from `src/templates/` (`1_backgrounds` through `7_audio_sfx`) — future videos only require a new `project/manifest.json` + `manifest_gz_b64` render trigger.
 - Render succeeded: `DRAFT_360p.mp4` downloaded to `out/draft-360p/`, remote artifact deleted (storage at 0 MB).
+
+## Visual Density Upgrade (build 45)
+- Replaced pitch-black `#000000` / `#09090B` backgrounds: bright explainer scenes use warm off-white `#F5F2EB` with dot grid; dark/secret scenes use rich deep navy `#16213E` with bright `#2563EB` radial center glow (added to SceneStage background for Space/SciFi/night/VehiclePOV environments).
+- Added `DenseSceneProps` component in `src/MainVideo.tsx` rendering environment-specific storytelling props on every scene (no empty rooms): boardroom (wide conference desk + wall screen with rising red/green chart + floating dollar bills + presenter arrow), city/crowd (layered skyline with lit yellow windows, clouds, streetlamps, sidewalk, shocked speech bubbles), stat/data (bold stat cards, trend arrows, stacked coins, multi-pin glowing map connections).
+- Default scenes get floating dollar bills + coin stacks.
+- Varied all 10 scenes in `project/manifest.json` with 10 distinct backdrops: SpaceAndCosmos, EpicAndOfficialInterior(boardroom), HighTechLab, SciFiAndLabInterior(secret_lab), CityStreet(night), VehiclePOV, EverydayRoom(interrogation), WorldMap, split_comparison, wall_street.
+- `gh.exe` located at `C:\Program Files\GitHub CLI\gh.exe` (not on PATH, use full path).
+- GitHub PAT for CI artifact download available via `git credential fill` (host=github.com).
