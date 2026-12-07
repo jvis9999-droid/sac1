@@ -279,6 +279,7 @@ export type BlackScreenTypewriterProps = {
   fontSize?: number;
   textColor?: string;
   width?: number;
+  height?: number;
   lineHeight?: number;
   bgColor?: string;
 };
@@ -287,9 +288,10 @@ export const BlackScreenTypewriter = ({
   x = 0,
   y = 0,
   text = "",
-  fontSize = 78,
+  fontSize = 48,
   textColor = "#FFFFFF",
   width = 1920,
+  height = 1080,
   lineHeight = 96,
   bgColor = "#000000",
 }: BlackScreenTypewriterProps) => {
@@ -304,16 +306,18 @@ export const BlackScreenTypewriter = ({
 
   return (
     <g transform={`translate(${x}, ${y}) scale(${scale})`} style={{ transformOrigin: "center center" }} opacity={opacity}>
-      <rect x="0" y="0" width={width} height={lineHeight * 2} fill={bgColor} />
+      {/* Full viewport black background covering any outer cream border */}
+      <rect x="0" y="0" width={width} height={height} fill={bgColor} />
       <text
-        x="0"
-        y={fontSize * 0.8}
+        x={width / 2}
+        y={height / 2}
         fill={textColor}
         fontSize={fontSize}
         fontWeight="800"
         fontStyle="italic"
         fontFamily="Georgia, serif"
         textAnchor="middle"
+        dominantBaseline="middle"
       >
         {visibleText}{cursorBlink}
       </text>

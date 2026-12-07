@@ -1314,7 +1314,8 @@ export const QuoteCard = ({
   if (style === "slate") {
     return (
       <g transform={`translate(${gx}, ${gy})`}>
-        <rect x="0" y="0" width={width} height={height} rx={width * 0.04} fill="#1E2229" stroke={INK} strokeWidth="2" />
+        {/* No outer stroke/border - clean fill */}
+        <rect x="0" y="0" width={width} height={height} rx={width * 0.04} fill="#1E2229" />
         {/* Gold highlight bar */}
         <rect x="0" y="0" width={width} height={height * 0.08} rx={width * 0.04} fill={highlightColor} />
         <text

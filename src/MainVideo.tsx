@@ -206,27 +206,27 @@ const DenseSceneProps = ({
         {/* Desk wood grain detail */}
         <line x1="200" y1="650" x2="1720" y2="650" stroke="#6B4A2B" strokeWidth="2" opacity="0.6" />
         <line x1="200" y1="700" x2="1720" y2="700" stroke="#6B4A2B" strokeWidth="2" opacity="0.6" />
-        {/* Wall screen: large glowing wall screen with rising red/green line chart + arrow */}
-        <rect x="1050" y="100" width="720" height="420" fill="#0B0C10" stroke={INK} strokeWidth="6" />
-        <rect x="1070" y="120" width="680" height="380" fill="#1E293B" />
+        {/* Wall screen: DEBT CURVE TV screen - moved higher/smaller (y: 120, height: 260) */}
+        <rect x="1050" y="120" width="720" height="260" fill="#0B0C10" stroke={INK} strokeWidth="6" />
+        <rect x="1070" y="140" width="680" height="220" fill="#1E293B" />
         {/* Chart grid lines */}
-        {[150, 300, 450, 600].map((gy) => (
-          <line key={gy} x1="1090" y1={120 + gy} x2="1730" y2={120 + gy} stroke="#334155" strokeWidth="1" opacity="0.4" />
+        {[100, 160, 220].map((gy) => (
+          <line key={gy} x1="1090" y1={140 + gy} x2="1730" y2={140 + gy} stroke="#334155" strokeWidth="1" opacity="0.4" />
         ))}
         {[1200, 1400, 1600].map((gx) => (
-          <line key={gx} x1={gx} y1="120" x2={gx} y2="500" stroke="#334155" strokeWidth="1" opacity="0.4" />
+          <line key={gx} x1={gx} y1="140" x2={gx} y2="360" stroke="#334155" strokeWidth="1" opacity="0.4" />
         ))}
-        {/* Rising chart line (green) with arrow head */}
-        <path d={`M1120 480 Q1300 ${300 - 100 * barGrow} 1450 ${220 - 120 * barGrow} T1700 ${100 - 60 * barGrow}`} fill="none" stroke="#10B981" strokeWidth="6" strokeDasharray={`200 ${200 * (1 - barGrow)}`} />
-        <path d={`M1120 480 Q1300 ${300 - 100 * barGrow} 1450 ${220 - 120 * barGrow} T1700 ${100 - 60 * barGrow}`} fill="none" stroke="#10B981" strokeWidth="3" opacity={0.3} />
+        {/* Rising chart line (green) with arrow head - adjusted for smaller screen */}
+        <path d={`M1120 340 Q1300 ${200 - 60 * barGrow} 1450 ${160 - 40 * barGrow} T1700 ${120 - 20 * barGrow}`} fill="none" stroke="#10B981" strokeWidth="6" strokeDasharray={`200 ${200 * (1 - barGrow)}`} />
+        <path d={`M1120 340 Q1300 ${200 - 60 * barGrow} 1450 ${160 - 40 * barGrow} T1700 ${120 - 20 * barGrow}`} fill="none" stroke="#10B981" strokeWidth="3" opacity={0.3} />
         {/* Arrow head at end of rising line */}
-        <path d={`M1680 ${110 - 60 * barGrow} L1710 ${90 - 60 * barGrow} L1690 ${100 - 60 * barGrow} Z`} fill="#10B981" stroke={INK} strokeWidth="2" />
+        <path d={`M1680 ${130 - 20 * barGrow} L1710 ${110 - 20 * barGrow} L1690 ${120 - 20 * barGrow} Z`} fill="#10B981" stroke={INK} strokeWidth="2" />
         {/* Dip line (red) below */}
-        <path d={`M1120 300 Q1300 ${340 + 60 * barGrow} 1450 ${380 + 40 * barGrow} T1700 ${420 + 20 * barGrow}`} fill="none" stroke="#EF4444" strokeWidth="5" strokeDasharray={`180 ${180 * (1 - barGrow)}`} opacity={0.9} />
+        <path d={`M1120 220 Q1300 ${240 + 40 * barGrow} 1450 ${260 + 25 * barGrow} T1700 ${280 + 10 * barGrow}`} fill="none" stroke="#EF4444" strokeWidth="5" strokeDasharray={`180 ${180 * (1 - barGrow)}`} opacity={0.9} />
         {/* Screen title */}
-        <text x="1410" y="150" fontSize="30" fill="#FFFFFF" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle">DEBT CURVE</text>
-        {/* RATES 7% gauge on wall to the left of DEBT CURVE (no z-index overlap) */}
-        <g transform="translate(750, 200)">
+        <text x="1410" y="170" fontSize="30" fill="#FFFFFF" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle">DEBT CURVE</text>
+        {/* RATES 7% gauge on upper-left wall (only one gauge, no duplicate behind TV) */}
+        <g transform="translate(400, 200)">
           <circle cx="0" cy="0" r="100" fill="#0B0C10" stroke={INK} strokeWidth="4" />
           <circle cx="0" cy="0" r="90" fill="#1E293B" />
           <text x="0" y="-70" fontSize="22" fill="#FACC15" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle">RATES</text>
@@ -238,9 +238,9 @@ const DenseSceneProps = ({
         {floatingBills}
         {/* Stacked coins bottom-left */}
         {coinStack}
-        {/* Presenter pointer arrow from character to chart */}
-        <line x1="850" y1="520" x2="1140" y2="300" stroke="#FBBF24" strokeWidth="5" strokeLinecap="round" />
-        <path d="M1130 290 L1160 310 L1110 310 Z" fill="#FBBF24" stroke={INK} strokeWidth="2" />
+        {/* Presenter pointer arrow from character to chart - adjusted for new character Y */}
+        <line x1="850" y1="420" x2="1140" y2="250" stroke="#FBBF24" strokeWidth="5" strokeLinecap="round" />
+        <path d="M1130 240 L1160 260 L1110 260 Z" fill="#FBBF24" stroke={INK} strokeWidth="2" />
         </g>
       </svg>
     );
@@ -548,15 +548,16 @@ const SceneStage = ({
         {/* Left panel */}
         <div style={{ ...panelStyles[0], zIndex: 5 }}>
           {leftContent.component === "brass_scale" && (
-            <g transform="translate(240, 320)">
-              <BrassScale x={240} y={260} size={420} leftHeavy={true} />
+            <g transform="translate(0, 0)">
+              {/* BrassScale centered in left panel at x: 480, y: 540 */}
+              <BrassScale x={480} y={540} size={420} leftHeavy={true} />
               {leftContent.label && (
                 <text
-                  x={450}
-                  y={640}
+                  x={480}
+                  y={720}
                   fill="#18181B"
-                  fontSize={28}
-                  fontWeight="900"
+                  fontSize={32}
+                  fontWeight="bold"
                   fontFamily="Georgia, serif"
                   textAnchor="middle"
                 >
@@ -588,8 +589,8 @@ const SceneStage = ({
                   x={400}
                   y={700}
                   fill="#18181B"
-                  fontSize={28}
-                  fontWeight="900"
+                  fontSize={32}
+                  fontWeight="bold"
                   fontFamily="Georgia, serif"
                   textAnchor="middle"
                 >
@@ -657,7 +658,7 @@ const SceneStage = ({
             style="slate"
             textColor="#FFFFFF"
             highlightColor="#FACC15"
-            fontSize={36}
+            fontSize={44}
           />
         </svg>
       </div>

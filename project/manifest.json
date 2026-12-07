@@ -50,7 +50,7 @@
         }
       ],
       "financialProps": [
-        { "type": "bullion", "x": 680, "y": 740, "size": 340, "label": "$40T" },
+        { "type": "bullion", "x": 1280, "y": 650, "size": 340, "label": "$40T" },
         { "type": "sticky_date", "x": 1450, "y": 740, "size": 260, "height": 70, "rotate": -2, "label": "AUG 2026", "fontSize": 36 }
       ]
     },
@@ -131,7 +131,7 @@
           "expression": "shocked",
           "anchor": "left",
           "x": 500,
-          "y": 400,
+          "y": 260,
           "rigScale": 1,
           "darkBg": false
         },
@@ -141,14 +141,12 @@
           "expression": "smug",
           "anchor": "right",
           "x": 1300,
-          "y": 400,
+          "y": 260,
           "rigScale": 1,
           "darkBg": false
         }
       ],
-      "financialProps": [
-        { "type": "analog_gauge", "x": 1850, "y": 500, "size": 200, "value": 90, "label": "RATES 7%" }
-      ]
+      "financialProps": []
     },
     {
       "id": "test-5",
