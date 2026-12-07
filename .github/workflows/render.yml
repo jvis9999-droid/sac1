@@ -78,18 +78,19 @@ jobs:
           scenes = manifest.get("scenes", [])
           print(f"[voiceover] Generating audio for {len(scenes)} scenes")
 
-          # Generate per-scene neural voiceover via edge-tts
+          # Generate per-scene neural voiceover via edge-tts (Python API)
+          import asyncio
+          import edge_tts
+
+          async def generate_voiceover(text, voice, out_path):
+              communicate = edge_tts.Communicate(text, voice)
+              await communicate.save(str(out_path))
+
           for i, scene in enumerate(scenes, start=1):
               narration = scene.get("narration") or scene.get("sentence", "")
               out_mp3 = sfx_dir / f"vo_scene_{i}.mp3"
               print(f"[voiceover] Scene {i}: {narration[:60]}...")
-              import sys
-              subprocess.run([
-                  sys.executable, "-m", "edge_tts",
-                  "--voice", "en-US-ChristopherNeural",
-                  "--text", narration,
-                  "--write-media", str(out_mp3),
-              ], check=True, capture_output=True)
+              asyncio.run(generate_voiceover(narration, "en-US-ChristopherNeural", out_mp3))
               print(f"[voiceover] Wrote {out_mp3}")
 
           # Generate crisp <0.3s pop.wav and whoosh.wav SFX (no long tones)
