@@ -949,15 +949,15 @@ export const PriceTagBadge = ({
         stroke={INK}
         strokeWidth="3"
       />
-      {/* Bold uppercase text */}
+      {/* Bold uppercase text — left-aligned with safe padding so it never clips the left viewport edge */}
       <text
-        x={size * 0.5}
-        y={size * 0.32}
+        x={size * 0.12}
+        y={size * 0.34}
         fill={textColor}
         fontSize={size * 0.22}
         fontWeight="900"
         fontFamily="Georgia, serif"
-        textAnchor="middle"
+        textAnchor="start"
         letterSpacing="1"
       >
         {text}
