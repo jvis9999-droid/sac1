@@ -553,8 +553,6 @@ const DEFAULT_SCENES: Scene[] = [
 ];
 
 const MainVideo = ({ scenes, renderMode, theme, totalFrames }: MainVideoProps) => {
-  const { width, height } = useVideoConfig();
-  const scale = width / 1920;
   const renderModeFinal = renderMode ?? manifestRenderMode;
   const themeFinal = theme ?? manifestTheme;
 
@@ -562,16 +560,13 @@ const MainVideo = ({ scenes, renderMode, theme, totalFrames }: MainVideoProps) =
   const displayScenes = scenesList.length > 0 ? scenesList : DEFAULT_SCENES;
 
   return (
-    <div style={{ width, height, background: themeFinal?.paperTint ?? PAPER, position: "relative", overflow: "hidden", zIndex: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+    <div style={{ width: 1920, height: 1080, background: themeFinal?.paperTint ?? PAPER, position: "relative", overflow: "hidden", zIndex: 0 }}>
       <div
         style={{
           position: "absolute",
-          top: 0,
-          left: 0,
+          inset: 0,
           width: "100%",
           height: "100%",
-          transform: `scale(${scale})`,
-          transformOrigin: "top left",
           overflow: "hidden",
           boxShadow: "inset 0 0 200px rgba(0,0,0,0.06)",
         }}
