@@ -222,10 +222,23 @@ jobs:
           REMOTION_PUPPETEER_TIMEOUT: 300000
           REMOTION_CHROME_ARGS: "--no-sandbox --disable-dev-shm-usage"
 
-      - name: QA grid — tile 12 frames from DRAFT_360p.mp4
+      - name: QA grid — one midpoint per manifest scene
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.quality == '360p')
         run: |
-          ffmpeg -v error -i out/DRAFT_360p.mp4 -vf "fps=1,scale=320:180,tile=4x3" -frames:v 1 out/qa_grid.jpg || true
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          scenes = json.loads(Path("project/manifest.json").read_text())["scenes"]
+          midpoints = [int(s["startFrame"] + s["durationInFrames"] / 2) for s in scenes]
+          selected = "+".join(f"eq(n\\,{frame})" for frame in midpoints)
+          subprocess.run([
+              "ffmpeg", "-v", "error", "-y", "-i", "out/DRAFT_360p.mp4",
+              "-vf", f"select='{selected}',scale=320:180,tile=5x2",
+              "-frames:v", "1", "-update", "1", "-q:v", "2", "out/qa_grid.jpg",
+          ], check=True)
+          PY
 
       - name: Verify audio in rendered video (FFmpeg)
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.quality == '360p')
