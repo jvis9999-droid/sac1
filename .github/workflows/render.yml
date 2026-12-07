@@ -204,7 +204,7 @@ jobs:
           END=$(node -p "require('./project/manifest.json').totalFrames - 1")
           npx remotion render build/bundle MainVideo out/DRAFT_360p.mp4 \
             --frames 0-${END} \
-            --scale 0.3333 --fps 15 --crf 30 \
+            --scale 0.3333333333333333 --fps 15 --crf 30 \
             --gl=angle --concurrency=2 --timeout=120000
         env:
           REMOTION_PUPPETEER_TIMEOUT: 120000
