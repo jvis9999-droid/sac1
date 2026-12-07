@@ -56,6 +56,7 @@ jobs:
       - name: Generate neural voiceover + crisp SFX (edge-tts, en-US-ChristopherNeural)
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          MANIFEST_GZ_B64: ${{ inputs.manifest_gz_b64 }}
         run: |
           python - <<'PY'
           import json, os, base64, gzip, traceback, asyncio
