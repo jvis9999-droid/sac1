@@ -189,6 +189,10 @@ const getLimbEnds = (pose: string) => {
       return { lEndX: 90, lEndY: 250, rEndX: 350, rEndY: 250, lLegX: 155, lLegY: 510, rLegX: 275, rLegY: 510 };
     case "swiping":
       return { lEndX: 40, lEndY: 280, rEndX: 390, rEndY: 240, lLegX: 150, lLegY: 510, rLegX: 280, rLegY: 510 };
+    case "walking":
+      return { lEndX: 40, lEndY: 280, rEndX: 390, rEndY: 240, lLegX: 140, lLegY: 520, rLegX: 290, rLegY: 500 };
+    case "presenting":
+      return { lEndX: 60, lEndY: 240, rEndX: 400, rEndY: 220, lLegX: 155, lLegY: 510, rLegX: 275, rLegY: 510 };
     case "crushed":
       return { lEndX: 40, lEndY: 340, rEndX: 340, rEndY: 340, lLegX: 150, lLegY: 510, rLegX: 280, rLegY: 510 };
     case "knocking_down":
@@ -227,6 +231,7 @@ const StickmanRig = ({
   const breath = Math.sin(currentFrame / 12) * 2;      // torso breathing
   const headNod = Math.sin(currentFrame / 15) * 3;     // head nodding
   const bounce = Math.sin(currentFrame / 10) * 1.5;    // subtle body bounce
+  const talkBounce = Math.sin(currentFrame * 0.6) * 4; // continuous talk-bounce (4px)
   const blinkCycle = Math.floor(currentFrame / 90) % 2;
   const blinkPhase = currentFrame % 90;
   const blinking = blinkPhase >= 86 && blinkPhase < 90 ? (blinkPhase - 86) : -1; // 0-3 during blink
@@ -285,7 +290,7 @@ const StickmanRig = ({
   return (
     <div
       style={{
-        transform: `scale(${scale}) translateY(${bounce}px)`,
+        transform: `scale(${scale}) translateY(${bounce + talkBounce}px)`,
         transformOrigin: "bottom center",
         opacity: 1,
       }}

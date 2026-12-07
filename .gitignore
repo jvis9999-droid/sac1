@@ -10,3 +10,6 @@ project/manifest.json
 project/audio/
 # Procedurally generated audio (regenerated in CI via scripts/generate_sfx.py)
 public/assets/*.wav
+# Neural voiceover + crisp SFX (regenerated in CI via edge-tts + render.yml)
+public/sfx/*.mp3
+public/sfx/*.wav

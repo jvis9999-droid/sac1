@@ -101,6 +101,31 @@ export const crashZoom = ({
   };
 };
 
+// ---- WhipPan: fast horizontal camera whip between scenes ----
+export type WhipPanProps = {
+  t: number;
+  durationInFrames: number;
+  startFrame?: number;
+  distance?: number; // pixels to whip
+  durationFrames?: number;
+};
+
+export const whipPan = ({
+  t,
+  durationInFrames,
+  startFrame = 0,
+  distance = 1920,
+  durationFrames = 10,
+}: WhipPanProps): { transform: string } => {
+  const elapsed = Math.max(0, t - startFrame);
+  if (elapsed > durationFrames) return { transform: "translate(0, 0)" };
+  const progress = elapsed / durationFrames;
+  // Ease-in-out: fast whip then settle
+  const easeProgress = 0.5 * (1 - Math.cos(progress * Math.PI));
+  const x = distance * (1 - easeProgress); // starts off-screen, settles to 0
+  return { transform: `translate(${x}px, 0)` };
+};
+
 // ---- SplitScreenVS: 2-panel or 3-panel character face-off ----
 export type SplitScreenVSProps = {
   panelCount?: 2 | 3;

@@ -794,7 +794,8 @@ export type UniversalIconBadgeProps = {
   x?: number;
   y?: number;
   name: string; // lucide-react icon name (e.g. "Heart", "Shield", "Zap")
-  size?: number; // icon size (default 76)
+  size?: number; // badge circle size (default 116)
+  iconSize?: number; // inner lucide icon size (default 72)
   color?: string; // icon fill color
   inkColor?: string; // outline color
   bgColor?: string; // badge background color
@@ -813,7 +814,8 @@ export const UniversalIconBadge = ({
   x = 960,
   y = 540,
   name = "Heart",
-  size = 112, // large bold icon badge (112px circle)
+  size = 116, // large bold icon badge (116px circle)
+  iconSize = 72, // inner lucide-react icon size
   color = "#FACC15",
   inkColor = INK,
   bgColor = "#FFFFFF",
@@ -882,7 +884,7 @@ export const UniversalIconBadge = ({
       <Icon
         cx={r}
         cy={r}
-        size={size * 0.6}
+        size={iconSize}
         color={color}
         stroke={inkColor}
         strokeWidth={2}

@@ -211,12 +211,12 @@ export const BlackoutTypewriter = ({
   x = 100,
   y = 100,
   text,
-  fontSize = 54,
-  textColor = "#FFFFFF",
+  fontSize = 56,
+  textColor = "#FF2E93",
   highlightColor = "#FBBF24",
   redactionColor = "#EF4444",
   width = 800,
-  lineHeight = 60,
+  lineHeight = 64,
 }: BlackoutTypewriterProps) => {
   const currentFrame = useCurrentFrame();
   const t = currentFrame;

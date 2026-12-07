@@ -50,6 +50,84 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install edge-tts for neural voiceover
+        run: pip install edge-tts
+
+      - name: Generate neural voiceover + crisp SFX (edge-tts, en-US-ChristopherNeural)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, subprocess, os, base64, gzip, io
+          from pathlib import Path
+
+          ROOT = Path(".")
+          manifest_path = ROOT / "project" / "manifest.json"
+          sfx_dir = ROOT / "public" / "sfx"
+          sfx_dir.mkdir(parents=True, exist_ok=True)
+
+          # Restore manifest from manifest_gz_b64 if provided (workflow_dispatch)
+          manifest_gz_b64 = os.environ.get("MANIFEST_GZ_B64", "")
+          if manifest_gz_b64:
+              compressed = base64.b64decode(manifest_gz_b64)
+              manifest_json = gzip.decompress(compressed).decode("utf-8")
+              manifest = json.loads(manifest_json)
+          else:
+              manifest = json.loads(manifest_path.read_text())
+
+          scenes = manifest.get("scenes", [])
+          print(f"[voiceover] Generating audio for {len(scenes)} scenes")
+
+          # Generate per-scene neural voiceover via edge-tts
+          for i, scene in enumerate(scenes, start=1):
+              narration = scene.get("narration") or scene.get("sentence", "")
+              out_mp3 = sfx_dir / f"vo_scene_{i}.mp3"
+              print(f"[voiceover] Scene {i}: {narration[:60]}...")
+              subprocess.run([
+                  "edge-tts",
+                  "--voice", "en-US-ChristopherNeural",
+                  "--text", narration,
+                  "--write-media", str(out_mp3),
+              ], check=True, capture_output=True)
+              print(f"[voiceover] Wrote {out_mp3}")
+
+          # Generate crisp <0.3s pop.wav and whoosh.wav SFX (no long tones)
+          def write_wav(path, samples):
+              import wave, struct
+              with wave.open(str(path), "wb") as w:
+                  w.setnchannels(1)
+                  w.setsampwidth(2)
+                  w.setframerate(44100)
+                  for s in samples:
+                      v = int(max(-1.0, min(1.0, s)) * 32767)
+                      w.writeframes(struct.pack("<h", v))
+
+          def pop_sound(seconds=0.25):
+              import math
+              total = int(44100 * seconds)
+              out = []
+              for n in range(total):
+                  t = n / 44100
+                  sig = math.sin(2 * math.pi * 700 * t) * math.exp(-t * 25)
+                  out.append(sig * 0.5)
+              return out
+
+          def whoosh_sound(seconds=0.25):
+              import math, random
+              total = int(44100 * seconds)
+              out = []
+              for n in range(total):
+                  t = n / 44100
+                  sweep = math.sin(2 * math.pi * (300 + 1200 * t) * t)
+                  sig = sweep * math.exp(-t * 10)
+                  out.append(sig * 0.4)
+              return out
+
+          write_wav(sfx_dir / "pop.wav", pop_sound())
+          write_wav(sfx_dir / "whoosh.wav", whoosh_sound())
+          print("[voiceover] Wrote crisp pop.wav and whoosh.wav (<0.3s each)")
+          PY
+
       - name: Generate procedural SFX + ambient bed (zero external API)
         run: python scripts/generate_sfx.py
 
@@ -70,6 +148,7 @@ jobs:
           mkdir -p build/bundle/public
           cp -r public/assets build/bundle/public/assets 2>/dev/null || true
           cp -r public/build build/bundle/public/build 2>/dev/null || true
+          cp -r public/sfx build/bundle/public/sfx 2>/dev/null || true
 
       - name: Smoke check (360p still, frame 0)
         run: |

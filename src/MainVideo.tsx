@@ -1,20 +1,26 @@
 import React from "react";
-import { Audio, Sequence, useVideoConfig, useCurrentFrame } from "remotion";
+import { Audio, Sequence, useVideoConfig, useCurrentFrame, staticFile } from "remotion";
 import type { Scene, Theme } from "./Root";
 import { StickmanRig } from "./templates/2_characters";
+import { doom_monarch_skin, crimson_hero_skin } from "./templates/2_characters/charCast";
 import { SceneBackdrops } from "./templates/1_backgrounds";
-import { cameraDriftStyle, sceneTransitionStyle } from "./templates/6_cameras_motion";
+import { cameraDriftStyle, sceneTransitionStyle, crashZoom, whipPan, screenShake, splitScreenVS } from "./templates/6_cameras_motion";
 import QRCodeOverlay from "./QRCodeOverlay";
 import {
   UniversalIconBadge,
   PriceTagBadge,
   RubberStamp,
+  SpeechThoughtBubble,
+  VersusBadge,
 } from "./templates/4_icons_badges";
+import { BlackoutTypewriter } from "./templates/5_infographics_text";
+import { StatCompareMeter } from "./templates/5_infographics_text";
 
 const INK = "#111827";
 const PAPER = "#F5F0E6";
 const CREAM = "#F5F0E6";
 const BLACK = "#09090B";
+const ELECTRIC_PINK = "#FF2E93";
 
 type Manifest = {
   scenes?: Scene[];
@@ -133,11 +139,15 @@ const SceneStage = ({
   renderMode,
   theme,
   durationInFrames,
+  cameraTransform,
+  cameraType,
 }: {
   scene: Scene;
   renderMode: "draft" | "final";
   theme?: Theme;
   durationInFrames: number;
+  cameraTransform?: string | null;
+  cameraType?: string;
 }) => {
   const currentFrame = useCurrentFrame();
   // Remotion: useCurrentFrame() inside a <Sequence> is already relative to
@@ -152,10 +162,13 @@ const SceneStage = ({
     durationInFrames,
   });
 
+  // Active camera motion: whip pan shake
+  const shakeTransform = cameraType === "whipan" ? screenShake({ t, startFrame: 2, durationFrames: 12, intensity: 14, type: "directional" }).transform : null;
+
   const chartPeakFrame = scene.chartPeakFrame ?? Math.floor(durationInFrames / 2);
   const shot = scene.shot ?? "desk_wide";
 
-  // ---- title_card: pure black screen + hand-lettered chapter title ----
+  // ---- title_card: pure black screen + Electric Pink BlackoutTypewriter headline ----
   if (shot === "title_card") {
     const title = scene.sentence ?? scene.id;
     const titleOpacity = Math.min(1, Math.max(0, t / 24)); // fade in over 24 frames
@@ -172,29 +185,34 @@ const SceneStage = ({
           overflow: "hidden",
         }}
       >
-        <div
+        {/* Electric Pink BlackoutTypewriter headline — 56px bold with pink glow */}
+        <svg
+          width="1920"
+          height="1080"
           style={{
             position: "absolute",
-            left: "50%",
-            top: "50%",
-            transform: `translate(-50%, -50%) scale(${titleScale})`,
-            transformOrigin: "center center",
+            left: 0,
+            top: 0,
             opacity: titleOpacity,
-            color: "#FFFFFF",
-            fontSize: 78,
-            fontWeight: 800,
-            fontStyle: "italic",
-            fontFamily: "Georgia, 'Times New Roman', serif",
-            textAlign: "center",
-            lineHeight: 1.15,
-            maxWidth: 1600,
+            transform: `scale(${titleScale})`,
+            transformOrigin: "center center",
             zIndex: 20,
             pointerEvents: "none",
-            textShadow: "0 2px 0 rgba(0,0,0,0.6)",
+            display: "block",
           }}
         >
-          {title}
-        </div>
+          <BlackoutTypewriter
+            x={120}
+            y={340}
+            text={title}
+            fontSize={56}
+            textColor={ELECTRIC_PINK}
+            highlightColor="transparent"
+            redactionColor="transparent"
+            width={1680}
+            lineHeight={64}
+          />
+        </svg>
       </div>
     );
   }
@@ -212,12 +230,16 @@ const SceneStage = ({
     />
   ) : null;
 
+  // Build the combined camera transform: drift + slide + crash zoom + shake
+  const baseTransform = `scale(${cameraStyle.zoom * scalePunch}) translate(${cameraStyle.panX + slideX}px, ${cameraStyle.panY}px)`;
+  const combinedTransform = cameraTransform ? cameraTransform : (shakeTransform ?? baseTransform);
+
   return (
     <div
       style={{
         position: "absolute",
         inset: 0,
-        transform: `scale(${cameraStyle.zoom * scalePunch}) translate(${cameraStyle.panX + slideX}px, ${cameraStyle.panY}px)`,
+        transform: combinedTransform,
         transformOrigin: "center center",
         zIndex: 10,
         overflow: "hidden",
@@ -252,7 +274,7 @@ const SceneStage = ({
               zIndex: scene.environment === "office_desk" ? 5 : 15,
             },
           ];
-          return chars.map((c: { persona?: string; pose?: string; expression?: string; prop?: string; anchor?: string; x?: number; y?: number; rigScale?: number; darkBg?: boolean; zIndex?: number }, i: number) => {
+          return chars.map((c: { persona?: string; pose?: string; expression?: string; prop?: string; anchor?: string; x?: number; y?: number; rigScale?: number; darkBg?: boolean; zIndex?: number; headGear?: React.ReactNode; torsoOverlay?: React.ReactNode; handAura?: { color?: string; glowSize?: number; pulse?: boolean } }, i: number) => {
             const isCloseUp = shot === "close_up";
             const desk = scene.environment === "office_desk";
             const scaleStr = isCloseUp ? `scale(${c.rigScale ?? 1.65})` : `scale(${c.rigScale ?? 1})`;
@@ -283,11 +305,40 @@ const SceneStage = ({
                   y={0}
                   rigScale={isCloseUp ? 1 : (c.rigScale ?? 1)}
                   darkBg={c.darkBg ?? false}
+                  headGear={c.headGear}
+                  torsoOverlay={c.torsoOverlay}
+                  handAura={c.handAura}
                 />
               </div>
             );
           });
         })()}
+
+        {/* Split screen VS panels for face-off scenes (cameraType === "split") */}
+        {cameraType === "split" && (
+          <div style={{ position: "absolute", inset: 0, zIndex: 30, pointerEvents: "none" }}>
+            {splitScreenVS({ panelCount: 2, width: 1920, height: 1080, gap: 12, activePanel: 0 }).panelStyles.map((ps, i) => (
+              <div key={i} style={ps}>
+                <StickmanRig
+                  persona={i === 0 ? "dr_doom" : "iron_man"}
+                  pose="calculating"
+                  expression={i === 0 ? "smug" : "hopeful"}
+                  prop={i === 0 ? "briefcase" : "card"}
+                  frame={currentFrame}
+                  sceneStart={scene.startFrame}
+                  chartPeakFrame={chartPeakFrame}
+                  x={0}
+                  y={300}
+                  rigScale={0.85}
+                  darkBg={true}
+                  headGear={i === 0 ? doom_monarch_skin.headGear : crimson_hero_skin.headGear}
+                  torsoOverlay={i === 0 ? doom_monarch_skin.torsoOverlay : crimson_hero_skin.torsoOverlay}
+                  handAura={i === 0 ? doom_monarch_skin.handAura : crimson_hero_skin.handAura}
+                />
+              </div>
+            ))}
+          </div>
+        )}
 
         {scene.environment === "office_desk" && shot !== "close_up" && (
           <>
@@ -320,25 +371,60 @@ const SceneContent = ({
   renderMode,
   theme,
   totalFrames,
+  sceneIndex,
 }: {
   scene: Scene;
   renderMode: "draft" | "final";
   theme?: Theme;
   totalFrames?: number;
+  sceneIndex: number;
 }) => {
+  const currentFrame = useCurrentFrame();
+  const t = currentFrame;
+
   const fallbackDuration =
-    scene.durationInFrames ?? (totalFrames ? Math.floor(totalFrames / 8) : 225);
-  const durationInFrames = fallbackDuration > 0 ? fallbackDuration : 225;
+    scene.durationInFrames ?? (totalFrames ? Math.floor(totalFrames / 8) : 180);
+  const durationInFrames = fallbackDuration > 0 ? fallbackDuration : 180;
+
+  // Crisp SFX per scene (generated in CI via edge-tts + wav steps)
+  const sceneSfx = scene.sfx ?? "pop";
+
+  // Camera motion by scene.camera type
+  const cameraType = scene.camera ?? "drift";
+  const crashZoomTransform = cameraType === "crashzoom" ? crashZoom({
+    t,
+    durationInFrames,
+    startFrame: 6,
+    zoomStart: 1.0,
+    zoomEnd: 2.2,
+    durationFrames: 14,
+  }).transform : null;
+  const whipPanTransform = cameraType === "whipan" ? whipPan({
+    t,
+    durationInFrames,
+    startFrame: 0,
+    distance: 1920,
+    durationFrames: 10,
+  }).transform : null;
 
   return (
     <Sequence key={scene.id} from={scene.startFrame} durationInFrames={durationInFrames}>
-      <Audio src={scene.audioFile} />
-      {scene.sfx && <Audio src={`public/assets/${scene.sfx}.wav`} />}
+      {/* Neural voiceover per scene (edge-tts, en-US-ChristopherNeural) */}
+      <Audio src={staticFile(`sfx/vo_scene_${sceneIndex + 1}.mp3`)} />
+      {/* Crisp pop/whoosh SFX (<0.3s, no long tones) */}
+      {sceneSfx && <Audio src={staticFile(`sfx/${sceneSfx}.wav`)} />}
       <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
         {scene.template === "qr_midroll" || scene.template === "qr_endcard" ? (
           <QRCodeOverlay scene={scene} renderMode={renderMode} />
         ) : (
-          <SceneStage scene={scene} renderMode={renderMode} theme={theme} durationInFrames={durationInFrames} />
+          <SceneStage
+            scene={scene}
+            renderMode={renderMode}
+            theme={theme}
+            durationInFrames={durationInFrames}
+            cameraTransform={crashZoomTransform ?? whipPanTransform}
+            cameraType={cameraType}
+          />
         )}
       </div>
       {/* Per-scene Paper Billions icon badges / price tag / rubber stamp overlays (fixed screen layer) */}
@@ -347,28 +433,72 @@ const SceneContent = ({
         height="1080"
         style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", zIndex: 40, pointerEvents: "none", display: "block", margin: 0, padding: 0 }}
       >
-        {/* Large lucide-react icon badges: size 80 inside comic-bordered circles */}
+        {/* Large lucide-react icon badges: bold 116px circles, 72px icons */}
         {scene.icons?.map?.((name: string, i: number) => (
-          <UniversalIconBadge key={`icon-${name}-${i}`} name={name} size={80} x={260 + i * 560} y={340} />
+          <UniversalIconBadge key={`icon-${name}-${i}`} name={name} size={116} x={260 + i * 420} y={300} iconSize={72} />
         ))}
-        {/* Angled price tag callout — top-left origin, safe inset so never clipped at left edge */}
-        {scene.priceTag && (
-          <PriceTagBadge
-            left={72}
-            top={56}
-            text={scene.priceTag.text}
-            color={scene.priceTag.color ?? "#FACC15"}
-            rotate={scene.priceTag.rotate ?? -4}
+        {/* Speech/thought bubble overlay */}
+        {scene.bubble && (
+          <SpeechThoughtBubble
+            x={scene.bubble.x ?? 1100}
+            y={scene.bubble.y ?? 220}
+            text={scene.bubble.text}
+            type={scene.bubble.type ?? "speech"}
+            bubbleColor="#FFFFFF"
+            textColor={INK}
+            fontSize={26}
+            tailDirection={scene.bubble.tailDirection ?? "down"}
           />
         )}
-        {/* Slamming rubber stamp — top-left origin, safe inset so never clipped at left edge */}
+        {/* Versus "VS" badge for split screen face-offs */}
+        {scene.versus && (
+          <VersusBadge
+            x={960}
+            y={420}
+            size={192}
+            color={ELECTRIC_PINK}
+            textColor="#FFFFFF"
+          />
+        )}
+        {/* Stat compare meter for VS scenes */}
+        {scene.statCompare && (
+          <g transform="translate(120, 560)">
+            <StatCompareMeter
+              x={0}
+              y={0}
+              width={1680}
+              height={260}
+              leftLabel={scene.statCompare.leftLabel ?? "DOOM"}
+              rightLabel={scene.statCompare.rightLabel ?? "HERO"}
+              leftValue={scene.statCompare.leftValue ?? 85}
+              rightValue={scene.statCompare.rightValue ?? 75}
+              leftColor={scene.statCompare.leftColor ?? "#15803D"}
+              rightColor={scene.statCompare.rightColor ?? "#DC2626"}
+            />
+          </g>
+        )}
+        {/* Angled price tag callout — safe zone: left: 96, top: 64 so never clipped at left edge */}
+        {scene.priceTag && (
+          <PriceTagBadge
+            left={96}
+            top={64}
+            text={scene.priceTag.text}
+            color={scene.priceTag.color ?? ELECTRIC_PINK}
+            textColor="#FFFFFF"
+            rotate={scene.priceTag.rotate ?? -4}
+            size={340}
+          />
+        )}
+        {/* Slamming rubber stamp — safe zone: left: 96, top: 64 so never clipped at left edge */}
         {scene.stamp && (
           <RubberStamp
-            left={72}
-            top={56}
+            left={96}
+            top={64}
             text={scene.stamp.text}
             color={scene.stamp.color ?? "#EF4444"}
+            textColor="#FFFFFF"
             rotate={scene.stamp.rotate ?? -6}
+            size={300}
           />
         )}
       </svg>
@@ -409,11 +539,9 @@ const MainVideo = ({ scenes, renderMode, theme, totalFrames }: MainVideoProps) =
           boxShadow: "inset 0 0 200px rgba(0,0,0,0.06)",
         }}
       >
-        {/* Ambient bed plays under the entire video (generated in CI via scripts/generate_sfx.py) */}
-        <Audio src="public/assets/ambient_bed.wav" />
-        {displayScenes.map((scene) => (
+        {displayScenes.map((scene, sceneIndex) => (
           <SceneErrorBoundary key={scene.id} sceneId={scene.id}>
-            <SceneContent scene={scene} renderMode={renderModeFinal} theme={themeFinal} totalFrames={totalFrames} />
+            <SceneContent scene={scene} renderMode={renderModeFinal} theme={themeFinal} totalFrames={totalFrames} sceneIndex={sceneIndex} />
           </SceneErrorBoundary>
         ))}
       </div>
