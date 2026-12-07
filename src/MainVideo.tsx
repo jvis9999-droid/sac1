@@ -540,6 +540,8 @@ const MainVideo = ({ scenes, renderMode, theme, totalFrames }: MainVideoProps) =
 
   return (
     <div style={{ width, height, background: themeFinal?.paperTint ?? PAPER, position: "relative", overflow: "hidden", zIndex: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+      {/* TEST MARKER: bright magenta at absolute top-left (0,0). Proves MainVideo executes and there is no left-edge offset/beige strip. */}
+      <div style={{ position: "absolute", left: 0, top: 0, width: 120, height: 40, background: "#FF00FF", zIndex: 10000, pointerEvents: "none" }} />
       <div
         style={{
           width: 1920,
