@@ -213,7 +213,7 @@ const DenseSceneProps = ({
         {[100, 160, 220].map((gy) => (
           <line key={gy} x1="720" y1={140 + gy} x2="1200" y2={140 + gy} stroke="#334155" strokeWidth="1" opacity="0.4" />
         ))}
-        {[860, 960, 1060}.map((gx) => (
+        {[860, 960, 1060].map((gx) => (
           <line key={gx} x1={gx} y1="140" x2={gx} y2="360" stroke="#334155" strokeWidth="1" opacity="0.4" />
         ))}
         {/* Rising chart line (green) with arrow head - adjusted for centered screen */}
