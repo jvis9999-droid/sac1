@@ -30,7 +30,7 @@
 - Gemini Available: google/gemini-2.5-pro and google/gemini-2.5-flash via `{env:GEMINI_API_KEY}` + `/model` switch
 - Cloud Validator: Gemini 2.5 Flash refines poses, charts, SFX (falls back to local manifest if API hiccups)
 - Dedicated Quota: Uses its own Google AI Studio project (stickman-animate-cloud)
-- Default Voice: Puck (Narrator), Fenrir (Character)
+- Default Voice: en-US-AndrewMultilingualNeural (fallback: en-US-BrianMultilingualNeural), rate -15%, pitch +0Hz (edge-tts, deadpan conversational delivery)
 - Default Render Mode: draft (640x360) until user switches to final (1920x1080)
 - Cloud Chunks: 4 parallel workers on GitHub Actions
 - Template Architecture (ACTIVE, build 32): `src/templates/` with 7 folders, each with `index.ts` barrel:
@@ -77,3 +77,14 @@
 - learn_style.py: auto-finds reference/*.mp4, uploads COMPLETE video via Gemini Files API resumable protocol (X-Goog-Upload-Protocol: resumable to /upload/v1beta/files), polls GET /v1beta/files/{id} until ACTIVE, calls gemini-2.5-flash with generationConfig.mediaResolution=MEDIA_RESOLUTION_LOW, DELETEs remote file, writes STYLE_BLUEPRINT.md. (Live upload blocked in this env: outbound POST bodies throttled; script is spec-compliant and runs once bandwidth allows.)
 - Scene-2+ blank fix + positioning (build 27): no Remotion interpolate()/spring() calls exist in src (all animation uses clamped JS Math.min/max, so no non-monotonic / b<=a inputRange crash). Added React SceneErrorBoundary wrapping each SceneContent so one scene's throw never blanks the rest of the video. StickmanRig moved to top: 350, left: 170 and rendered at width={360} height={470} (viewBox kept 380x500) so head clears the office_desk wall frame and wall_street tickers. Caption pill moved up to bottom: 165, left: 160, right: 160, zIndex: 40 to clear the video scrub bar.
 - Build 28 (blank-chunks root cause): Remotion useCurrentFrame() inside a <Sequence from={scene.startFrame}> returns the frame RELATIVE to sequence start (docs: "if wrapped in a Sequence, returns frame relative to when Sequence starts"). SceneStage/StickmanRig/SceneBackdrops/FinanceWidgets computed `t = currentFrame - sceneStart`, double-subtracting sceneStart → t negative → isEntering=true → slideX huge → content slid off-screen → blank cream (#F7F4EB). Fixed all four to `t = currentFrame` (already sequence-relative). Scene-1 (from=0, sceneStart=0) was the only one rendering before — matching "chunk 1 works, chunks 2-4 blank."
+
+## Electric Pink / Paper Billions Upgrade (build 44)
+- Typography: `BlackoutTypewriter` and main scene headlines in Electric Pink `#FF2E93` (56px bold, pink text-shadow glow on dark scenes, crisp `2px` #111827 outline on light paper scenes).
+- Safe-zone badges: `PriceTagBadge` and `RubberStamp` at `left: 96, top: 64` so `"$40 TRILLION"` and `"TOP SECRET"` are never clipped at left edge.
+- UniversalIconBadge: bold 116px circles with 72px lucide-react icons.
+- Voiceover: edge-tts (`en-US-ChristopherNeural`) neural voiceover per scene (`public/assets/vo_scene_{i}.mp3`), replacing the prolonged sine-wave ambient_bed beep. Crisp `<0.3s` `pop.wav` and `whoosh.wav` SFX.
+- Pacing: Paper Billions 10 scenes × 6s = 60s. Active character motion (talk-bounce `Math.sin(frame * 0.6) * 4px`, animated mouth sync, slide-in entrance, expressive arm angles). Dynamic camera (CrashZoom, WhipPan, ThreePanelSplit/SplitScreenVS every 6s).
+- Manifest: 10 fast-paced scenes in `project/manifest.json` (SpaceAndCosmos, boardroom, ThreePanelSplit, secret_lab, city_street night, VehiclePOV, castle_throne, EverydayRoom interrogation, SplitScreenVS, WorldMap).
+- CI: `.github/workflows/render.yml` installs `edge-tts` (`pip install edge-tts`), runs Python step to generate voiceover + SFX from scene `"narration"` text, copies `public/assets/` into bundle. SFX path: `assets/${sceneSfx}.wav`; voiceover path: `assets/vo_scene_${i}.mp3`.
+- All scene types read cleanly from `src/templates/` (`1_backgrounds` through `7_audio_sfx`) — future videos only require a new `project/manifest.json` + `manifest_gz_b64` render trigger.
+- Render succeeded: `DRAFT_360p.mp4` downloaded to `out/draft-360p/`, remote artifact deleted (storage at 0 MB).
