@@ -79,7 +79,7 @@ jobs:
           print(f"[voiceover] Generating audio for {len(scenes)} scenes")
 
           # Generate per-scene neural voiceover via edge-tts (Python API)
-          import asyncio
+          import asyncio, traceback
           import edge_tts
 
           async def generate_voiceover(text, voice, out_path):
@@ -90,8 +90,14 @@ jobs:
               narration = scene.get("narration") or scene.get("sentence", "")
               out_mp3 = sfx_dir / f"vo_scene_{i}.mp3"
               print(f"[voiceover] Scene {i}: {narration[:60]}...")
-              asyncio.run(generate_voiceover(narration, "en-US-ChristopherNeural", out_mp3))
-              print(f"[voiceover] Wrote {out_mp3}")
+              try:
+                  asyncio.run(generate_voiceover(narration, "en-US-ChristopherNeural", out_mp3))
+                  print(f"[voiceover] Wrote {out_mp3} ({out_mp3.stat().st_size} bytes)")
+              except Exception as e:
+                  print(f"[voiceover] ERROR on scene {i}: {e}")
+                  traceback.print_exc()
+                  out_mp3.write_bytes(b"")
+                  print(f"[voiceover] Wrote empty fallback {out_mp3}")
 
           # Generate crisp <0.3s pop.wav and whoosh.wav SFX (no long tones)
           def write_wav(path, samples):
