@@ -203,3 +203,139 @@ export const screenShake = ({
 
   return { transform: `translate(${shakeX}px, ${shakeY}px)` };
 };
+
+// ============================================================================
+// TORN PAPER SPLIT — 2-panel and 3-panel vertical splits with jagged paper edges
+// ============================================================================
+export type TornPaperSplitProps = {
+  panelCount?: 2 | 3;
+  width?: number;
+  height?: number;
+  gap?: number;             // jagged tear width
+  activePanel?: number;     // which panel gets highlight border
+  tearColor?: string;       // default #18181B
+  paperColor?: string;      // default #FAF7F0
+};
+
+export const tornPaperSplit = ({
+  panelCount = 2,
+  width = 1920,
+  height = 1080,
+  gap = 24,
+  activePanel = 0,
+  tearColor = "#18181B",
+  paperColor = "#FAF7F0",
+}: TornPaperSplitProps): {
+  transform: string;
+  panelStyles: React.CSSProperties[];
+  tearStyles: React.CSSProperties[];
+} => {
+  const panelWidth = (width - gap * (panelCount - 1)) / panelCount;
+  const panelStyles: React.CSSProperties[] = [];
+  const tearStyles: React.CSSProperties[] = [];
+
+  // Jagged tear path SVG data
+  const tearPath = (x: number, h: number) => {
+    const points: string[] = [];
+    let cy = 0;
+    points.push(`M${x} 0`);
+    for (let i = 1; i < 12; i++) {
+      const nx = x + (i % 2 === 0 ? -6 : 6);
+      const ny = (h / 12) * i;
+      points.push(`L${nx} ${ny}`);
+      cy = ny;
+    }
+    points.push(`L${x} ${h}`);
+    return points.join(" ");
+  };
+
+  for (let i = 0; i < panelCount; i++) {
+    const isActive = i === activePanel;
+    panelStyles.push({
+      position: "absolute" as const,
+      left: i * (panelWidth + gap),
+      top: 0,
+      width: panelWidth,
+      height,
+      border: isActive ? `6px solid #FACC15` : `2px solid #18181B`,
+      borderRadius: 0,
+      overflow: "hidden",
+      boxShadow: isActive ? "0 0 40px #FACC15" : "none",
+      zIndex: isActive ? 10 : 5,
+      background: paperColor,
+    });
+
+    // Tear between panels
+    if (i < panelCount - 1) {
+      const tearX = (i + 1) * panelWidth + i * gap;
+      tearStyles.push({
+        position: "absolute" as const,
+        left: tearX - 6,
+        top: 0,
+        width: 12,
+        height,
+        zIndex: 8,
+        pointerEvents: "none",
+        background: `url(#tear-${i})`,
+      } as any);
+    }
+  }
+
+  return { transform: "translate(0, 0)", panelStyles, tearStyles };
+};
+
+// ============================================================================
+// VHS REWIND — Scanlines + "<<" overlay for flashbacks
+// ============================================================================
+export type VHSRewindProps = {
+  t: number;
+  width?: number;
+  height?: number;
+  scanlineOpacity?: number;
+  overlayText?: string;
+};
+
+export const vhsRewind = ({
+  t,
+  width = 1920,
+  height = 1080,
+  scanlineOpacity = 0.3,
+  overlayText = "<<",
+}: VHSRewindProps): {
+  transform: string;
+  scanlineStyles: React.CSSProperties;
+  overlayStyles: React.CSSProperties;
+} => {
+  const scanlineStyles: React.CSSProperties = {
+    position: "absolute",
+    inset: 0,
+    width,
+    height,
+    backgroundImage: "linear-gradient(rgba(0,0,0,0.3) 50%, transparent 50%)",
+    backgroundSize: "100% 4px",
+    pointerEvents: "none",
+    zIndex: 50,
+    opacity: scanlineOpacity,
+  };
+
+  const flicker = Math.sin(t * 0.2) * 0.3 + 0.7;
+  const overlayStyles: React.CSSProperties = {
+    position: "absolute",
+    left: 40,
+    top: 40,
+    fontSize: 48,
+    fontWeight: "900",
+    fontFamily: "monospace",
+    color: "#EF4444",
+    zIndex: 51,
+    pointerEvents: "none",
+    opacity: flicker,
+    textShadow: "2px 2px 0 #FFFFFF",
+  };
+
+  return {
+    transform: "translate(0, 0)",
+    scanlineStyles,
+    overlayStyles,
+  };
+};

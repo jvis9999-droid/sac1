@@ -1047,3 +1047,346 @@ export const RubberStamp = ({
     </g>
   );
 };
+
+// ============================================================================
+// DATE / LABEL TAG — Off-white rounded rect tag, 2px dark outline, rotated -3° to +3°
+// Examples: "1946", "AGE 11", "$40T"
+// ============================================================================
+export type DateLabelTagProps = {
+  x?: number;
+  y?: number;
+  text: string;
+  size?: number;          // tag width
+  height?: number;        // tag height
+  rotate?: number;        // degrees, default random -3 to +3
+  fillColor?: string;     // default #F5F1E6
+  outlineColor?: string;  // default #18181B
+  textColor?: string;     // default #18181B
+  fontSize?: number;
+};
+
+export const DateLabelTag = ({
+  x = 960,
+  y = 540,
+  text = "1946",
+  size = 160,
+  height = 56,
+  rotate,
+  fillColor = "#F5F1E6",
+  outlineColor = INK,
+  textColor = "#18181B",
+  fontSize = 28,
+}: DateLabelTagProps) => {
+  const currentFrame = typeof window !== "undefined" ? 0 : 0;
+  const r = rotate != null ? rotate : (Math.sin(currentFrame / 10) * 6 - 3); // -3 to +3
+  const rx = height * 0.5;
+
+  return (
+    <g transform={`translate(${x - size / 2}, ${y - height / 2}) rotate(${r}deg)`} style={{ transformOrigin: "center center" }}>
+      <rect
+        x="0"
+        y="0"
+        width={size}
+        height={height}
+        rx={rx}
+        fill={fillColor}
+        stroke={outlineColor}
+        strokeWidth="2"
+      />
+      <text
+        x={size / 2}
+        y={height / 2 + fontSize * 0.3}
+        fill={textColor}
+        fontSize={fontSize}
+        fontWeight="900"
+        fontFamily="Georgia, serif"
+        textAnchor="middle"
+        dominantBaseline="middle"
+      >
+        {text}
+      </text>
+    </g>
+  );
+};
+
+// ============================================================================
+// FINANCIAL METAPHOR — Numbers as physical props
+// Variants: bullion | cash | scales | gauge | legalpad
+// ============================================================================
+export type FinancialMetaphorProps = {
+  x?: number;
+  y?: number;
+  variant: "bullion" | "cash" | "scales" | "gauge" | "legalpad";
+  label?: string;        // e.g. "$40T"
+  size?: number;         // overall scale
+  accentColor?: string;  // default #EF4444 for red, #FBBF24 for gold
+};
+
+export const FinancialMetaphor = ({
+  x = 960,
+  y = 540,
+  variant = "bullion",
+  label,
+  size = 120,
+  accentColor = "#EF4444",
+}: FinancialMetaphorProps) => {
+  const gx = x - size / 2;
+  const gy = y - size / 2;
+
+  if (variant === "bullion") {
+    // Red/gold bullion block with $40T text
+    return (
+      <g transform={`translate(${gx}, ${gy})`}>
+        <rect x="0" y="0" width={size} height={size * 0.6} rx={size * 0.08} fill="#FBBF24" stroke={INK} strokeWidth="3" />
+        <rect x="0" y="0" width={size} height={size * 0.12} rx={size * 0.08} fill={accentColor} />
+        {label && (
+          <text
+            x={size / 2}
+            y={size * 0.42}
+            fill="#18181B"
+            fontSize={size * 0.35}
+            fontWeight="900"
+            fontFamily="Georgia, serif"
+            textAnchor="middle"
+            dominantBaseline="middle"
+          >
+            {label}
+          </text>
+        )}
+      </g>
+    );
+  }
+
+  if (variant === "cash") {
+    // Green cash stacks
+    return (
+      <g transform={`translate(${gx}, ${gy})`}>
+        {[0, 1, 2].map((i) => (
+          <rect
+            key={i}
+            x={i * 8}
+            y={i * 8}
+            width={size}
+            height={size * 0.25}
+            rx={size * 0.1}
+            fill="#10B981"
+            stroke={INK}
+            strokeWidth="2"
+          />
+        ))}
+        {label && (
+          <text
+            x={size / 2}
+            y={size * 0.6}
+            fill="#18181B"
+            fontSize={size * 0.3}
+            fontWeight="900"
+            fontFamily="Georgia, serif"
+            textAnchor="middle"
+            dominantBaseline="middle"
+          >
+            {label}
+          </text>
+        )}
+      </g>
+    );
+  }
+
+  if (variant === "scales") {
+    // Brass balance scales
+    return (
+      <g transform={`translate(${gx}, ${gy})`}>
+        <line x1={size * 0.2} y1={size * 0.5} x2={size * 0.8} y2={size * 0.5} stroke="#FBBF24" strokeWidth={size * 0.06} strokeLinecap="round" />
+        <line x1={size * 0.5} y1={size * 0.2} x2={size * 0.5} y2={size * 0.5} stroke="#FBBF24" strokeWidth={size * 0.04} strokeLinecap="round" />
+        <rect x={size * 0.15} y={size * 0.55} width={size * 0.2} height={size * 0.15} fill="#FBBF24" stroke={INK} strokeWidth="2" />
+        <rect x={size * 0.65} y={size * 0.55} width={size * 0.2} height={size * 0.15} fill="#FBBF24" stroke={INK} strokeWidth="2" />
+        <circle cx={size * 0.5} cy={size * 0.25} r={size * 0.06} fill="#FBBF24" stroke={INK} strokeWidth="2" />
+      </g>
+    );
+  }
+
+  if (variant === "gauge") {
+    // Analog gauge with red zone
+    const r = size * 0.45;
+    const cx = size / 2;
+    const cy = size * 0.6;
+    return (
+      <g transform={`translate(${gx}, ${gy})`}>
+        <circle cx={cx} cy={cy} r={r} fill="none" stroke={INK} strokeWidth="3" />
+        <path
+          d={`M${cx - r} ${cy} A${r} ${r} 0 0 1 ${cx + r} ${cy}`}
+          fill="none"
+          stroke="#EF4444"
+          strokeWidth={size * 0.08}
+          strokeLinecap="round"
+        />
+        <path
+          d={`M${cx - r * 0.7} ${cy} A${r * 0.7} ${r * 0.7} 0 0 1 ${cx + r * 0.7} ${cy}`}
+          fill="none"
+          stroke="#FBBF24"
+          strokeWidth={size * 0.08}
+          strokeLinecap="round"
+        />
+        <line x1={cx} y1={cy} x2={cx} y2={cy - r * 0.8} stroke={INK} strokeWidth={size * 0.04} strokeLinecap="round" />
+        {label && (
+          <text
+            x={cx}
+            y={cy + r * 1.2}
+            fill="#18181B"
+            fontSize={size * 0.3}
+            fontWeight="900"
+            fontFamily="Georgia, serif"
+            textAnchor="middle"
+            dominantBaseline="middle"
+          >
+            {label}
+          </text>
+        )}
+      </g>
+    );
+  }
+
+  // legalpad — lined legal pad prop
+  return (
+    <g transform={`translate(${gx}, ${gy})`}>
+      <rect x="0" y="0" width={size} height={size * 0.8} rx={size * 0.05} fill="#F5F1E6" stroke={INK} strokeWidth="2" />
+      {/* Red margin line */}
+      <line x1={size * 0.15} y1={size * 0.08} x2={size * 0.15} y2={size * 0.72} stroke="#EF4444" strokeWidth="2" />
+      {/* Blue lines */}
+      {[1, 2, 3, 4].map((i) => (
+        <line
+          key={i}
+          x1={size * 0.2}
+          y1={size * (0.16 + i * 0.12)}
+          x2={size * 0.9}
+          y2={size * (0.16 + i * 0.12)}
+          stroke="#3B82F6"
+          strokeWidth="1"
+          opacity="0.6"
+        />
+      ))}
+      {label && (
+        <text
+          x={size / 2}
+          y={size * 0.4}
+          fill="#18181B"
+          fontSize={size * 0.25}
+          fontFamily="Georgia, serif"
+          textAnchor="middle"
+          dominantBaseline="middle"
+        >
+          {label}
+        </text>
+      )}
+    </g>
+  );
+};
+
+// ============================================================================
+// QUOTE CARD — Dark slate card (#1E2229) with gold highlights, or newspaper/legal-pad props
+// ============================================================================
+export type QuoteCardProps = {
+  x?: number;
+  y?: number;
+  width?: number;
+  height?: number;
+  text: string;
+  style?: "slate" | "newspaper" | "legalpad";
+  textColor?: string;
+  highlightColor?: string;
+  fontSize?: number;
+};
+
+export const QuoteCard = ({
+  x = 960,
+  y = 540,
+  width = 560,
+  height = 260,
+  text = "The only thing we have to fear is fear itself.",
+  style = "slate",
+  textColor = "#FFFFFF",
+  highlightColor = "#FBBF24",
+  fontSize = 24,
+}: QuoteCardProps) => {
+  const gx = x - width / 2;
+  const gy = y - height / 2;
+
+  if (style === "slate") {
+    return (
+      <g transform={`translate(${gx}, ${gy})`}>
+        <rect x="0" y="0" width={width} height={height} rx={width * 0.04} fill="#1E2229" stroke={INK} strokeWidth="2" />
+        {/* Gold highlight bar */}
+        <rect x="0" y="0" width={width} height={height * 0.08} rx={width * 0.04} fill={highlightColor} />
+        <text
+          x={width * 0.06}
+          y={height * 0.4}
+          fill={textColor}
+          fontSize={fontSize}
+          fontStyle="italic"
+          fontFamily="Georgia, serif"
+          textAnchor="start"
+          dominantBaseline="middle"
+          style={{ lineHeight: 1.4 }}
+        >
+          {text}
+        </text>
+      </g>
+    );
+  }
+
+  if (style === "newspaper") {
+    return (
+      <g transform={`translate(${gx}, ${gy})`}>
+        <rect x="0" y="0" width={width} height={height} rx={width * 0.03} fill="#F5F1E6" stroke={INK} strokeWidth="2" />
+        {/* Newspaper masthead line */}
+        <line x1={width * 0.05} y1={height * 0.1} x2={width * 0.95} y2={height * 0.1} stroke={INK} strokeWidth="3" />
+        <text
+          x={width * 0.05}
+          y={height * 0.35}
+          fill={textColor}
+          fontSize={fontSize}
+          fontStyle="italic"
+          fontFamily="Georgia, serif"
+          textAnchor="start"
+          dominantBaseline="middle"
+          style={{ lineHeight: 1.4 }}
+        >
+          {text}
+        </text>
+      </g>
+    );
+  }
+
+  // legalpad style
+  return (
+    <g transform={`translate(${gx}, ${gy})`}>
+      <rect x="0" y="0" width={width} height={height} rx={width * 0.04} fill="#F5F1E6" stroke={INK} strokeWidth="2" />
+      <line x1={width * 0.15} y1={height * 0.08} x2={width * 0.15} y2={height * 0.92} stroke="#EF4444" strokeWidth="2" />
+      {[1, 2, 3].map((i) => (
+        <line
+          key={i}
+          x1={width * 0.2}
+          y1={height * (0.2 + i * 0.2)}
+          x2={width * 0.9}
+          y2={height * (0.2 + i * 0.2)}
+          stroke="#3B82F6"
+          strokeWidth="1"
+          opacity="0.6"
+        />
+      ))}
+      <text
+        x={width * 0.05}
+        y={height * 0.5}
+        fill={textColor}
+        fontSize={fontSize}
+        fontStyle="italic"
+        fontFamily="Georgia, serif"
+        textAnchor="start"
+        dominantBaseline="middle"
+        style={{ lineHeight: 1.4 }}
+      >
+        {text}
+      </text>
+    </g>
+  );
+};

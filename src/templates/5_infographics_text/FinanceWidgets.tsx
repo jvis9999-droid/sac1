@@ -268,6 +268,58 @@ export const BlackoutTypewriter = ({
   );
 };
 
+// ============================================================================
+// BLACK SCREEN TYPEWRITER — #000000 background, white handwritten script font
+// Used every 15–25s for punchlines. Writes/fades in over ~24 frames.
+// ============================================================================
+export type BlackScreenTypewriterProps = {
+  x?: number;
+  y?: number;
+  text: string;
+  fontSize?: number;
+  textColor?: string;
+  width?: number;
+  lineHeight?: number;
+  bgColor?: string;
+};
+
+export const BlackScreenTypewriter = ({
+  x = 0,
+  y = 0,
+  text = "",
+  fontSize = 78,
+  textColor = "#FFFFFF",
+  width = 1920,
+  lineHeight = 96,
+  bgColor = "#000000",
+}: BlackScreenTypewriterProps) => {
+  const currentFrame = typeof window !== "undefined" ? 0 : 0;
+  const t = currentFrame;
+  const charsPerSecond = 12;
+  const charsShown = Math.min(text.length, Math.floor((t / 30) * charsPerSecond));
+  const visibleText = text.slice(0, charsShown);
+  const cursorBlink = Math.floor(t / 15) % 2 === 0 ? "|" : "";
+  const opacity = Math.min(1, Math.max(0, t / 24)); // fade in over 24 frames
+  const scale = 0.85 + 0.15 * Math.min(1, Math.max(0, t / 24));
+
+  return (
+    <g transform={`translate(${x}, ${y}) scale(${scale})`} style={{ transformOrigin: "center center" }} opacity={opacity}>
+      <rect x="0" y="0" width={width} height={lineHeight * 2} fill={bgColor} />
+      <text
+        x="0"
+        y={fontSize * 0.8}
+        fill={textColor}
+        fontSize={fontSize}
+        fontWeight="800"
+        fontStyle="italic"
+        fontFamily="Georgia, serif"
+      >
+        {visibleText}{cursorBlink}
+      </text>
+    </g>
+  );
+};
+
 // ---- TimelineBar: era/issue progression ----
 export type TimelineBarProps = {
   x?: number;

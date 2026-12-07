@@ -10,6 +10,9 @@ export {
   UniversalIconBadge,
   PriceTagBadge,
   RubberStamp,
+  DateLabelTag,
+  FinancialMetaphor,
+  QuoteCard,
 } from "./QRCard";
 export type {
   SpeechThoughtBubbleProps,
@@ -19,4 +22,7 @@ export type {
   UniversalIconBadgeProps,
   PriceTagBadgeProps,
   RubberStampProps,
+  DateLabelTagProps,
+  FinancialMetaphorProps,
+  QuoteCardProps,
 } from "./QRCard";

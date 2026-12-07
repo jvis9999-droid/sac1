@@ -2,6 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 
 const INK = "#18181B";
+const INK_DARK = "#1A1A1A";    // 2.5px dark outline for pill torsos
 const SKIN = "#F1C9A5";        // warm peach head
 const HAIR_DARK = "#1E293B";
 const HAIR_SILVER = "#CBD5E1"; // silver for buffett/executives
@@ -320,8 +321,8 @@ const StickmanRig = ({
           height={torsoH}
           rx={torsoRx}
           fill={SHIRT}
-          stroke={INK}
-          strokeWidth="4"
+          stroke={INK_DARK}
+          strokeWidth="2.5"
         />
         {/* Suit jacket overlay (dark navy) for executive personas */}
         {(persona === "buffett" || persona === "investor_suit") && (
@@ -332,8 +333,8 @@ const StickmanRig = ({
             height={torsoH - 16}
             rx={torsoRx - 8}
             fill={NAVY}
-            stroke={INK}
-            strokeWidth="4"
+            stroke={INK_DARK}
+            strokeWidth="2.5"
           />
         )}
         {/* Sweater overlay */}
@@ -345,8 +346,8 @@ const StickmanRig = ({
             height={torsoH - 16}
             rx={torsoRx - 8}
             fill={SWEATER}
-            stroke={INK}
-            strokeWidth="4"
+            stroke={INK_DARK}
+            strokeWidth="2.5"
           />
         )}
         {/* Red tie */}
