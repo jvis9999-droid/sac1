@@ -96,3 +96,9 @@
 - Varied all 10 scenes in `project/manifest.json` with 10 distinct backdrops: SpaceAndCosmos, EpicAndOfficialInterior(boardroom), HighTechLab, SciFiAndLabInterior(secret_lab), CityStreet(night), VehiclePOV, EverydayRoom(interrogation), WorldMap, split_comparison, wall_street.
 - `gh.exe` located at `C:\Program Files\GitHub CLI\gh.exe` (not on PATH, use full path).
 - GitHub PAT for CI artifact download available via `git credential fill` (host=github.com).
+
+## Visual System Standardization (build 46)
+- STYLE_BLUEPRINT.md rewritten with exact rules from all 3 reference videos (Nvidia Jensen Huang, $40T Debt, Warren Buffett).
+- **PROPS & UI**: `DateLabelTag` (#F5F1E6 off-white tag, 2px #18181B outline, rotated -3° to +3°), `FinancialMetaphor` (bullion blocks, cash stacks, brass scales, analog gauges, legal pads), `QuoteCard` (dark slate #1E2229 with gold highlights, newspaper/legal-pad styles). Added to `src/templates/4_icons_badges/QRCard.tsx`.
+- **CHARACTER RIGS**: Pill-shaped torsos with `2.5px` `#1A1A1A` outline (was 4px #18181B), round heads, dot eyes, expressive eyebrows, thin stick limbs. Navy suits + red ties, casual sweaters/shirts, archetypes (Uncle Sam, founder jackets). Updated `src/templates/2_characters/StickmanRig.tsx`.
+- **TRANSITIONS & CAMERA**: `BlackScreenTypewriter` (#000000 bg, white handwritten script, every 15-25s), `TornPaperSplit` (2/3-panel jagged paper edges), `VHSRewind` (scanlines + "<<" overlay). Shots 2-4s with continuous subtle zoom/pan. Added to `src/templates/6_cameras_motion/CameraMotion.tsx` and `src/templates/5_infographics_text/FinanceWidgets.tsx`.
