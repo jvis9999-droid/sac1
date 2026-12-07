@@ -34,7 +34,7 @@
       "prop": "briefcase",
       "environment": "SpaceAndCosmos",
       "variant": "multiverse_rift",
-      "lighting": "day",
+      "lighting": "night",
       "sfx": "whoosh",
       "voice": "en-US-AndrewMultilingualNeural",
       "pattern_interrupt": "character_callout",
@@ -53,9 +53,9 @@
       "stamp": null,
       "visual_prompt": "Deep space multiverse rift with glowing Paper Billions aesthetic, warm paper #F5F0E6 tint, crisp comic ink outlines, flat vector cartoon style, no text",
       "theme": {
-        "paperTint": "#FAF7F0",
-        "envProp": "map_silhouette",
-        "vignetteStrength": 0.3,
+        "paperTint": "#16213E",
+        "envProp": "none",
+        "vignetteStrength": 0.5,
         "dotGridOpacity": 0.12
       }
     },
@@ -86,7 +86,8 @@
       "pose": "pointing",
       "icons": [
         "Landmark",
-        "AlertTriangle"
+        "AlertTriangle",
+        "DollarSign"
       ],
       "priceTag": {
         "text": "$40 TRILLION",
@@ -96,9 +97,9 @@
       "stamp": null,
       "visual_prompt": "Boardroom with framed charts and bookshelves, investor in suit pointing at rising debt chart, warm paper aesthetic, crisp ink outlines",
       "theme": {
-        "paperTint": "#FAF7F0",
+        "paperTint": "#F5F2EB",
         "envProp": "desk",
-        "vignetteStrength": 0.3,
+        "vignetteStrength": 0.25,
         "dotGridOpacity": 0.12
       }
     },
@@ -112,18 +113,18 @@
       "chartPeakFrame": 90,
       "template": "stickman_scene",
       "shot": "desk_wide",
-      "camera": "split",
-      "panelCount": 3,
+      "camera": "whipan",
       "persona": "default",
       "stickmanPose": "swiping",
       "expression": "shocked",
       "prop": "warning",
-      "environment": "split_comparison",
-      "lighting": "day",
+      "environment": "HighTechLab",
+      "variant": "secret_lab",
+      "lighting": "night",
       "sfx": "ding",
       "voice": "en-US-AndrewMultilingualNeural",
-      "pattern_interrupt": "split_comparison",
-      "background": "split_comparison",
+      "pattern_interrupt": "chart_focus",
+      "background": "HighTechLab",
       "character": "default",
       "pose": "swiping",
       "icons": [
@@ -133,11 +134,11 @@
       ],
       "priceTag": null,
       "stamp": null,
-      "visual_prompt": "Three panel split showing PRINT BORROW INFLATE with money icons, warm paper aesthetic",
+      "visual_prompt": "High-tech lab with glowing conduits and monitors, print borrow inflate money icons, warm paper aesthetic",
       "theme": {
-        "paperTint": "#FAF7F0",
-        "envProp": "none",
-        "vignetteStrength": 0.3,
+        "paperTint": "#16213E",
+        "envProp": "wall_monitors",
+        "vignetteStrength": 0.5,
         "dotGridOpacity": 0.12
       }
     },
@@ -158,7 +159,7 @@
       "prop": "card",
       "environment": "SciFiAndLabInterior",
       "variant": "secret_lab",
-      "lighting": "day",
+      "lighting": "night",
       "sfx": "whoosh",
       "voice": "en-US-AndrewMultilingualNeural",
       "pattern_interrupt": "character_callout",
@@ -176,9 +177,9 @@
       },
       "visual_prompt": "Secret lab with glowing console and animated waveforms, crimson hero beside console, warm paper aesthetic",
       "theme": {
-        "paperTint": "#FAF7F0",
+        "paperTint": "#16213E",
         "envProp": "wall_monitors",
-        "vignetteStrength": 0.3,
+        "vignetteStrength": 0.5,
         "dotGridOpacity": 0.12
       }
     },
@@ -197,16 +198,19 @@
       "stickmanPose": "swiping",
       "expression": "shocked",
       "prop": "warning",
-      "environment": "UrbanAndExterior",
+      "environment": "CityStreet",
       "variant": "city_street",
       "lighting": "night",
       "sfx": "thud",
       "voice": "en-US-AndrewMultilingualNeural",
       "pattern_interrupt": "dialogue_banter",
-      "background": "city_street",
+      "background": "CityStreet",
       "character": "default",
       "pose": "swiping",
-      "icons": [],
+      "icons": [
+        "AlertTriangle",
+        "DollarSign"
+      ],
       "priceTag": null,
       "stamp": null,
       "bubble": {
@@ -225,18 +229,18 @@
           "x": 500,
           "y": 430,
           "rigScale": 1,
-          "darkBg": false
+          "darkBg": true
         }
       ],
       "crowd": {
         "count": 5,
         "reaction": "shocked"
       },
-      "visual_prompt": "City street at night, shocked crowd on sidewalk, warm paper aesthetic, crisp comic ink",
+      "visual_prompt": "City street at night, layered skyline with lit windows, shocked crowd on sidewalk, warm paper aesthetic, crisp comic ink",
       "theme": {
-        "paperTint": "#FAF7F0",
+        "paperTint": "#16213E",
         "envProp": "city_silhouette",
-        "vignetteStrength": 0.3,
+        "vignetteStrength": 0.5,
         "dotGridOpacity": 0.12
       }
     },
@@ -276,9 +280,9 @@
       "stamp": null,
       "visual_prompt": "Car interior POV driving at night, dashboard with ticking clock, warning light on, warm paper aesthetic",
       "theme": {
-        "paperTint": "#FAF7F0",
+        "paperTint": "#16213E",
         "envProp": "none",
-        "vignetteStrength": 0.3,
+        "vignetteStrength": 0.5,
         "dotGridOpacity": 0.12
       }
     },
@@ -291,24 +295,24 @@
       "durationInFrames": 180,
       "chartPeakFrame": 90,
       "template": "stickman_scene",
-      "shot": "desk_wide",
-      "camera": "drift",
+      "shot": "close_up",
+      "camera": "crashzoom",
       "persona": "dr_doom",
       "stickmanPose": "calculating",
       "expression": "smug",
       "prop": "briefcase",
-      "environment": "EpicAndOfficialInterior",
-      "variant": "castle_throne",
-      "bgTheme": "castle",
+      "environment": "EverydayRoom",
+      "variant": "interrogation_room",
       "lighting": "day",
       "sfx": "ding",
       "voice": "en-US-AndrewMultilingualNeural",
       "pattern_interrupt": "character_callout",
-      "background": "castle_throne",
+      "background": "interrogation_room",
       "character": "doom_monarch",
       "pose": "calculating",
       "icons": [
-        "Crown"
+        "Crown",
+        "Eye"
       ],
       "priceTag": null,
       "stamp": null,
@@ -339,11 +343,11 @@
         "glowSize": 30,
         "pulse": true
       },
-      "visual_prompt": "Castle throne room, doom monarch with emerald hood and mask, green hand aura, floating scroll, warm paper aesthetic",
+      "visual_prompt": "Interrogation room, doom monarch with emerald hood and mask, green hand aura, floating scroll, warm paper aesthetic",
       "theme": {
-        "paperTint": "#FAF7F0",
-        "envProp": "desk",
-        "vignetteStrength": 0.3,
+        "paperTint": "#F5F2EB",
+        "envProp": "none",
+        "vignetteStrength": 0.25,
         "dotGridOpacity": 0.12
       }
     },
@@ -356,34 +360,34 @@
       "durationInFrames": 180,
       "chartPeakFrame": 90,
       "template": "stickman_scene",
-      "shot": "close_up",
-      "camera": "crashzoom",
+      "shot": "desk_wide",
+      "camera": "drift",
       "persona": "default",
       "stickmanPose": "pointing",
       "expression": "stressed",
       "prop": "magnifier",
-      "environment": "EverydayRoom",
-      "variant": "interrogation_room",
+      "environment": "WorldMap",
       "lighting": "day",
       "sfx": "thud",
       "voice": "en-US-AndrewMultilingualNeural",
       "pattern_interrupt": "character_callout",
-      "background": "interrogation_room",
+      "background": "WorldMap",
       "character": "default",
       "pose": "pointing",
       "icons": [
-        "Eye"
+        "Globe",
+        "MapPin"
       ],
       "priceTag": null,
       "stamp": {
         "text": "EXPOSED",
         "color": "#DC2626"
       },
-      "visual_prompt": "Interrogation room, shadowy silhouette under bright light, exposed stamp, warm paper aesthetic",
+      "visual_prompt": "World map with animated pins and glowing routes, exposed stamp, warm paper aesthetic",
       "theme": {
-        "paperTint": "#FAF7F0",
-        "envProp": "none",
-        "vignetteStrength": 0.3,
+        "paperTint": "#F5F2EB",
+        "envProp": "map_silhouette",
+        "vignetteStrength": 0.25,
         "dotGridOpacity": 0.12
       }
     },
@@ -468,21 +472,22 @@
       "template": "stickman_scene",
       "shot": "desk_wide",
       "camera": "drift",
-      "persona": "default",
+      "persona": "investor_suit",
       "stickmanPose": "presenting",
       "expression": "hopeful",
       "prop": "briefcase",
-      "environment": "WorldMap",
+      "environment": "wall_street",
       "lighting": "day",
       "sfx": "pop",
       "voice": "en-US-AndrewMultilingualNeural",
       "pattern_interrupt": "character_callout",
-      "background": "WorldMap",
-      "character": "default",
+      "background": "wall_street",
+      "character": "investor_suit",
       "pose": "presenting",
       "icons": [
-        "Globe",
-        "Send"
+        "DollarSign",
+        "Send",
+        "Zap"
       ],
       "priceTag": {
         "text": "SUBSCRIBE FOR PART 2",
@@ -490,11 +495,11 @@
         "rotate": -4
       },
       "stamp": null,
-      "visual_prompt": "World map with animated pins and glowing routes, subscribe call to action, warm paper aesthetic",
+      "visual_prompt": "Wall Street trading floor with ticker boards and rising charts, subscribe call to action, warm paper aesthetic",
       "theme": {
-        "paperTint": "#FAF7F0",
-        "envProp": "map_silhouette",
-        "vignetteStrength": 0.3,
+        "paperTint": "#F5F2EB",
+        "envProp": "ticker",
+        "vignetteStrength": 0.25,
         "dotGridOpacity": 0.12
       }
     }

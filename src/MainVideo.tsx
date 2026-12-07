@@ -20,6 +20,9 @@ const PAPER = "#F5F0E6";
 const CREAM = "#F5F0E6";
 const BLACK = "#09090B";
 const ELECTRIC_PINK = "#FF2E93";
+const PAPER_BRIGHT = "#F5F2EB";   // warm off-white textured paper for bright explainer scenes
+const NAVY_DARK = "#16213E";      // rich deep navy/slate for dark/secret scenes
+const NAVY_GLOW = "#2563EB";      // bright blue radial center glow for dark scenes
 
 type Manifest = {
   scenes?: Scene[];
@@ -133,6 +136,229 @@ const BgPropSilhouette = ({ bgProp }: { bgProp?: string }) => {
   );
 };
 
+// ---- Dense storytelling props: no empty rooms ----
+// Renders environment-specific visual density (desk, wall screen, coins, city skyline,
+// crowd bubbles, stat cards, trend arrows, map pins) matched to each scene's shot/environment.
+const DenseSceneProps = ({
+  scene,
+  shot,
+  currentFrame,
+  t,
+}: {
+  scene: any;
+  shot: string;
+  currentFrame: number;
+  t: number;
+}) => {
+  const barGrow = Math.min(1, Math.max(0, t / 60));
+  const pulse = Math.sin(currentFrame / 20) * 0.3 + 0.7;
+  const isDark = (scene.environment ?? "").includes("Space") || (scene.environment ?? "").includes("SciFi") || scene.lighting === "night" || scene.environment === "VehiclePOV";
+
+  // Shared: floating dollar bills/coins (scattered across scene)
+  const floatingBills = [
+    { x: 150, y: 300, r: 0 },
+    { x: 1700, y: 250, r: 40 },
+    { x: 300, y: 700, r: 80 },
+    { x: 1600, y: 750, r: 120 },
+    { x: 900, y: 150, r: 160 },
+  ].map((b, i) => (
+    <g key={i} style={{ transform: `rotate(${b.r}deg)`, transformOrigin: `${b.x}px ${b.y}px` }}>
+      <rect x={b.x} y={b.y} width="44" height="30" fill="#FBBF24" stroke={INK} strokeWidth="4" />
+      <text x={b.x + 22} y={b.y + 22} fontSize="20" fill={INK} fontWeight="bold" fontFamily="monospace" textAnchor="middle" dominantBaseline="middle">$</text>
+      <circle cx={b.x + 10} cy={b.y + 40} r="8" fill="#FACC15" stroke={INK} strokeWidth="2" opacity={0.9} />
+    </g>
+  ));
+
+  // Shared: stacked coin/cash icons (lower-left corner stack)
+  const coinStack = [
+    { x: 120, y: 900 },
+    { x: 150, y: 870 },
+    { x: 180, y: 840 },
+  ].map((c, i) => (
+    <g key={i} transform={`translate(${c.x}, ${c.y})`}>
+      <circle cx="20" cy="20" r="20" fill="#FBBF24" stroke={INK} strokeWidth="4" />
+      <circle cx="20" cy="20" r="10" fill="#F59E0B" />
+      <text x="20" y="26" fontSize="14" fill={INK} fontWeight="bold" fontFamily="monospace" textAnchor="middle" dominantBaseline="middle">$</text>
+    </g>
+  ));
+
+  // ---- Boardroom / Office: wide conference desk + wall screen chart + floating dollars + presenter ----
+  if (scene.environment === "EpicAndOfficialInterior" || scene.environment === "office_desk" || shot === "desk_wide") {
+    return (
+      <g style={{ pointerEvents: "none" }}>
+        {/* Wide conference desk (foreground, overlaps character lower body) */}
+        <rect x="200" y="620" width="1520" height="120" fill="#8B5A2B" stroke={INK} strokeWidth="6" />
+        <rect x="200" y="620" width="1520" height="10" fill={INK} />
+        {/* Desk wood grain detail */}
+        <line x1="200" y1="650" x2="1720" y2="650" stroke="#6B4A2B" strokeWidth="2" opacity="0.6" />
+        <line x1="200" y1="700" x2="1720" y2="700" stroke="#6B4A2B" strokeWidth="2" opacity="0.6" />
+        {/* Wall screen: large glowing wall screen with rising red/green line chart + arrow */}
+        <rect x="1050" y="100" width="720" height="420" fill="#0B0C10" stroke={INK} strokeWidth="6" />
+        <rect x="1070" y="120" width="680" height="380" fill="#1E293B" />
+        {/* Chart grid lines */}
+        {[150, 300, 450, 600].map((gy) => (
+          <line key={gy} x1="1090" y1={120 + gy} x2="1730" y2={120 + gy} stroke="#334155" strokeWidth="1" opacity="0.4" />
+        ))}
+        {[1200, 1400, 1600].map((gx) => (
+          <line key={gx} x1={gx} y1="120" x2={gx} y2="500" stroke="#334155" strokeWidth="1" opacity="0.4" />
+        ))}
+        {/* Rising chart line (green) with arrow head */}
+        <path d={`M1120 480 Q1300 ${300 - 100 * barGrow} 1450 ${220 - 120 * barGrow} T1700 ${100 - 60 * barGrow}`} fill="none" stroke="#10B981" strokeWidth="6" strokeDasharray={`200 ${200 * (1 - barGrow)}`} />
+        <path d={`M1120 480 Q1300 ${300 - 100 * barGrow} 1450 ${220 - 120 * barGrow} T1700 ${100 - 60 * barGrow}`} fill="none" stroke="#10B981" strokeWidth="3" opacity={0.3} />
+        {/* Arrow head at end of rising line */}
+        <path d={`M1680 ${110 - 60 * barGrow} L1710 ${90 - 60 * barGrow} L1690 ${100 - 60 * barGrow} Z`} fill="#10B981" stroke={INK} strokeWidth="2" />
+        {/* Dip line (red) below */}
+        <path d={`M1120 300 Q1300 ${340 + 60 * barGrow} 1450 ${380 + 40 * barGrow} T1700 ${420 + 20 * barGrow}`} fill="none" stroke="#EF4444" strokeWidth="5" strokeDasharray={`180 ${180 * (1 - barGrow)}`} opacity={0.9} />
+        {/* Screen title */}
+        <text x="1410" y="150" fontSize="30" fill="#FFFFFF" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle">DEBT CURVE</text>
+        {/* Floating dollar bills across boardroom */}
+        {floatingBills}
+        {/* Stacked coins bottom-left */}
+        {coinStack}
+        {/* Presenter pointer arrow from character to chart */}
+        <line x1="850" y1="520" x2="1140" y2="300" stroke="#FBBF24" strokeWidth="5" strokeLinecap="round" />
+        <path d="M1130 290 L1160 310 L1110 310 Z" fill="#FBBF24" stroke={INK} strokeWidth="2" />
+      </g>
+    );
+  }
+
+  // ---- City / Crowd: layered skyline with lit windows, clouds, streetlamps, sidewalk + shocked crowd bubbles ----
+  if (scene.environment === "UrbanAndExterior" || scene.environment === "CityStreet" || scene.environment === "city_crisis") {
+    return (
+      <g style={{ pointerEvents: "none" }}>
+        {/* Sky with drifting clouds */}
+        <ellipse cx={200 + Math.sin(currentFrame / 60) * 10} cy="150" rx="130" ry="60" fill="#FFFFFF" opacity="0.7" />
+        <ellipse cx={900 + Math.cos(currentFrame / 70) * 12} cy="180" rx="160" ry="70" fill="#FFFFFF" opacity="0.6" />
+        <ellipse cx={1500 + Math.sin(currentFrame / 60) * 10} cy="140" rx="130" ry="60" fill="#FFFFFF" opacity="0.7" />
+        {/* Layered city skyline buildings with lit yellow windows */}
+        <g fill="#1E293B" stroke={INK} strokeWidth="3">
+          <rect x="0" y="420" width="260" height="400" />
+          {[60, 110, 160, 210].map((wx) => (
+            <g key={wx}>
+              <rect x={wx} y="460" width="34" height="44" fill="#FACC15" opacity="0.9" />
+              <rect x={wx} y="520" width="34" height="44" fill="#FACC15" opacity="0.9" />
+              <rect x={wx} y="580" width="34" height="44" fill="#FACC15" opacity="0.9" />
+            </g>
+          ))}
+          <rect x="300" y="340" width="320" height="480" />
+          {[340, 400, 460, 520, 580].map((wx) => (
+            <g key={wx}>
+              <rect x={wx} y="380" width="34" height="44" fill="#FACC15" opacity="0.9" />
+              <rect x={wx} y="440" width="34" height="44" fill="#FACC15" opacity="0.9" />
+              <rect x={wx} y="500" width="34" height="44" fill="#FACC15" opacity="0.9" />
+              <rect x={wx} y="560" width="34" height="44" fill="#FACC15" opacity="0.9" />
+            </g>
+          ))}
+          <rect x="700" y="300" width="300" height="520" />
+          {[740, 800, 860, 920, 980].map((wx) => (
+            <g key={wx}>
+              <rect x={wx} y="340" width="34" height="44" fill="#FACC15" opacity="0.9" />
+              <rect x={wx} y="400" width="34" height="44" fill="#FACC15" opacity="0.9" />
+              <rect x={wx} y="460" width="34" height="44" fill="#FACC15" opacity="0.9" />
+              <rect x={wx} y="520" width="34" height="44" fill="#FACC15" opacity="0.9" />
+              <rect x={wx} y="580" width="34" height="44" fill="#FACC15" opacity="0.9" />
+            </g>
+          ))}
+          <rect x="1100" y="380" width="260" height="440" />
+          {[1140, 1200, 1260, 1320].map((wx) => (
+            <g key={wx}>
+              <rect x={wx} y="420" width="34" height="44" fill="#FACC15" opacity="0.9" />
+              <rect x={wx} y="480" width="34" height="44" fill="#FACC15" opacity="0.9" />
+              <rect x={wx} y="540" width="34" height="44" fill="#FACC15" opacity="0.9" />
+              <rect x={wx} y="600" width="34" height="44" fill="#FACC15" opacity="0.9" />
+            </g>
+          ))}
+          <rect x="1380" y="400" width="420" height="420" />
+          {[1420, 1480, 1540, 1600, 1660, 1720].map((wx) => (
+            <g key={wx}>
+              <rect x={wx} y="440" width="34" height="44" fill="#FACC15" opacity="0.9" />
+              <rect x={wx} y="500" width="34" height="44" fill="#FACC15" opacity="0.9" />
+              <rect x={wx} y="560" width="34" height="44" fill="#FACC15" opacity="0.9" />
+              <rect x={wx} y="620" width="34" height="44" fill="#FACC15" opacity="0.9" />
+            </g>
+          ))}
+        </g>
+        {/* Streetlamps */}
+        {[150, 550, 950, 1350, 1750].map((sx, i) => (
+          <g key={i}>
+            <rect x={sx} y="100" width="6" height="340" fill="#18181B" />
+            <circle cx={sx + 3} cy="100" r="10" fill="#FACC15" />
+            <path d={`M${sx + 3} 110 Q${sx + 40} 150 ${sx + 80} 110`} fill="none" stroke="#18181B" strokeWidth="4" strokeLinecap="round" />
+          </g>
+        ))}
+        {/* Ground sidewalk line */}
+        <rect x="0" y="800" width="1920" height="20" fill="#334155" stroke={INK} strokeWidth="2" />
+        <rect x="0" y="820" width="1920" height="260" fill="#0F172A" stroke={INK} strokeWidth="3" />
+        <line x1="0" y1="940" x2="1920" y2="940" stroke="#FACC15" strokeWidth="4" strokeDasharray="40,40" />
+        {/* Shocked/questioning speech bubbles above crowd */}
+        <g>
+          <g transform="translate(300, 220)">
+            <rect x="0" y="0" width="150" height="60" fill="#FFFFFF" stroke={INK} strokeWidth="3" rx="12" />
+            <path d="M75 60 L81 76 L69 60 Z" fill="#FFFFFF" stroke={INK} strokeWidth="3" />
+            <text x="75" y="38" fontSize="22" fill={INK} fontWeight="700" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">?</text>
+          </g>
+          <g transform="translate(1450, 200)">
+            <rect x="0" y="0" width="150" height="60" fill="#FFFFFF" stroke={INK} strokeWidth="3" rx="12" />
+            <path d="M75 60 L81 76 L69 60 Z" fill="#FFFFFF" stroke={INK} strokeWidth="3" />
+            <text x="75" y="38" fontSize="22" fill={INK} fontWeight="700" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">WOW</text>
+          </g>
+        </g>
+        {/* Floating dollar bills over city */}
+        {floatingBills}
+      </g>
+    );
+  }
+
+  // ---- Stat Hook & Data: bold kinetic stat cards, trend arrows, stacked coins, map pins ----
+  if (shot === "title_card" || scene.environment === "WorldMap" || scene.environment === "split_comparison") {
+    return (
+      <g style={{ pointerEvents: "none" }}>
+        {/* Bold kinetic stat card */}
+        <rect x="100" y="120" width="560" height="200" fill="#FFFFFF" stroke={INK} strokeWidth="6" />
+        <rect x="100" y="120" width="560" height="60" fill="#10B981" />
+        <text x="380" y="160" fontSize="32" fill="#FFFFFF" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">STAT HOOK</text>
+        <text x="380" y="240" fontSize="64" fill={INK} fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">$40T</text>
+        {/* Rising trend arrow */}
+        <path d="M700 200 L780 140 L760 150 L820 130 L880 170" fill="none" stroke="#EF4444" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M870 160 L900 140 L880 150 Z" fill="#EF4444" stroke={INK} strokeWidth="2" />
+        {/* Stacked coins/cash icons */}
+        {coinStack}
+        {/* Glowing map pins (WorldMap) */}
+        {scene.environment === "WorldMap" && (
+          <g>
+            {[500, 960, 1420].map((mx, i) => {
+              const my = 300 + i * 130;
+              const pulseR = 14 + pulse * 8;
+              return (
+                <g key={i}>
+                  <circle cx={mx} cy={my} r={pulseR} fill="#EF4444" opacity={pulse * 0.35} />
+                  <circle cx={mx} cy={my} r="7" fill="#EF4444" stroke={INK} strokeWidth="2" />
+                  <rect x={mx - 1} y={my - 24} width="2" height="24" fill="#EF4444" />
+                  <text x={mx} y={my - 36} fontSize="16" fill="#FFFFFF" fontWeight="bold" fontFamily="monospace" textAnchor="middle">
+                    {i === 0 ? "NY" : i === 1 ? "LDN" : "TKY"}
+                  </text>
+                </g>
+              );
+            })}
+            {/* Multi-pin glowing connection lines */}
+            <line x1="500" y1="300" x2="960" y2="430" stroke="#2563EB" strokeWidth="3" strokeDasharray="10,10" opacity={0.8} />
+            <line x1="960" y1="430" x2="1420" y2="560" stroke="#2563EB" strokeWidth="3" strokeDasharray="10,10" opacity={0.8} />
+            <line x1="500" y1="300" x2="1420" y2="560" stroke="#FACC15" strokeWidth="2" strokeDasharray="6,6" opacity="0.6" />
+          </g>
+        )}
+      </g>
+    );
+  }
+
+  // Default: floating bills + coins for any other scene
+  return (
+    <g style={{ pointerEvents: "none" }}>
+      {floatingBills}
+      {coinStack}
+    </g>
+  );
+};
+
 const SceneStage = ({
   scene,
   renderMode,
@@ -167,17 +393,21 @@ const SceneStage = ({
   const chartPeakFrame = scene.chartPeakFrame ?? Math.floor(durationInFrames / 2);
   const shot = scene.shot ?? "desk_wide";
 
-  // ---- title_card: pure black screen + Electric Pink BlackoutTypewriter headline ----
+  // ---- title_card: crisp high-contrast palette (never pure black) ----
   if (shot === "title_card") {
     const title = scene.sentence ?? scene.id;
     const titleOpacity = Math.min(1, Math.max(0, t / 24)); // fade in over 24 frames
     const titleScale = 0.85 + 0.15 * Math.min(1, Math.max(0, t / 24));
+    const isDarkScene = (scene.environment ?? "").includes("Space") || (scene.environment ?? "").includes("SciFi") || scene.lighting === "night";
+    const titleBg = isDarkScene ? NAVY_DARK : PAPER_BRIGHT;
+    const titleGlow = isDarkScene ? `radial-gradient(circle at 50% 50%, ${NAVY_GLOW} 0%, ${NAVY_DARK} 70%)` : "none";
     return (
       <div
         style={{
           position: "absolute",
           inset: 0,
-          background: BLACK,
+          background: titleBg,
+          backgroundImage: titleGlow,
           transform: `scale(${cameraStyle.zoom * scalePunch}) translate(${cameraStyle.panX + slideX}px, ${cameraStyle.panY}px)`,
           transformOrigin: "center center",
           zIndex: 10,
@@ -386,6 +616,8 @@ const SceneStage = ({
             </>
           )}
         </div>
+        {/* Dense storytelling props layered on top of characters (never empty rooms) */}
+        <DenseSceneProps scene={scene} shot={shot} currentFrame={currentFrame} t={t} />
       </div>
     </>
   );
@@ -542,16 +774,16 @@ type MainVideoProps = {
 // project/manifest.json is unavailable so plain `git push` still renders all 10
 // scenes with envProp + ThemeDepth instead of a single blank fallback scene.
 const DEFAULT_SCENES: Scene[] = [
-  { id: "scene-1", sentence: "Forty trillion dollars. And nobody knows where it went.", startFrame: 0, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "title_card", camera: "drift", persona: "default", stickmanPose: "pointing", expression: "shocked", prop: "briefcase", environment: "SpaceAndCosmos", variant: "multiverse_rift", lighting: "day", sfx: "whoosh", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "SpaceAndCosmos", character: "default", pose: "pointing", icons: ["DollarSign", "Download"], priceTag: { text: "$40 TRILLION", color: "#FF2E93", rotate: -4 }, stamp: null, audioFile: "public/assets/scene-1.wav", theme: { paperTint: "#FAF7F0", envProp: "map_silhouette", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
+  { id: "scene-1", sentence: "Forty trillion dollars. And nobody knows where it went.", startFrame: 0, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "title_card", camera: "drift", persona: "default", stickmanPose: "pointing", expression: "shocked", prop: "briefcase", environment: "SpaceAndCosmos", variant: "multiverse_rift", lighting: "night", sfx: "whoosh", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "SpaceAndCosmos", character: "default", pose: "pointing", icons: ["DollarSign", "Download"], priceTag: { text: "$40 TRILLION", color: "#FF2E93", rotate: -4 }, stamp: null, audioFile: "public/assets/scene-1.wav", theme: { paperTint: "#FAF7F0", envProp: "map_silhouette", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
   { id: "scene-2", sentence: "Debt's climbing. Right there in the boardroom.", startFrame: 180, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "drift", persona: "investor_suit", stickmanPose: "pointing", expression: "smug", prop: "card", environment: "EpicAndOfficialInterior", variant: "boardroom", bgTheme: "boardroom", lighting: "day", sfx: "pop", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "chart_focus", background: "boardroom", character: "investor_suit", pose: "pointing", icons: ["Landmark", "AlertTriangle"], priceTag: { text: "$40 TRILLION", color: "#FF2E93", rotate: -4 }, stamp: null, audioFile: "public/assets/scene-2.wav", theme: { paperTint: "#FAF7F0", envProp: "desk", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
-  { id: "scene-3", sentence: "Print money. Borrow more. Inflate everything. That's the system.", startFrame: 360, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "split", panelCount: 3, persona: "default", stickmanPose: "swiping", expression: "shocked", prop: "warning", environment: "split_comparison", lighting: "day", sfx: "ding", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "split_comparison", background: "split_comparison", character: "default", pose: "swiping", icons: ["DollarSign", "CreditCard", "Zap"], priceTag: null, stamp: null, audioFile: "public/assets/scene-3.wav", theme: { paperTint: "#FAF7F0", envProp: "none", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
-  { id: "scene-4", sentence: "Top secret lab. Crimson hero at the console. Of course.", startFrame: 540, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "close_up", camera: "crashzoom", persona: "iron_man", stickmanPose: "calculating", expression: "hopeful", prop: "card", environment: "SciFiAndLabInterior", variant: "secret_lab", lighting: "day", sfx: "whoosh", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "secret_lab", character: "crimson_hero", pose: "calculating", icons: ["Cpu", "ShieldAlert"], priceTag: null, stamp: { text: "TOP SECRET", color: "#EF4444" }, audioFile: "public/assets/scene-4.wav", theme: { paperTint: "#FAF7F0", envProp: "wall_monitors", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
-  { id: "scene-5", sentence: "Where did the money go? The crowd's shocked. I'm not.", startFrame: 720, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "drift", persona: "default", stickmanPose: "swiping", expression: "shocked", prop: "warning", environment: "UrbanAndExterior", variant: "city_street", lighting: "night", sfx: "thud", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "dialogue_banter", background: "city_street", character: "default", pose: "swiping", icons: [], priceTag: null, stamp: null, bubble: { text: "WHERE DID IT GO?", type: "thought", x: 1100, y: 200, tailDirection: "down" }, characters: [{ persona: "default", pose: "swiping", expression: "shocked", anchor: "center", x: 500, y: 430, rigScale: 1, darkBg: false }], crowd: { count: 5, reaction: "shocked" }, audioFile: "public/assets/scene-5.wav", theme: { paperTint: "#FAF7F0", envProp: "city_silhouette", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
-  { id: "scene-6", sentence: "The clock's ticking. Your purchasing power's disappearing.", startFrame: 900, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "close_up", camera: "whipan", persona: "default", stickmanPose: "pointing", expression: "worried", prop: "card", environment: "VehiclePOV", variant: "car_interior_pov", lighting: "night", sfx: "whoosh", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "VehiclePOV", character: "default", pose: "pointing", icons: ["Clock", "AlertTriangle"], priceTag: { text: "TICKING CLOCK", color: "#FF2E93", rotate: -4 }, stamp: null, audioFile: "public/assets/scene-6.wav", theme: { paperTint: "#FAF7F0", envProp: "none", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
-  { id: "scene-7", sentence: "Villain on the throne. Green aura. Classic story.", startFrame: 1080, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "drift", persona: "dr_doom", stickmanPose: "calculating", expression: "smug", prop: "briefcase", environment: "EpicAndOfficialInterior", variant: "castle_throne", bgTheme: "castle", lighting: "day", sfx: "ding", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "castle_throne", character: "doom_monarch", pose: "calculating", icons: ["Crown"], priceTag: null, stamp: null, characters: [{ persona: "dr_doom", pose: "calculating", expression: "smug", anchor: "center", x: 960, y: 430, rigScale: 1, darkBg: false }], props: ["throne", "floatingScroll"], handAura: { color: "#15803D", glowSize: 30, pulse: true }, audioFile: "public/assets/scene-7.wav", theme: { paperTint: "#FAF7F0", envProp: "desk", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
-  { id: "scene-8", sentence: "Interrogation room. Truth comes out. Eventually.", startFrame: 1260, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "close_up", camera: "crashzoom", persona: "default", stickmanPose: "pointing", expression: "stressed", prop: "magnifier", environment: "EverydayRoom", variant: "interrogation_room", lighting: "day", sfx: "thud", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "interrogation_room", character: "default", pose: "pointing", icons: ["Eye"], priceTag: null, stamp: { text: "EXPOSED", color: "#DC2626" }, audioFile: "public/assets/scene-8.wav", theme: { paperTint: "#FAF7F0", envProp: "none", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
+  { id: "scene-3", sentence: "Print money. Borrow more. Inflate everything. That's the system.", startFrame: 360, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "whipan", panelCount: 3, persona: "default", stickmanPose: "swiping", expression: "shocked", prop: "warning", environment: "HighTechLab", lighting: "night", sfx: "ding", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "split_comparison", background: "HighTechLab", character: "default", pose: "swiping", icons: ["DollarSign", "CreditCard", "Zap"], priceTag: null, stamp: null, audioFile: "public/assets/scene-3.wav", theme: { paperTint: "#16213E", envProp: "wall_monitors", vignetteStrength: 0.5, dotGridOpacity: 0.12 } },
+  { id: "scene-4", sentence: "Top secret lab. Crimson hero at the console. Of course.", startFrame: 540, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "close_up", camera: "crashzoom", persona: "iron_man", stickmanPose: "calculating", expression: "hopeful", prop: "card", environment: "SciFiAndLabInterior", variant: "secret_lab", lighting: "night", sfx: "whoosh", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "secret_lab", character: "crimson_hero", pose: "calculating", icons: ["Cpu", "ShieldAlert"], priceTag: null, stamp: { text: "TOP SECRET", color: "#EF4444" }, audioFile: "public/assets/scene-4.wav", theme: { paperTint: "#16213E", envProp: "wall_monitors", vignetteStrength: 0.5, dotGridOpacity: 0.12 } },
+  { id: "scene-5", sentence: "Where did the money go? The crowd's shocked. I'm not.", startFrame: 720, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "drift", persona: "default", stickmanPose: "swiping", expression: "shocked", prop: "warning", environment: "CityStreet", variant: "city_street", lighting: "night", sfx: "thud", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "dialogue_banter", background: "CityStreet", character: "default", pose: "swiping", icons: ["AlertTriangle","DollarSign"], priceTag: null, stamp: null, bubble: { text: "WHERE DID IT GO?", type: "thought", x: 1100, y: 200, tailDirection: "down" }, characters: [{ persona: "default", pose: "swiping", expression: "shocked", anchor: "center", x: 500, y: 430, rigScale: 1, darkBg: true }], crowd: { count: 5, reaction: "shocked" }, audioFile: "public/assets/scene-5.wav", theme: { paperTint: "#16213E", envProp: "city_silhouette", vignetteStrength: 0.5, dotGridOpacity: 0.12 } },
+  { id: "scene-6", sentence: "The clock's ticking. Your purchasing power's disappearing.", startFrame: 900, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "close_up", camera: "whipan", persona: "default", stickmanPose: "pointing", expression: "worried", prop: "card", environment: "VehiclePOV", variant: "car_interior_pov", lighting: "night", sfx: "whoosh", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "VehiclePOV", character: "default", pose: "pointing", icons: ["Clock", "AlertTriangle"], priceTag: { text: "TICKING CLOCK", color: "#FF2E93", rotate: -4 }, stamp: null, audioFile: "public/assets/scene-6.wav", theme: { paperTint: "#16213E", envProp: "none", vignetteStrength: 0.5, dotGridOpacity: 0.12 } },
+  { id: "scene-7", sentence: "Villain on the throne. Green aura. Classic story.", startFrame: 1080, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "close_up", camera: "crashzoom", persona: "dr_doom", stickmanPose: "calculating", expression: "smug", prop: "briefcase", environment: "EverydayRoom", variant: "interrogation_room", bgTheme: "castle", lighting: "day", sfx: "ding", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "interrogation_room", character: "doom_monarch", pose: "calculating", icons: ["Crown","Eye"], priceTag: null, stamp: null, characters: [{ persona: "dr_doom", pose: "calculating", expression: "smug", anchor: "center", x: 960, y: 430, rigScale: 1, darkBg: false }], props: ["throne", "floatingScroll"], handAura: { color: "#15803D", glowSize: 30, pulse: true }, audioFile: "public/assets/scene-7.wav", theme: { paperTint: "#FAF7F0", envProp: "desk", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
+  { id: "scene-8", sentence: "Interrogation room. Truth comes out. Eventually.", startFrame: 1260, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "drift", persona: "default", stickmanPose: "pointing", expression: "stressed", prop: "magnifier", environment: "WorldMap", lighting: "day", sfx: "thud", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "WorldMap", character: "default", pose: "pointing", icons: ["Globe","MapPin"], priceTag: null, stamp: { text: "EXPOSED", color: "#DC2626" }, audioFile: "public/assets/scene-8.wav", theme: { paperTint: "#F5F2EB", envProp: "map_silhouette", vignetteStrength: 0.25, dotGridOpacity: 0.12 } },
   { id: "scene-9", sentence: "Doom Monarch versus Crimson Hero. Who wins? Probably nobody.", startFrame: 1440, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "split_comparison", camera: "split", panelCount: 2, persona: "dr_doom", stickmanPose: "calculating", expression: "smug", prop: "briefcase", environment: "split_comparison", lighting: "day", sfx: "ding", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "split_comparison", background: "SplitScreenVS", character: "doom_monarch", pose: "calculating", icons: [], priceTag: null, stamp: null, versus: { text: "VS" }, statCompare: { leftLabel: "DOOM", rightLabel: "HERO", leftValue: 85, rightValue: 75, leftColor: "#15803D", rightColor: "#DC2626" }, characters: [{ persona: "dr_doom", pose: "calculating", expression: "smug", anchor: "left", x: 400, y: 430, rigScale: 1, darkBg: true }, { persona: "iron_man", pose: "calculating", expression: "hopeful", anchor: "right", x: 1400, y: 430, rigScale: 1, darkBg: true }], audioFile: "public/assets/scene-9.wav", theme: { paperTint: "#FAF7F0", envProp: "none", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
-  { id: "scene-10", sentence: "Subscribe for Part 2. Or don't. Your choice.", startFrame: 1620, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "drift", persona: "default", stickmanPose: "presenting", expression: "hopeful", prop: "briefcase", environment: "WorldMap", lighting: "day", sfx: "pop", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "WorldMap", character: "default", pose: "presenting", icons: ["Globe", "Send"], priceTag: { text: "SUBSCRIBE FOR PART 2", color: "#FF2E93", rotate: -4 }, stamp: null, audioFile: "public/assets/scene-10.wav", theme: { paperTint: "#FAF7F0", envProp: "map_silhouette", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
+  { id: "scene-10", sentence: "Subscribe for Part 2. Or don't. Your choice.", startFrame: 1620, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "drift", persona: "investor_suit", stickmanPose: "presenting", expression: "hopeful", prop: "briefcase", environment: "wall_street", lighting: "day", sfx: "pop", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "wall_street", character: "default", pose: "presenting", icons: ["DollarSign","Send","Zap"], priceTag: { text: "SUBSCRIBE FOR PART 2", color: "#FF2E93", rotate: -4 }, stamp: null, audioFile: "public/assets/scene-10.wav", theme: { paperTint: "#F5F2EB", envProp: "ticker", vignetteStrength: 0.25, dotGridOpacity: 0.12 } },
 ];
 
 const MainVideo = ({ scenes, renderMode, theme, totalFrames }: MainVideoProps) => {
