@@ -183,9 +183,10 @@ const DenseSceneProps = ({
   ));
 
   // ---- Boardroom / Office: wide conference desk + wall screen chart + floating dollars + presenter ----
-  if (scene.environment === "EpicAndOfficialInterior" || scene.environment === "office_desk" || shot === "desk_wide") {
+  if (scene.environment === "EpicAndOfficialInterior" || scene.environment === "office_desk") {
     return (
-      <g style={{ pointerEvents: "none" }}>
+      <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 25, display: "block" }}>
+        <g>
         {/* Wide conference desk (foreground, overlaps character lower body) */}
         <rect x="200" y="620" width="1520" height="120" fill="#8B5A2B" stroke={INK} strokeWidth="6" />
         <rect x="200" y="620" width="1520" height="10" fill={INK} />
@@ -218,14 +219,16 @@ const DenseSceneProps = ({
         {/* Presenter pointer arrow from character to chart */}
         <line x1="850" y1="520" x2="1140" y2="300" stroke="#FBBF24" strokeWidth="5" strokeLinecap="round" />
         <path d="M1130 290 L1160 310 L1110 310 Z" fill="#FBBF24" stroke={INK} strokeWidth="2" />
-      </g>
+        </g>
+      </svg>
     );
   }
 
   // ---- City / Crowd: layered skyline with lit windows, clouds, streetlamps, sidewalk + shocked crowd bubbles ----
   if (scene.environment === "UrbanAndExterior" || scene.environment === "CityStreet" || scene.environment === "city_crisis") {
     return (
-      <g style={{ pointerEvents: "none" }}>
+      <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 25, display: "block" }}>
+        <g>
         {/* Sky with drifting clouds */}
         <ellipse cx={200 + Math.sin(currentFrame / 60) * 10} cy="150" rx="130" ry="60" fill="#FFFFFF" opacity="0.7" />
         <ellipse cx={900 + Math.cos(currentFrame / 70) * 12} cy="180" rx="160" ry="70" fill="#FFFFFF" opacity="0.6" />
@@ -305,14 +308,16 @@ const DenseSceneProps = ({
         </g>
         {/* Floating dollar bills over city */}
         {floatingBills}
-      </g>
+        </g>
+      </svg>
     );
   }
 
   // ---- Stat Hook & Data: bold kinetic stat cards, trend arrows, stacked coins, map pins ----
   if (shot === "title_card" || scene.environment === "WorldMap" || scene.environment === "split_comparison") {
     return (
-      <g style={{ pointerEvents: "none" }}>
+      <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 25, display: "block" }}>
+        <g>
         {/* Bold kinetic stat card */}
         <rect x="100" y="120" width="560" height="200" fill="#FFFFFF" stroke={INK} strokeWidth="6" />
         <rect x="100" y="120" width="560" height="60" fill="#10B981" />
@@ -346,16 +351,19 @@ const DenseSceneProps = ({
             <line x1="500" y1="300" x2="1420" y2="560" stroke="#FACC15" strokeWidth="2" strokeDasharray="6,6" opacity="0.6" />
           </g>
         )}
-      </g>
+        </g>
+      </svg>
     );
   }
 
   // Default: floating bills + coins for any other scene
   return (
-    <g style={{ pointerEvents: "none" }}>
-      {floatingBills}
-      {coinStack}
-    </g>
+    <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 25, display: "block" }}>
+      <g>
+        {floatingBills}
+        {coinStack}
+      </g>
+    </svg>
   );
 };
 
@@ -392,6 +400,7 @@ const SceneStage = ({
 
   const chartPeakFrame = scene.chartPeakFrame ?? Math.floor(durationInFrames / 2);
   const shot = scene.shot ?? "desk_wide";
+  const isDarkScene = (scene.environment ?? "").includes("Space") || (scene.environment ?? "").includes("SciFi") || scene.lighting === "night" || scene.environment === "VehiclePOV";
 
   // ---- title_card: crisp high-contrast palette (never pure black) ----
   if (shot === "title_card") {
@@ -480,6 +489,19 @@ const SceneStage = ({
           envProp={scene.theme?.envProp}
         />
         <SceneBackdrops environment={scene.environment ?? "office_desk"} frame={currentFrame} sceneStart={scene.startFrame} durationInFrames={durationInFrames} theme={theme} chart={scene.chart} bgImage={scene.bgImage} />
+        {/* Dark scene center glow: navy #16213E with bright #2563EB radial center glow so characters are never lost in darkness */}
+        {isDarkScene && (
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background: "radial-gradient(circle at 50% 50%, #2563EB 0%, #16213E 60%, #09090B 100%)",
+              pointerEvents: "none",
+              zIndex: 2,
+              opacity: 0.55,
+            }}
+          />
+        )}
         {/* ThemeDepth overlay: dot-grid + radial vignette on top so depth is visible over the environment */}
         <ThemeDepth
           layer="overlay"
