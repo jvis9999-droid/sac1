@@ -25,6 +25,8 @@ export type ThemeDepthProps = {
   softSpotlight?: boolean;
   /** Environmental prop: none | desk | wall_monitors | city_silhouette | map_silhouette | vault */
   envProp?: "none" | "desk" | "wall_monitors" | "city_silhouette" | "map_silhouette" | "vault";
+  /** Which layer to render: "base" (paper tint + shadows/spotlight), "overlay" (dot-grid + vignette on top), or "full" (everything). */
+  layer?: "base" | "overlay" | "full";
 };
 
 const dotGrid = (opacity: number) => (
@@ -178,7 +180,11 @@ export const ThemeDepth = (props: ThemeDepthProps) => {
     floorShadow = false,
     softSpotlight = false,
     envProp = "none",
+    layer = "full",
   } = props;
+
+  const isBase = layer === "base" || layer === "full";
+  const isOverlay = layer === "overlay" || layer === "full";
 
   const envLayer = () => {
     switch (envProp) {
@@ -193,16 +199,28 @@ export const ThemeDepth = (props: ThemeDepthProps) => {
 
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", zIndex: 0 }}>
-      {/* Base paper tint — full canvas starting at x = 0 */}
-      <div style={{ position: "absolute", inset: 0, background: paperTint, zIndex: 0 }} />
-      {dotGrid(dotGridOpacity)}
-      {technicalGrid && renderTechnicalGrid()}
-      {radialVignette(vignetteStrength)}
-      {softSpotlight && renderSoftSpotlight()}
-      <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 2 }}>
-        {envLayer()}
-      </svg>
-      {floorShadow && renderFloorShadow()}
+      {/* Base paper tint + shadows/spotlight — full canvas starting at x = 0 */}
+      {isBase && (
+        <>
+          <div style={{ position: "absolute", inset: 0, background: paperTint, zIndex: 0 }} />
+          {softSpotlight && renderSoftSpotlight()}
+          {floorShadow && renderFloorShadow()}
+        </>
+      )}
+      {/* Environment art (desk, wall monitors, city/map silhouette, vault) */}
+      {isBase && envLayer() && (
+        <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 2 }}>
+          {envLayer()}
+        </svg>
+      )}
+      {/* Top depth overlay: dot-grid + radial vignette visible over everything */}
+      {isOverlay && (
+        <>
+          {dotGrid(dotGridOpacity)}
+          {technicalGrid && renderTechnicalGrid()}
+          {radialVignette(vignetteStrength)}
+        </>
+      )}
     </div>
   );
 };

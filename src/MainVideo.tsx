@@ -246,7 +246,9 @@ const SceneStage = ({
       {/* Full-screen illustrated environment backdrop */}
       <div style={{ position: "absolute", inset: 0, zIndex: 1, overflow: "hidden" }}>
         {/* Core Engine: background always starts at x = 0 (no left-edge viewport shift, no beige strip). */}
+        {/* ThemeDepth base: paper tint + floor shadow + soft spotlight + environment art */}
         <ThemeDepth
+          layer="base"
           paperTint={scene.theme?.paperTint ?? theme?.paperTint}
           dotGridOpacity={scene.theme?.dotGridOpacity ?? 0.12}
           vignetteStrength={scene.theme?.vignetteStrength ?? 0.3}
@@ -256,6 +258,14 @@ const SceneStage = ({
           envProp={scene.theme?.envProp}
         />
         <SceneBackdrops environment={scene.environment ?? "office_desk"} frame={currentFrame} sceneStart={scene.startFrame} durationInFrames={durationInFrames} theme={theme} chart={scene.chart} bgImage={scene.bgImage} />
+        {/* ThemeDepth overlay: dot-grid + radial vignette on top so depth is visible over the environment */}
+        <ThemeDepth
+          layer="overlay"
+          paperTint={scene.theme?.paperTint ?? theme?.paperTint}
+          dotGridOpacity={scene.theme?.dotGridOpacity ?? 0.12}
+          vignetteStrength={scene.theme?.vignetteStrength ?? 0.3}
+          technicalGrid={scene.theme?.technicalGrid ?? false}
+        />
       </div>
 
       {/* Lightweight scenic prop layer */}
