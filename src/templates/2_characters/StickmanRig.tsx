@@ -227,10 +227,11 @@ const StickmanRig = ({
   const scale = popIn(t) * rigScale;
   const isPeak = t === chartPeakFrame - sceneStart;
 
-  // Continuous life motion
-  const breath = Math.sin(currentFrame / 12) * 2;      // torso breathing
-  const headNod = Math.sin(currentFrame / 15) * 3;     // head nodding
-  const bounce = Math.sin(currentFrame / 10) * 1.5;    // subtle body bounce
+  // Continuous life motion (keeps character alive during silent gaps)
+  const breath = Math.sin(currentFrame / 12) * 3;      // torso breathing
+  const headNod = Math.sin(currentFrame / 15) * 4;     // head nodding
+  const bounce = Math.sin(currentFrame / 10) * 2;      // subtle body bounce
+  const idleSway = Math.sin(currentFrame / 25) * 2;    // gentle side-to-side sway
   const talkBounce = Math.sin(currentFrame * 0.6) * 4; // continuous talk-bounce (4px)
   const blinkCycle = Math.floor(currentFrame / 90) % 2;
   const blinkPhase = currentFrame % 90;
@@ -290,7 +291,7 @@ const StickmanRig = ({
   return (
     <div
       style={{
-        transform: `scale(${scale}) translateY(${bounce + talkBounce}px)`,
+        transform: `scale(${scale}) translateX(${idleSway}px) translateY(${bounce + talkBounce}px)`,
         transformOrigin: "bottom center",
         opacity: 1,
       }}

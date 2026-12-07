@@ -203,7 +203,7 @@ const SceneStage = ({
         >
           <BlackoutTypewriter
             x={120}
-            y={340}
+            y={720}
             text={title}
             fontSize={56}
             textColor={ELECTRIC_PINK}
@@ -525,16 +525,16 @@ const MainVideo = ({ scenes, renderMode, theme, totalFrames }: MainVideoProps) =
   ];
 
   return (
-    <div style={{ width, height, background: themeFinal?.paperTint ?? PAPER, position: "relative", overflow: "hidden", zIndex: 0 }}>
+    <div style={{ width, height, background: themeFinal?.paperTint ?? PAPER, position: "relative", overflow: "hidden", zIndex: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
       <div
         style={{
           width: 1920,
           height: 1080,
-          transform: `scale(${scale})`,
-          transformOrigin: "top left",
           position: "absolute",
-          top: 0,
-          left: 0,
+          top: "50%",
+          left: "50%",
+          transform: `translate(-50%, -50%) scale(${scale})`,
+          transformOrigin: "center center",
           overflow: "hidden",
           boxShadow: "inset 0 0 200px rgba(0,0,0,0.06)",
         }}
