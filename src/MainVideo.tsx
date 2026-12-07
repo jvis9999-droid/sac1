@@ -410,7 +410,7 @@ const SceneContent = ({
   return (
     <Sequence key={scene.id} from={scene.startFrame} durationInFrames={durationInFrames}>
       {/* Neural voiceover per scene (edge-tts, en-US-ChristopherNeural) */}
-      <Audio src={staticFile(`sfx/vo_scene_${sceneIndex + 1}.mp3`)} />
+      <Audio src={staticFile(`assets/vo_scene_${sceneIndex + 1}.mp3`)} />
       {/* Crisp pop/whoosh SFX (<0.3s, no long tones) */}
       {sceneSfx && <Audio src={staticFile(`assets/${sceneSfx}.wav`)} />}
       <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
