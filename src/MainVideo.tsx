@@ -8,12 +8,11 @@ import { cameraDriftStyle, sceneTransitionStyle, crashZoom, whipPan, screenShake
 import QRCodeOverlay from "./QRCodeOverlay";
 import {
   UniversalIconBadge,
-  PriceTagBadge,
-  RubberStamp,
   SpeechThoughtBubble,
   VersusBadge,
 } from "./templates/4_icons_badges";
-import { BlackoutTypewriter } from "./templates/5_infographics_text";
+import { SafePriceTagBadge, SafeRubberStamp, CoreTypewriter } from "../templates/core/engine";
+import { ThemeDepth } from "../templates/core/themes";
 import { StatCompareMeter } from "./templates/5_infographics_text";
 
 const INK = "#111827";
@@ -185,7 +184,7 @@ const SceneStage = ({
           overflow: "hidden",
         }}
       >
-        {/* Electric Pink BlackoutTypewriter headline — 56px bold with pink glow */}
+        {/* Core Typewriter headline — Electric Pink with ink outline, safe-margin positioned */}
         <svg
           width="1920"
           height="1080"
@@ -201,14 +200,13 @@ const SceneStage = ({
             display: "block",
           }}
         >
-          <BlackoutTypewriter
+          <CoreTypewriter
             x={120}
             y={720}
             text={title}
             fontSize={56}
             textColor={ELECTRIC_PINK}
             highlightColor="transparent"
-            redactionColor="transparent"
             width={1680}
             lineHeight={64}
           />
@@ -247,6 +245,16 @@ const SceneStage = ({
     >
       {/* Full-screen illustrated environment backdrop */}
       <div style={{ position: "absolute", inset: 0, zIndex: 1, overflow: "hidden" }}>
+        {/* Core Engine: background always starts at x = 0 (no left-edge viewport shift, no beige strip). */}
+        <ThemeDepth
+          paperTint={scene.theme?.paperTint ?? theme?.paperTint}
+          dotGridOpacity={scene.theme?.dotGridOpacity ?? 0.12}
+          vignetteStrength={scene.theme?.vignetteStrength ?? 0.3}
+          technicalGrid={scene.theme?.technicalGrid ?? false}
+          floorShadow={scene.theme?.floorShadow ?? false}
+          softSpotlight={shot === "desk_wide"}
+          envProp={scene.theme?.envProp}
+        />
         <SceneBackdrops environment={scene.environment ?? "office_desk"} frame={currentFrame} sceneStart={scene.startFrame} durationInFrames={durationInFrames} theme={theme} chart={scene.chart} bgImage={scene.bgImage} />
       </div>
 
@@ -477,11 +485,9 @@ const SceneContent = ({
             />
           </g>
         )}
-        {/* Angled price tag callout — safe zone: left: 96, top: 64 so never clipped at left edge */}
+        {/* Angled price tag callout — Core Engine safe-margin badge (left: 32px, top: 32px, zero clipping) */}
         {scene.priceTag && (
-          <PriceTagBadge
-            left={96}
-            top={64}
+          <SafePriceTagBadge
             text={scene.priceTag.text}
             color={scene.priceTag.color ?? ELECTRIC_PINK}
             textColor="#FFFFFF"
@@ -489,11 +495,9 @@ const SceneContent = ({
             size={340}
           />
         )}
-        {/* Slamming rubber stamp — safe zone: left: 96, top: 64 so never clipped at left edge */}
+        {/* Slamming rubber stamp — Core Engine safe-margin badge (left: 32px, top: 32px, zero clipping) */}
         {scene.stamp && (
-          <RubberStamp
-            left={96}
-            top={64}
+          <SafeRubberStamp
             text={scene.stamp.text}
             color={scene.stamp.color ?? "#EF4444"}
             textColor="#FFFFFF"
