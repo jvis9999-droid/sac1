@@ -944,13 +944,6 @@ export const PriceTagBadge = ({
         stroke={INK}
         strokeWidth="5"
       />
-      {/* Tag point (ribbon cut) */}
-      <path
-        d={`M${size * 0.55} ${size * 0.5} L${size * 0.75} ${size * 0.3} L${size * 0.55} ${size * 0.1} Z`}
-        fill={color}
-        stroke={INK}
-        strokeWidth="3"
-      />
       {/* Bold uppercase text — left-aligned with safe padding so it never clips the left viewport edge */}
       <text
         x={size * 0.12}

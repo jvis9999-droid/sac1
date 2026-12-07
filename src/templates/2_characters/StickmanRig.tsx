@@ -440,25 +440,9 @@ const StickmanRig = ({
           />
         )}
 
-        {/* Dr Doom mask + cloak */}
-        {persona === "dr_doom" && (
-          <>
-            <path
-              d={`M${headCx - 36} ${headCy - 26} Q${headCx} ${headCy - 42} ${headCx + 36} ${headCy - 26} Q${headCx + 36} ${headCy + 48} ${headCx} ${headCy + 40} Q${headCx - 36} ${headCy + 48} ${headCx - 36} ${headCy - 26} Z`}
-              fill="#15803D"
-              stroke={INK}
-              strokeWidth="4"
-            />
-            <path
-              d={`M${headCx - 22} ${headCy - 14} Q${headCx} ${headCy - 20} ${headCx + 22} ${headCy - 14} Q${headCx + 22} ${headCy + 6} ${headCx} ${headCy + 4} Q${headCx - 22} ${headCy + 6} ${headCx - 22} ${headCy - 14} Z`}
-              fill="#CBD5E1"
-              stroke={INK}
-              strokeWidth="4"
-            />
-            <line x1={headCx - 11} y1={headCy - 1} x2={headCx - 7} y2={headCy - 1} stroke={INK} strokeWidth="4" />
-            <line x1={headCx + 7} y1={headCy - 1} x2={headCx + 11} y2={headCy - 1} stroke={INK} strokeWidth="4" />
-          </>
-        )}
+        {/* Dr Doom headGear (hood + centered face mask) is provided by the skin in charCast.tsx.
+             The StickmanRig dr_doom block no longer draws a duplicate hood/mask here. */}
+        {persona === "dr_doom" && null}
 
         {/* Eyes */}
         <g transform={`translate(${headCx - 220}, ${headCy - 120})`}>
