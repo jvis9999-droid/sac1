@@ -53,6 +53,12 @@ jobs:
       - name: Install edge-tts for neural voiceover
         run: pip install edge-tts
 
+      # Generate base SFX first (pop.wav, whoosh.wav, ding.wav, ambient_bed.wav)
+      - name: Generate procedural SFX + ambient bed (zero external API)
+        run: python scripts/generate_sfx.py
+
+      # Generate neural voiceover + crisp SFX (edge-tts, en-US-ChristopherNeural)
+      # Overwrites pop.wav/whoosh.wav with crisp <0.3s versions in public/assets/
       - name: Generate neural voiceover + crisp SFX (edge-tts, en-US-ChristopherNeural)
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -64,7 +70,7 @@ jobs:
 
           ROOT = Path(".")
           manifest_path = ROOT / "project" / "manifest.json"
-          sfx_dir = ROOT / "public" / "sfx"
+          sfx_dir = ROOT / "public" / "assets"
           sfx_dir.mkdir(parents=True, exist_ok=True)
 
           # Restore manifest from manifest_gz_b64 if provided (workflow_dispatch)
@@ -149,9 +155,6 @@ jobs:
           write_wav(sfx_dir / "whoosh.wav", whoosh_sound())
           print("[voiceover] Wrote crisp pop.wav and whoosh.wav (<0.3s each)")
           PY
-
-      - name: Generate procedural SFX + ambient bed (zero external API)
-        run: python scripts/generate_sfx.py
 
       # Restore the manifest from manifest_gz_b64 silently in memory BEFORE bundling
       # so `require("../project/manifest.json")` in MainVideo.tsx bakes in the real scenes.
