@@ -83,8 +83,9 @@ jobs:
               narration = scene.get("narration") or scene.get("sentence", "")
               out_mp3 = sfx_dir / f"vo_scene_{i}.mp3"
               print(f"[voiceover] Scene {i}: {narration[:60]}...")
+              import sys
               subprocess.run([
-                  "edge-tts",
+                  sys.executable, "-m", "edge_tts",
                   "--voice", "en-US-ChristopherNeural",
                   "--text", narration,
                   "--write-media", str(out_mp3),
