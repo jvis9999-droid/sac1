@@ -524,7 +524,7 @@ const SceneStage = ({
     );
   }
 
-  // ---- torn_paper_split: 2-panel jagged torn-paper divider (full SVG) ----
+  // ---- torn_paper_split: 2-panel jagged torn-paper divider with 4 visual layers ----
   if (shot === "torn_paper_split") {
     const leftContent = scene.leftPanelContent ?? scene.left ?? {};
     const rightContent = scene.rightPanelContent ?? scene.right ?? {};
@@ -536,7 +536,6 @@ const SceneStage = ({
     const tearColor = "#18181A";
     const leftCenterX = leftX + panelWidth / 2;  // 468
     const rightCenterX = rightX + panelWidth / 2; // 1452
-    const centerY = panelHeight / 2;
 
     // Tinted panel washes: left pink, right blue
     const leftWash = "rgba(255, 46, 147, 0.08)";
@@ -557,16 +556,21 @@ const SceneStage = ({
     const leftExpression = leftContent.expression ?? "neutral";
     const rightExpression = rightContent.expression ?? "neutral";
     const leftProp = leftContent.prop ?? "none";
-    const rightProp = leftContent.prop ?? "none";
-    const showBrassScale = scene.scale === true || leftContent.scale === true || rightContent.scale === true;
-    const showCentralScale = scene.id === "scene-3" || scene.id === "scene-15";
+    const rightProp = rightContent.prop ?? "none";
+    const sceneProp = scene.prop ?? ""; // BrassScale | CircularLoop | PowerGrid | EraCompare
+    const leftTitleLower = leftTitle.toLowerCase();
+    const rightTitleLower = rightTitle.toLowerCase();
 
     // Subtle background chart/grid silhouettes (opacity 0.12)
     const bgGridOpacity = "0.12";
-
-    // Grid line positions for background silhouettes
     const gridX = [100, 200, 300, 400, 500, 600, 700, 800];
     const gridY = [200, 400, 600, 800];
+
+    // Determine which center prop to render
+    const isBrassScale = sceneProp === "BrassScale" || scene.scale === true || leftTitleLower.includes("spending") || leftTitleLower.includes("debt today") || rightTitleLower.includes("spending") || rightTitleLower.includes("debt today");
+    const isCircularLoop = sceneProp === "CircularLoop" || leftTitleLower.includes("10b") || rightTitleLower.includes("10b");
+    const isPowerGrid = sceneProp === "PowerGrid" || leftTitleLower.includes("data center") || rightTitleLower.includes("power grid");
+    const isEraCompare = sceneProp === "EraCompare" || leftTitleLower.includes("1999") || rightTitleLower.includes("2026");
 
     return (
       <svg
@@ -618,192 +622,224 @@ const SceneStage = ({
           </g>
         </g>
 
-        {/* LEFT PANEL CONTENT */}
-        <g>
-          {/* Comparison headline: 56px bold at y:160 */}
-          {leftTitle && (
-            <text
-              x={leftCenterX}
-              y={160}
-              fill="#1A1A1A"
-              fontSize={56}
-              fontWeight="bold"
-              fontFamily="Georgia, serif"
-              textAnchor="middle"
-              dominantBaseline="middle"
-            >
-              {leftTitle}
-            </text>
-          )}
+        {/* ========== LAYER 1: Bold Comparison Headlines (56px bold, #1A1A1A, y:140) ========== */}
+        {leftTitle && (
+          <text
+            x={leftCenterX}
+            y={140}
+            fill="#1A1A1A"
+            fontSize={56}
+            fontWeight="bold"
+            fontFamily="Georgia, serif"
+            textAnchor="middle"
+            dominantBaseline="middle"
+          >
+            {leftTitle}
+          </text>
+        )}
+        {rightTitle && (
+          <text
+            x={rightCenterX}
+            y={140}
+            fill="#1A1A1A"
+            fontSize={56}
+            fontWeight="bold"
+            fontFamily="Georgia, serif"
+            textAnchor="middle"
+            dominantBaseline="middle"
+          >
+            {rightTitle}
+          </text>
+        )}
 
-          {/* Left stickman character: x:420, y:560 facing right (scale 0.9) */}
-          <g transform="translate(420, 560) scale(0.9)">
-            <StickmanRig
-              persona={leftPersona as any}
-              pose="presenting"
-              expression={leftExpression as any}
-              prop={leftProp as any}
-              frame={currentFrame}
-              sceneStart={scene.startFrame}
-              chartPeakFrame={chartPeakFrame}
-              x={0}
-              y={0}
-              rigScale={1}
-              darkBg={false}
-            />
-          </g>
-
-          {/* Left icon/prop badges */}
-          {leftIcons.map((iconName: string, i: number) => (
-            <g key={`licon-${iconName}`} transform={`translate(${leftCenterX - 80 + i * 80}, 280)`}>
-              <circle cx="0" cy="0" r="40" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="3" opacity="0.9" />
-              <text x="0" y="12" fill="#1A1A1A" fontSize="28" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">{iconName === "cash" ? "$" : iconName === "chip" ? "⚡" : "⚙"}</text>
-            </g>
-          ))}
-
-          {/* Shot 6 specific: $10B cash stack on left */}
-          {scene.id === "scene-6" && (
-            <g transform={`translate(${leftCenterX}, 450)}`}>
-              <rect x="-50" y="-40" width="100" height="80" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="3" rx="4" />
-              <text x="0" y="20" fill="#1A1A1A" fontSize="24" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">$10B</text>
-            </g>
-          )}
-
-          {/* Shot 9 specific: server rack on left */}
-          {scene.id === "scene-9" && (
-            <g transform={`translate(${leftCenterX}, 450)}`}>
-              <rect x="-40" y="-80" width="80" height="160" fill="#374151" stroke="#1A1A1A" strokeWidth="3" rx="4" />
-              {[ -50, -10, 30 ].map((ry) => (
-                <rect key={ry} x="-35" y={ry} width="70" height="30" fill="#4B5563" stroke="#1A1A1A" strokeWidth="1" rx="2" />
-              ))}
-              <text x="0" y="100" fill="#1A1A1A" fontSize="20" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">AI SERVERS</text>
-            </g>
-          )}
-
-          {/* Shot 14 specific: 1999 sticky tag on left */}
-          {scene.id === "scene-14" && (
-            <g transform={`translate(${leftCenterX}, 450)}`}>
-              <rect x="-80" y="-40" width="160" height="80" fill="#FEF08A" stroke="#1A1A1A" strokeWidth="3" rx="6" transform="rotate(-3)" />
-              <text x="0" y="18" fill="#1A1A1A" fontSize="32" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">1999</text>
-            </g>
-          )}
+        {/* ========== LAYER 2: Two Stickman Analysts (180-degree framing) ========== */}
+        {/* Left analyst: navy suit + red tie at (340, 560) facing right */}
+        <g transform="translate(340, 560)">
+          <StickmanRig
+            persona="investor_suit"
+            pose="presenting"
+            expression={leftExpression as any}
+            prop={leftProp as any}
+            frame={currentFrame}
+            sceneStart={scene.startFrame}
+            chartPeakFrame={chartPeakFrame}
+            x={0}
+            y={0}
+            rigScale={1}
+            darkBg={false}
+          />
+        </g>
+        {/* Right analyst: at (1580, 560) facing left (scaleX -1) */}
+        <g transform="translate(1580, 560) scale(-1, 1)">
+          <StickmanRig
+            persona="analyst"
+            pose="presenting"
+            expression={rightExpression as any}
+            prop={rightProp as any}
+            frame={currentFrame}
+            sceneStart={scene.startFrame}
+            chartPeakFrame={chartPeakFrame}
+            x={0}
+            y={0}
+            rigScale={1}
+            darkBg={false}
+          />
         </g>
 
-        {/* RIGHT PANEL CONTENT */}
-        <g>
-          {/* Comparison headline: 56px bold at y:160 */}
-          {rightTitle && (
-            <text
-              x={rightCenterX}
-              y={160}
-              fill="#1A1A1A"
-              fontSize={56}
-              fontWeight="bold"
-              fontFamily="Georgia, serif"
-              textAnchor="middle"
-              dominantBaseline="middle"
-            >
-              {rightTitle}
-            </text>
-          )}
+        {/* ========== LAYER 3: Scene-Specific Center Props ========== */}
 
-          {/* Right stickman character: x:1500, y:560 facing left (scale 0.9) */}
-          <g transform="translate(1500, 560) scale(0.9)">
-            <StickmanRig
-              persona={rightPersona as any}
-              pose="presenting"
-              expression={rightExpression as any}
-              prop={rightProp as any}
-              frame={currentFrame}
-              sceneStart={scene.startFrame}
-              chartPeakFrame={chartPeakFrame}
-              x={0}
-              y={0}
-              rigScale={1}
-              darkBg={false}
-            />
-          </g>
-
-          {/* Right icon/prop badges */}
-          {rightIcons.map((iconName: string, i: number) => (
-            <g key={`ricon-${iconName}`} transform={`translate(${rightCenterX - 80 + i * 80}, 280)`}>
-              <circle cx="0" cy="0" r="40" fill="#2563EB" stroke="#1A1A1A" strokeWidth="3" opacity="0.9" />
-              <text x="0" y="12" fill="#FFFFFF" fontSize="28" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">{iconName === "revenue" ? "$" : iconName === "gpu" ? "⚡" : "⚡"}</text>
-            </g>
-          ))}
-
-          {/* Shot 6 specific: GPU/chip block on right */}
-          {scene.id === "scene-6" && (
-            <g transform={`translate(${rightCenterX}, 450)}`}>
-              <rect x="-50" y="-40" width="100" height="80" fill="#374151" stroke="#1A1A1A" strokeWidth="3" rx="4" />
-              <rect x="-30" y="-20" width="60" height="40" fill="#6B7280" stroke="#1A1A1A" strokeWidth="2" rx="2" />
-              <text x="0" y="100" fill="#1A1A1A" fontSize="20" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">H100 CLUSTER</text>
-            </g>
-          )}
-
-          {/* Shot 9 specific: lightning/power pylon on right */}
-          {scene.id === "scene-9" && (
-            <g transform={`translate(${rightCenterX}, 450)}`}>
-              <path d="M0 -80 L-10 -20 L5 -20 L-5 40 L15 40 L-5 -20 L10 -20 Z" fill="#FBBF24" stroke="#1A1A1A" strokeWidth="3" />
-              <text x="0" y="100" fill="#1A1A1A" fontSize="20" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">POWER GRID</text>
-            </g>
-          )}
-
-          {/* Shot 14 specific: 2026 sticky tag on right */}
-          {scene.id === "scene-14" && (
-            <g transform={`translate(${rightCenterX}, 450)}`}>
-              <rect x="-80" y="-40" width="160" height="80" fill="#FEF08A" stroke="#1A1A1A" strokeWidth="3" rx="6" transform="rotate(3)" />
-              <text x="0" y="18" fill="#1A1A1A" fontSize="32" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">2026</text>
-            </g>
-          )}
-        </g>
-
-        {/* Central Brass Scale over torn divider (Shot 3, 15) - centered at x:960, y:580 */}
-        {showCentralScale && (
+        {/* BRASS SCALE: large tilted gold BrassScale at (960, 580) tipping down on left */}
+        {isBrassScale && (
           <g transform="translate(960, 580)">
             {/* Center pillar */}
             <rect x="-4" y="-150" width="8" height="300" fill="#D97706" stroke="#1A1A1A" strokeWidth="4" />
-            {/* Tilted beam */}
-            <line x1="-140" y1="0" x2="140" y2="0" stroke="#F59E0B" strokeWidth="8" strokeLinecap="round" />
+            {/* Tilted beam (left side down) */}
+            <line x1="-160" y1="20" x2="160" y2="-20" stroke="#F59E0B" strokeWidth="10" strokeLinecap="round" />
             {/* Pivot */}
-            <circle cx="0" cy="0" r="10" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
+            <circle cx="0" cy="0" r="12" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
             {/* Left pan (lower - heavier) */}
-            <g transform="translate(-140, 30)">
-              <ellipse cx="0" cy="0" rx="70" ry="20" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
-              <line x1="-70" y1="0" x2="-70" y2="-50" stroke="#D97706" strokeWidth="6" />
-              <line x1="70" y1="0" x2="70" y2="-50" stroke="#D97706" strokeWidth="6" />
-              <text x="0" y="55" fill="#1A1A1A" fontSize="24" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">$2.5T SPEND</text>
+            <g transform="translate(-160, 50)">
+              <ellipse cx="0" cy="0" rx="80" ry="24" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
+              <line x1="-80" y1="0" x2="-80" y2="-60" stroke="#D97706" strokeWidth="6" />
+              <line x1="80" y1="0" x2="80" y2="-60" stroke="#D97706" strokeWidth="6" />
+              <text x="0" y="65" fill="#1A1A1A" fontSize="26" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">$2.5T SPENDING</text>
             </g>
             {/* Right pan (higher - lighter) */}
-            <g transform="translate(140, -70)">
-              <ellipse cx="0" cy="0" rx="70" ry="20" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
-              <line x1="-70" y1="0" x2="-70" y2="-50" stroke="#D97706" strokeWidth="6" />
-              <line x1="70" y1="0" x2="70" y2="-50" stroke="#D97706" strokeWidth="6" />
-              <text x="0" y="55" fill="#1A1A1A" fontSize="24" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">$150B REV</text>
+            <g transform="translate(160, -50)">
+              <ellipse cx="0" cy="0" rx="80" ry="24" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
+              <line x1="-80" y1="0" x2="-80" y2="-60" stroke="#D97706" strokeWidth="6" />
+              <line x1="80" y1="0" x2="80" y2="-60" stroke="#D97706" strokeWidth="6" />
+              <text x="0" y="65" fill="#1A1A1A" fontSize="26" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">$150B REVENUE</text>
             </g>
           </g>
         )}
 
-        {/* Central Brass Scale for Shot 15: DEBT TODAY vs PROFITS LATER */}
-        {scene.id === "scene-15" && (
-          <g transform="translate(960, 580)">
-            <rect x="-4" y="-150" width="8" height="300" fill="#D97706" stroke="#1A1A1A" strokeWidth="4" />
-            <line x1="-140" y1="0" x2="140" y2="0" stroke="#F59E0B" strokeWidth="8" strokeLinecap="round" />
-            <circle cx="0" cy="0" r="10" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
-            <g transform="translate(-140, 30)">
-              <ellipse cx="0" cy="0" rx="70" ry="20" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
-              <line x1="-70" y1="0" x2="-70" y2="-50" stroke="#D97706" strokeWidth="6" />
-              <line x1="70" y1="0" x2="70" y2="-50" stroke="#D97706" strokeWidth="6" />
-              <text x="0" y="55" fill="#1A1A1A" fontSize="24" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">DEBT TODAY</text>
+        {/* CIRCULAR LOOP: $10B cash briefcase left (680, 560), GPU microchip right (1240, 560), curved arrows */}
+        {isCircularLoop && (
+          <>
+            {/* Left: green $10B cash briefcase */}
+            <g transform="translate(680, 560)">
+              <rect x="-60" y="-50" width="120" height="100" fill="#10B981" stroke="#1A1A1A" strokeWidth="4" rx="8" />
+              <rect x="-50" y="-40" width="100" height="30" fill="#059669" stroke="#1A1A1A" strokeWidth="2" rx="4" />
+              <text x="0" y="20" fill="#FFFFFF" fontSize="28" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">$10B</text>
+              <text x="0" y="55" fill="#FFFFFF" fontSize="16" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">INVESTMENT</text>
             </g>
-            <g transform="translate(140, -70)">
-              <ellipse cx="0" cy="0" rx="70" ry="20" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
-              <line x1="-70" y1="0" x2="-70" y2="-50" stroke="#D97706" strokeWidth="6" />
-              <line x1="70" y1="0" x2="70" y2="-50" stroke="#D97706" strokeWidth="6" />
-              <text x="0" y="55" fill="#1A1A1A" fontSize="24" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">PROFITS LATER</text>
+            {/* Right: golden GPU microchip */}
+            <g transform="translate(1240, 560)">
+              <rect x="-55" y="-55" width="110" height="110" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" rx="12" />
+              {/* Chip details */}
+              <rect x="-40" y="-30" width="80" height="60" fill="#D97706" stroke="#1A1A1A" strokeWidth="2" rx="4" />
+              <g fill="#1A1A1A">
+                <rect x="-35" y="-25" width="12" height="12" rx="2" />
+                <rect x="23" y="-25" width="12" height="12" rx="2" />
+                <rect x="-35" y="13" width="12" height="12" rx="2" />
+                <rect x="23" y="13" width="12" height="12" rx="2" />
+              </g>
+              <text x="0" y="75" fill="#1A1A1A" fontSize="18" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">H100 CLUSTER</text>
             </g>
-          </g>
+            {/* Curved circular arrows: green from left to right (top), gold from right to left (bottom) */}
+            <g fill="none" strokeWidth="6" strokeLinecap="round">
+              {/* Top arrow: green, left to right */}
+              <path d="M740 480 Q960 380 1180 480" stroke="#10B981" />
+              <path d="M1165 485 L1185 480 L1165 475" fill="#10B981" stroke="#1A1A1A" strokeWidth="2" />
+              {/* Bottom arrow: gold, right to left */}
+              <path d="M1180 640 Q960 740 740 640" stroke="#F59E0B" />
+              <path d="M755 635 L735 640 L755 645" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="2" />
+            </g>
+          </>
         )}
+
+        {/* POWER GRID: server tower left (680, 540), utility poles right (1240, 540) */}
+        {isPowerGrid && (
+          <>
+            {/* Left: dark server tower with glowing green LEDs */}
+            <g transform="translate(680, 540)">
+              {/* Server rack body */}
+              <rect x="-50" y="-120" width="100" height="240" fill="#1F2937" stroke="#1A1A1A" strokeWidth="4" rx="6" />
+              {/* LED rows */}
+              {[ -90, -60, -30, 0, 30, 60, 90 ].map((ly, i) => (
+                <g key={i} transform={`translate(0, ${ly})`}>
+                  <circle cx="-30" cy="0" r="6" fill="#10B981" opacity="0.9" />
+                  <circle cx="0" cy="0" r="6" fill="#10B981" opacity="0.9" />
+                  <circle cx="30" cy="0" r="6" fill="#10B981" opacity="0.9" />
+                </g>
+              ))}
+              <text x="0" y="140" fill="#1A1A1A" fontSize="22" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">AI DATA CENTER</text>
+            </g>
+            {/* Right: wooden utility poles with red warning sparks + +40% ELECTRIC BILL */}
+            <g transform="translate(1240, 540)">
+              {/* Utility pole */}
+              <rect x="-8" y="-140" width="16" height="200" fill="#8B5A2B" stroke="#1A1A1A" strokeWidth="3" />
+              {/* Cross arms */}
+              <rect x="-50" y="-130" width="100" height="10" fill="#8B5A2B" stroke="#1A1A1A" strokeWidth="2" />
+              <rect x="-50" y="-60" width="100" height="10" fill="#8B5A2B" stroke="#1A1A1A" strokeWidth="2" />
+              {/* Red warning sparks */}
+              <g fill="#EF4444">
+                <circle cx="-40" cy="-135" r="8" />
+                <circle cx="40" cy="-135" r="8" />
+                <circle cx="-40" cy="-65" r="8" />
+                <circle cx="40" cy="-65" r="8" />
+              </g>
+              {/* +40% ELECTRIC BILL sheet */}
+              <g transform="translate(0, 80)">
+                <rect x="-90" y="0" width="180" height="100" fill="#FEF08A" stroke="#EF4444" strokeWidth="4" rx="4" />
+                <text x="0" y="35" fill="#EF4444" fontSize="28" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">+40%</text>
+                <text x="0" y="65" fill="#1A1A1A" fontSize="20" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">ELECTRIC BILL</text>
+              </g>
+            </g>
+          </>
+        )}
+
+        {/* ERA COMPARE: 1999 StickyDateTag + DOT-COM left (680, 520), 2026 StickyDateTag + AI rack right (1240, 520) */}
+        {isEraCompare && (
+          <>
+            {/* Left: tilted 1999 StickyDateTag + DOT-COM newspaper */}
+            <g transform="translate(680, 520)">
+              {/* Sticky date tag */}
+              <rect x="-70" y="-30" width="140" height="60" fill="#FEF08A" stroke="#1A1A1A" strokeWidth="3" rx="6" transform="rotate(-4)" />
+              <text x="0" y="8" fill="#1A1A1A" fontSize="30" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">1999</text>
+              {/* DOT-COM newspaper */}
+              <g transform="translate(0, 50)">
+                <rect x="-80" y="0" width="160" height="120" fill="#F5F0E6" stroke="#1A1A1A" strokeWidth="3" rx="4" />
+                <text x="0" y="30" fill="#1A1A1A" fontSize="22" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">DOT-COM</text>
+                <text x="0" y="60" fill="#6B7280" fontSize="16" fontWeight="normal" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">Fiber Boom</text>
+                <text x="0" y="85" fill="#EF4444" fontSize="18" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">BUST</text>
+              </g>
+            </g>
+            {/* Right: tilted 2026 StickyDateTag + AI server rack */}
+            <g transform="translate(1240, 520)">
+              {/* Sticky date tag */}
+              <rect x="-70" y="-30" width="140" height="60" fill="#FEF08A" stroke="#1A1A1A" strokeWidth="3" rx="6" transform="rotate(4)" />
+              <text x="0" y="8" fill="#1A1A1A" fontSize="30" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">2026</text>
+              {/* AI server rack */}
+              <g transform="translate(0, 50)">
+                <rect x="-40" y="0" width="80" height="120" fill="#1F2937" stroke="#1A1A1A" strokeWidth="3" rx="4" />
+                {[ 10, 30, 50, 70, 90 ].map((ry) => (
+                  <rect key={ry} x="-35" y={ry} width="70" height="14" fill="#374151" stroke="#1A1A1A" strokeWidth="1" rx="2" />
+                ))}
+                {/* Green LEDs */}
+                {[ 10, 30, 50, 70, 90 ].map((ry, i) => (
+                  <circle key={i} cx="45" cy={ry + 7} r="4" fill="#10B981" />
+                ))}
+                <text x="0" y="150" fill="#1A1A1A" fontSize="20" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">AI CHIPS</text>
+              </g>
+            </g>
+          </>
+        )}
+
+        {/* ========== LAYER 4: Side icon/prop badges (top of panels) ========== */}
+        {leftIcons.map((iconName: string, i: number) => (
+          <g key={`licon-${iconName}`} transform={`translate(${leftCenterX - 80 + i * 80}, 260)`}>
+            <circle cx="0" cy="0" r="40" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="3" opacity="0.9" />
+            <text x="0" y="12" fill="#1A1A1A" fontSize="28" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">{iconName === "cash" ? "$" : iconName === "chip" ? "⚡" : iconName === "server" ? "⚙" : iconName === "fiber" ? "🔗" : iconName === "warning" ? "⚠" : "⚙"}</text>
+          </g>
+        ))}
+        {rightIcons.map((iconName: string, i: number) => (
+          <g key={`ricon-${iconName}`} transform={`translate(${rightCenterX - 80 + i * 80}, 260)`}>
+            <circle cx="0" cy="0" r="40" fill="#2563EB" stroke="#1A1A1A" strokeWidth="3" opacity="0.9" />
+            <text x="0" y="12" fill="#FFFFFF" fontSize="28" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">{iconName === "revenue" ? "$" : iconName === "gpu" ? "⚡" : iconName === "lightning" ? "⚡" : iconName === "chip" ? "⚡" : iconName === "profit" ? "$" : "⚡"}</text>
+          </g>
+        ))}
       </svg>
     );
   }
