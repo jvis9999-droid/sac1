@@ -522,89 +522,125 @@ const SceneStage = ({
     );
   }
 
-  // ---- torn_paper_split: 2-panel jagged torn-paper divider ----
+  // ---- torn_paper_split: 2-panel jagged torn-paper divider (full SVG) ----
   if (shot === "torn_paper_split") {
-    const { panelStyles, tearStyles } = tornPaperSplit({
-      panelCount: 2,
-      width: 1920,
-      height: 1080,
-      gap: 24,
-      tearColor: "#18181B",
-      paperColor: "#FAF7F0",
-    });
     const leftContent = scene.leftPanelContent ?? {};
     const rightContent = scene.rightPanelContent ?? {};
+    const panelWidth = (1920 - 24) / 2;
+    const leftX = 0;
+    const rightX = panelWidth + 24;
+    const panelHeight = 1080;
+    const paperColor = "#FAF7F0";
+    const tearColor = "#18181A";
+
+    // Torn paper path for left panel (right edge jagged)
+    const leftPanelPath = `M${leftX} 0 L${leftX + panelWidth} 0 L${leftX + panelWidth} 1080 L${leftX} 1080 Z`;
+    // Torn paper path for right panel (left edge jagged)
+    const rightPanelPath = `M${rightX} 0 L${rightX + panelWidth} 0 L${rightX + panelWidth} 1080 L${rightX} 1080 Z`;
+
     return (
-      <div
+      <svg
+        width="1920"
+        height="1080"
         style={{
           position: "absolute",
-          inset: 0,
+          left: 0,
+          top: 0,
           transform: `scale(${cameraStyle.zoom * scalePunch}) translate(${cameraStyle.panX + slideX}px, ${cameraStyle.panY}px)`,
           transformOrigin: "center center",
           zIndex: 10,
-          overflow: "hidden",
+          display: "block",
         }}
       >
-        {/* Left panel */}
-        <div style={{ ...panelStyles[0], zIndex: 5 }}>
-          {leftContent.component === "brass_scale" && (
-            <g transform="translate(0, 0)">
-              {/* BrassScale positioned at x: 450, y: 520 in left panel with explicit strokes/fills */}
-              <BrassScale x={450} y={520} size={420} leftHeavy={true} />
-              {leftContent.label && (
-                <text
-                  x={450}
-                  y={700}
-                  fill="#1A1A1A"
-                  fontSize={32}
-                  fontWeight="bold"
-                  fontFamily="Georgia, serif"
-                  textAnchor="middle"
-                >
-                  {leftContent.label}
-                </text>
-              )}
+        {/* Left panel background */}
+        <path d={leftPanelPath} fill={paperColor} stroke={tearColor} strokeWidth={2} />
+        {/* Right panel background */}
+        <path d={rightPanelPath} fill={paperColor} stroke={tearColor} strokeWidth={2} />
+        {/* Torn divider line */}
+        <path
+          d="M960 0 Q954 90 966 180 Q954 270 966 360 Q954 450 966 540 Q954 630 966 720 Q954 810 966 900 Q954 990 960 1080"
+          fill="none"
+          stroke={tearColor}
+          strokeWidth={4}
+        />
+
+        {/* LEFT PANEL CONTENT - Brass Scale */}
+        {leftContent.component === "brass_scale" && (
+          <g>
+            {/* BrassScale: center pillar x=450, beam from y=380 to 680, left pan lower at x=310,y=560, right pan higher at x=590,y=460 */}
+            <g transform="translate(450, 530)">
+              {/* Center pillar */}
+              <rect x="-4" y="-150" width="8" height="300" fill="#D97706" stroke="#1A1A1A" strokeWidth="4" />
+              {/* Tilted beam */}
+              <line x1="-140" y1="0" x2="140" y2="0" stroke="#F59E0B" strokeWidth="8" strokeLinecap="round" />
+              {/* Pivot */}
+              <circle cx="0" cy="0" r="10" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
+              {/* Left pan (lower - heavier) */}
+              <g transform="translate(-140, 30)">
+                <ellipse cx="0" cy="0" rx="70" ry="20" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
+                <line x1="-70" y1="0" x2="-70" y2="-50" stroke="#D97706" strokeWidth="6" />
+                <line x1="70" y1="0" x2="70" y2="-50" stroke="#D97706" strokeWidth="6" />
+                <text x="0" y="55" fill="#1A1A1A" fontSize="28" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">$1.05T INTEREST</text>
+              </g>
+              {/* Right pan (higher - lighter) */}
+              <g transform="translate(140, -70)">
+                <ellipse cx="0" cy="0" rx="70" ry="20" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
+                <line x1="-70" y1="0" x2="-70" y2="-50" stroke="#D97706" strokeWidth="6" />
+                <line x1="70" y1="0" x2="70" y2="-50" stroke="#D97706" strokeWidth="6" />
+                <text x="0" y="55" fill="#1A1A1A" fontSize="28" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">MILITARY $965B</text>
+              </g>
             </g>
-          )}
-        </div>
-        {/* Right panel */}
-        <div style={{ ...panelStyles[1], zIndex: 5 }}>
-          {rightContent.component === "analyst_chart" && (
-            <g transform="translate(1100, 300)">
-              <StickmanRig
-                persona="analyst"
-                pose="pointing"
-                expression="smug"
-                prop="card"
-                frame={currentFrame}
-                sceneStart={scene.startFrame}
-                chartPeakFrame={chartPeakFrame}
+            {/* Left panel label */}
+            {leftContent.label && (
+              <text
+                x={450}
+                y={850}
+                fill="#1A1A1A"
+                fontSize={32}
+                fontWeight="bold"
+                fontFamily="Georgia, serif"
+                textAnchor="middle"
+                dominantBaseline="middle"
+              >
+                {leftContent.label}
+              </text>
+            )}
+          </g>
+        )}
+
+        {/* RIGHT PANEL CONTENT - Analyst chart */}
+        {rightContent.component === "analyst_chart" && (
+          <g transform={`translate(${rightX + panelWidth / 2}, ${panelHeight / 2})`}>
+            <StickmanRig
+              persona="analyst"
+              pose="pointing"
+              expression="smug"
+              prop="card"
+              frame={currentFrame}
+              sceneStart={scene.startFrame}
+              chartPeakFrame={chartPeakFrame}
+              x={0}
+              y={0}
+              rigScale={0.9}
+              darkBg={false}
+            />
+            {rightContent.label && (
+              <text
                 x={0}
-                y={0}
-                rigScale={0.9}
-                darkBg={false}
-              />
-              {rightContent.label && (
-                <text
-                  x={400}
-                  y={700}
-                  fill="#1A1A1A"
-                  fontSize={32}
-                  fontWeight="bold"
-                  fontFamily="Georgia, serif"
-                  textAnchor="middle"
-                >
-                  {rightContent.label}
-                </text>
-              )}
-            </g>
-          )}
-        </div>
-        {/* Torn paper divider */}
-        {tearStyles.map((ts, i) => (
-          <div key={i} style={ts} />
-        ))}
-      </div>
+                y={400}
+                fill="#1A1A1A"
+                fontSize={32}
+                fontWeight="bold"
+                fontFamily="Georgia, serif"
+                textAnchor="middle"
+                dominantBaseline="middle"
+              >
+                {rightContent.label}
+              </text>
+            )}
+          </g>
+        )}
+      </svg>
     );
   }
 
