@@ -261,7 +261,7 @@ const StickmanRig = ({
   let glasses = false;
   let skin = SKIN;
   if (persona === "buffett") { hairStyle = "silver"; glasses = true; }
-  if (persona === "analyst") { hairStyle = "brown"; glasses = true; }
+  if (persona === "analyst") { hairStyle = "brown"; glasses = false; }
   if (persona === "uncle_sam") { hairStyle = "white"; } // white hair under top hat
   if (persona === "citizen") { hairStyle = "brown"; }
   if (persona === "dr_doom") { hairStyle = "none"; }
