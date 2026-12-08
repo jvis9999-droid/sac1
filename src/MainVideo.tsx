@@ -426,7 +426,7 @@ const SceneStage = ({
 
   // ---- blackscreen_typewriter: pure black screen + white handwritten typewriter ----
   if (shot === "blackscreen_typewriter") {
-    const title = scene.sentence ?? scene.id;
+    const title = scene.sentence ?? scene.text ?? scene.headline ?? scene.vo ?? scene.id;
     const titleOpacity = Math.min(1, Math.max(0, t / 24));
     const titleScale = 0.85 + 0.15 * Math.min(1, Math.max(0, t / 24));
     return (
@@ -440,7 +440,7 @@ const SceneStage = ({
             zIndex: 5,
           }}
         />
-        {/* Typewriter text with camera transform */}
+        {/* Typewriter text with camera transform - centered properly */}
         <svg
           width="1920"
           height="1080"
@@ -457,13 +457,15 @@ const SceneStage = ({
           }}
         >
           <BlackScreenTypewriter
-            x={960}
-            y={540}
+            x={0}
+            y={0}
             text={title}
-            fontSize={52}
+            fontSize={54}
             textColor="#FFFFFF"
             width={1920}
+            height={1080}
             lineHeight={56}
+            bgColor="transparent"
           />
         </svg>
       </>
@@ -524,19 +526,29 @@ const SceneStage = ({
 
   // ---- torn_paper_split: 2-panel jagged torn-paper divider (full SVG) ----
   if (shot === "torn_paper_split") {
-    const leftContent = scene.leftPanelContent ?? {};
-    const rightContent = scene.rightPanelContent ?? {};
+    const leftContent = scene.leftPanelContent ?? scene.left ?? {};
+    const rightContent = scene.rightPanelContent ?? scene.right ?? {};
     const panelWidth = (1920 - 24) / 2;
     const leftX = 0;
     const rightX = panelWidth + 24;
     const panelHeight = 1080;
     const paperColor = "#FAF7F0";
     const tearColor = "#18181A";
+    const leftCenterX = leftX + panelWidth / 2;
+    const rightCenterX = rightX + panelWidth / 2;
+    const centerY = panelHeight / 2;
+
+    // Tinted panel washes: left pink, right blue
+    const leftWash = "rgba(255, 46, 147, 0.08)";
+    const rightWash = "rgba(37, 99, 235, 0.08)";
 
     // Torn paper path for left panel (right edge jagged)
     const leftPanelPath = `M${leftX} 0 L${leftX + panelWidth} 0 L${leftX + panelWidth} 1080 L${leftX} 1080 Z`;
     // Torn paper path for right panel (left edge jagged)
     const rightPanelPath = `M${rightX} 0 L${rightX + panelWidth} 0 L${rightX + panelWidth} 1080 L${rightX} 1080 Z`;
+
+    // BrassScale illustration (for Shot 3, 15 or when scale: true)
+    const showBrassScale = scene.scale === true || leftContent.scale === true || rightContent.scale === true;
 
     return (
       <svg
@@ -552,10 +564,12 @@ const SceneStage = ({
           display: "block",
         }}
       >
-        {/* Left panel background */}
+        {/* Left panel background + pink wash */}
         <path d={leftPanelPath} fill={paperColor} stroke={tearColor} strokeWidth={2} />
-        {/* Right panel background */}
+        <path d={leftPanelPath} fill={leftWash} />
+        {/* Right panel background + blue wash */}
         <path d={rightPanelPath} fill={paperColor} stroke={tearColor} strokeWidth={2} />
+        <path d={rightPanelPath} fill={rightWash} />
         {/* Torn divider line */}
         <path
           d="M960 0 Q954 90 966 180 Q954 270 966 360 Q954 450 966 540 Q954 630 966 720 Q954 810 966 900 Q954 990 960 1080"
@@ -564,10 +578,10 @@ const SceneStage = ({
           strokeWidth={4}
         />
 
-        {/* LEFT PANEL CONTENT - Brass Scale */}
-        {leftContent.component === "brass_scale" && (
-          <g>
-            {/* BrassScale: center pillar x=450, beam from y=380 to 680, left pan lower at x=310,y=560, right pan higher at x=590,y=460 */}
+        {/* LEFT PANEL CONTENT */}
+        <g>
+          {/* Brass Scale illustration (Shot 3, 15 or scale: true) */}
+          {showBrassScale && leftContent.component !== "stat_text" && (
             <g transform="translate(450, 530)">
               {/* Center pillar */}
               <rect x="-4" y="-150" width="8" height="300" fill="#D97706" stroke="#1A1A1A" strokeWidth="4" />
@@ -590,56 +604,108 @@ const SceneStage = ({
                 <text x="0" y="55" fill="#1A1A1A" fontSize="28" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">MILITARY $965B</text>
               </g>
             </g>
-            {/* Left panel label */}
-            {leftContent.label && (
-              <text
-                x={450}
-                y={850}
-                fill="#1A1A1A"
-                fontSize={32}
-                fontWeight="bold"
-                fontFamily="Georgia, serif"
-                textAnchor="middle"
-                dominantBaseline="middle"
-              >
-                {leftContent.label}
-              </text>
-            )}
-          </g>
-        )}
+          )}
 
-        {/* RIGHT PANEL CONTENT - Analyst chart */}
-        {rightContent.component === "analyst_chart" && (
-          <g transform={`translate(${rightX + panelWidth / 2}, ${panelHeight / 2})`}>
-            <StickmanRig
-              persona="analyst"
-              pose="pointing"
-              expression="smug"
-              prop="card"
-              frame={currentFrame}
-              sceneStart={scene.startFrame}
-              chartPeakFrame={chartPeakFrame}
-              x={0}
-              y={0}
-              rigScale={0.9}
-              darkBg={false}
-            />
-            {rightContent.label && (
-              <text
+          {/* Stat text headline (bold 44px centered) - for stat_text component */}
+          {leftContent.component === "stat_text" && leftContent.label && (
+            <text
+              x={leftCenterX}
+              y={centerY}
+              fill="#1A1A1A"
+              fontSize={44}
+              fontWeight="bold"
+              fontFamily="Georgia, serif"
+              textAnchor="middle"
+              dominantBaseline="middle"
+            >
+              {leftContent.label}
+            </text>
+          )}
+
+          {/* Left panel label (fallback) */}
+          {leftContent.label && leftContent.component !== "stat_text" && !showBrassScale && (
+            <text
+              x={leftCenterX}
+              y={850}
+              fill="#1A1A1A"
+              fontSize={32}
+              fontWeight="bold"
+              fontFamily="Georgia, serif"
+              textAnchor="middle"
+              dominantBaseline="middle"
+            >
+              {leftContent.label}
+            </text>
+          )}
+        </g>
+
+        {/* RIGHT PANEL CONTENT */}
+        <g>
+          {/* Analyst chart (original) */}
+          {rightContent.component === "analyst_chart" && (
+            <g transform={`translate(${rightCenterX}, ${centerY})`}>
+              <StickmanRig
+                persona="analyst"
+                pose="pointing"
+                expression="smug"
+                prop="card"
+                frame={currentFrame}
+                sceneStart={scene.startFrame}
+                chartPeakFrame={chartPeakFrame}
                 x={0}
-                y={400}
-                fill="#1A1A1A"
-                fontSize={32}
-                fontWeight="bold"
-                fontFamily="Georgia, serif"
-                textAnchor="middle"
-                dominantBaseline="middle"
-              >
-                {rightContent.label}
-              </text>
-            )}
-          </g>
-        )}
+                y={0}
+                rigScale={0.9}
+                darkBg={false}
+              />
+              {rightContent.label && (
+                <text
+                  x={0}
+                  y={400}
+                  fill="#1A1A1A"
+                  fontSize={32}
+                  fontWeight="bold"
+                  fontFamily="Georgia, serif"
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                >
+                  {rightContent.label}
+                </text>
+              )}
+            </g>
+          )}
+
+          {/* Stat text headline (bold 44px centered) - for stat_text component */}
+          {rightContent.component === "stat_text" && rightContent.label && (
+            <text
+              x={rightCenterX}
+              y={centerY}
+              fill="#1A1A1A"
+              fontSize={44}
+              fontWeight="bold"
+              fontFamily="Georgia, serif"
+              textAnchor="middle"
+              dominantBaseline="middle"
+            >
+              {rightContent.label}
+            </text>
+          )}
+
+          {/* Right panel label (fallback) */}
+          {rightContent.label && rightContent.component !== "stat_text" && rightContent.component !== "analyst_chart" && (
+            <text
+              x={rightCenterX}
+              y={850}
+              fill="#1A1A1A"
+              fontSize={32}
+              fontWeight="bold"
+              fontFamily="Georgia, serif"
+              textAnchor="middle"
+              dominantBaseline="middle"
+            >
+              {rightContent.label}
+            </text>
+          )}
+        </g>
       </svg>
     );
   }

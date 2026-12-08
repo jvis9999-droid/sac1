@@ -282,6 +282,7 @@ export type BlackScreenTypewriterProps = {
   height?: number;
   lineHeight?: number;
   bgColor?: string;
+  frame?: number; // Remotion frame for typewriter animation; omit for fully visible
 };
 
 export const BlackScreenTypewriter = ({
@@ -294,19 +295,20 @@ export const BlackScreenTypewriter = ({
   height = 1080,
   lineHeight = 96,
   bgColor = "#000000",
+  frame,
 }: BlackScreenTypewriterProps) => {
-  const currentFrame = typeof window !== "undefined" ? 0 : 0;
-  const t = currentFrame;
+  // If frame is not provided (still render), show all text immediately
+  const t = frame ?? 9999;
   const charsPerSecond = 12;
-  const charsShown = Math.min(text.length, Math.floor((t / 30) * charsPerSecond));
+  const charsShown = frame != null ? Math.min(text.length, Math.floor((t / 30) * charsPerSecond)) : text.length;
   const visibleText = text.slice(0, charsShown);
-  const cursorBlink = Math.floor(t / 15) % 2 === 0 ? "|" : "";
-  const opacity = Math.min(1, Math.max(0, t / 24)); // fade in over 24 frames
-  const scale = 0.85 + 0.15 * Math.min(1, Math.max(0, t / 24));
+  const cursorBlink = frame != null && Math.floor(t / 15) % 2 === 0 ? "|" : "";
+  const opacity = frame != null ? Math.min(1, Math.max(0, t / 24)) : 1; // fade in over 24 frames
+  const scale = frame != null ? 0.85 + 0.15 * Math.min(1, Math.max(0, t / 24)) : 1;
 
   return (
     <g transform={`translate(${x}, ${y}) scale(${scale})`} style={{ transformOrigin: "center center" }} opacity={opacity}>
-      {/* Full viewport black background covering any outer cream border */}
+      {/* Full viewport background (transparent when bgColor="transparent") */}
       <rect x="0" y="0" width={width} height={height} fill={bgColor} />
       <text
         x={width / 2}
