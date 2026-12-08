@@ -537,9 +537,7 @@ const SceneStage = ({
     const leftCenterX = leftX + panelWidth / 2;  // 468
     const rightCenterX = rightX + panelWidth / 2; // 1452
 
-    // Tinted panel washes: left pink, right blue
-    const leftWash = "rgba(255, 46, 147, 0.08)";
-    const rightWash = "rgba(37, 99, 235, 0.08)";
+
 
     // Torn paper path for left panel (right edge jagged)
     const leftPanelPath = `M${leftX} 0 L${leftX + panelWidth} 0 L${leftX + panelWidth} 1080 L${leftX} 1080 Z`;
@@ -586,13 +584,31 @@ const SceneStage = ({
           display: "block",
         }}
       >
-        {/* Left panel background + pink wash */}
-        <path d={leftPanelPath} fill={paperColor} stroke={tearColor} strokeWidth={2} />
-        <path d={leftPanelPath} fill={leftWash} />
-        {/* Right panel background + blue wash */}
-        <path d={rightPanelPath} fill={paperColor} stroke={tearColor} strokeWidth={2} />
-        <path d={rightPanelPath} fill={rightWash} />
-        {/* Torn divider line */}
+        {/* Left panel background: solid pale pink #FEE2E2 */}
+        <path d={leftPanelPath} fill="#FEE2E2" stroke={tearColor} strokeWidth={2} />
+        {/* Right panel background: solid pale blue #DBEAFE */}
+        <path d={rightPanelPath} fill="#DBEAFE" stroke={tearColor} strokeWidth={2} />
+        {/* Torn divider line with drop shadow */}
+        <defs>
+          <filter id="tearShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="3" />
+            <feOffset dx="2" dy="2" result="offsetblur" />
+            <feComponentTransfer>
+              <feFuncA type="linear" slope="0.35" />
+            </feComponentTransfer>
+            <feMerge>
+              <feMergeNode />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <path
+          d="M962 2 Q956 92 968 182 Q956 272 968 362 Q956 452 968 542 Q956 632 968 722 Q956 812 968 902 Q956 992 962 1082"
+          fill="none"
+          stroke="#000000"
+          strokeWidth={4}
+          opacity="0.25"
+        />
         <path
           d="M960 0 Q954 90 966 180 Q954 270 966 360 Q954 450 966 540 Q954 630 966 720 Q954 810 966 900 Q954 990 960 1080"
           fill="none"
@@ -653,10 +669,10 @@ const SceneStage = ({
         )}
 
         {/* ========== LAYER 2: Two Stickman Analysts (180-degree framing) ========== */}
-        {/* Left analyst: navy suit + red tie at (340, 560) facing right */}
-        <g transform="translate(340, 560)">
+        {/* Left analyst: navy suit + red tie at (340, 580) facing right */}
+        <g transform="translate(340, 580)">
           <StickmanRig
-            persona="investor_suit"
+            persona="analyst"
             pose="presenting"
             expression={leftExpression as any}
             prop={leftProp as any}
@@ -669,10 +685,10 @@ const SceneStage = ({
             darkBg={false}
           />
         </g>
-        {/* Right analyst: at (1580, 560) facing left (scaleX -1) */}
-        <g transform="translate(1580, 560) scale(-1, 1)">
+        {/* Right analyst: charcoal suit + blue tie at (1580, 580) facing left */}
+        <g transform="translate(1580, 580) scale(-1, 1)">
           <StickmanRig
-            persona="analyst"
+            persona="investor_suit"
             pose="presenting"
             expression={rightExpression as any}
             prop={rightProp as any}
@@ -690,7 +706,7 @@ const SceneStage = ({
 
         {/* BRASS SCALE: large tilted gold BrassScale at (960, 580) tipping down on left */}
         {isBrassScale && (
-          <g transform="translate(960, 580)">
+          <g transform="translate(960, 580) scale(1.5) translate(-960, -580)">
             {/* Center pillar */}
             <rect x="-4" y="-150" width="8" height="300" fill="#D97706" stroke="#1A1A1A" strokeWidth="4" />
             {/* Tilted beam (left side down) */}
@@ -718,14 +734,14 @@ const SceneStage = ({
         {isCircularLoop && (
           <>
             {/* Left: green $10B cash briefcase */}
-            <g transform="translate(680, 560)">
+            <g transform="translate(680, 560) scale(1.5) translate(-680, -560)">
               <rect x="-60" y="-50" width="120" height="100" fill="#10B981" stroke="#1A1A1A" strokeWidth="4" rx="8" />
               <rect x="-50" y="-40" width="100" height="30" fill="#059669" stroke="#1A1A1A" strokeWidth="2" rx="4" />
               <text x="0" y="20" fill="#FFFFFF" fontSize="28" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">$10B</text>
               <text x="0" y="55" fill="#FFFFFF" fontSize="16" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">INVESTMENT</text>
             </g>
             {/* Right: golden GPU microchip */}
-            <g transform="translate(1240, 560)">
+            <g transform="translate(1240, 560) scale(1.5) translate(-1240, -560)">
               <rect x="-55" y="-55" width="110" height="110" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" rx="12" />
               {/* Chip details */}
               <rect x="-40" y="-30" width="80" height="60" fill="#D97706" stroke="#1A1A1A" strokeWidth="2" rx="4" />
@@ -753,7 +769,7 @@ const SceneStage = ({
         {isPowerGrid && (
           <>
             {/* Left: dark server tower with glowing green LEDs */}
-            <g transform="translate(680, 540)">
+            <g transform="translate(680, 540) scale(1.5) translate(-680, -540)">
               {/* Server rack body */}
               <rect x="-50" y="-120" width="100" height="240" fill="#1F2937" stroke="#1A1A1A" strokeWidth="4" rx="6" />
               {/* LED rows */}
@@ -767,7 +783,7 @@ const SceneStage = ({
               <text x="0" y="140" fill="#1A1A1A" fontSize="22" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">AI DATA CENTER</text>
             </g>
             {/* Right: wooden utility poles with red warning sparks + +40% ELECTRIC BILL */}
-            <g transform="translate(1240, 540)">
+            <g transform="translate(1240, 540) scale(1.5) translate(-1240, -540)">
               {/* Utility pole */}
               <rect x="-8" y="-140" width="16" height="200" fill="#8B5A2B" stroke="#1A1A1A" strokeWidth="3" />
               {/* Cross arms */}
@@ -794,7 +810,7 @@ const SceneStage = ({
         {isEraCompare && (
           <>
             {/* Left: tilted 1999 StickyDateTag + DOT-COM newspaper */}
-            <g transform="translate(680, 520)">
+            <g transform="translate(680, 520) scale(1.5) translate(-680, -520)">
               {/* Sticky date tag */}
               <rect x="-70" y="-30" width="140" height="60" fill="#FEF08A" stroke="#1A1A1A" strokeWidth="3" rx="6" transform="rotate(-4)" />
               <text x="0" y="8" fill="#1A1A1A" fontSize="30" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">1999</text>
@@ -807,7 +823,7 @@ const SceneStage = ({
               </g>
             </g>
             {/* Right: tilted 2026 StickyDateTag + AI server rack */}
-            <g transform="translate(1240, 520)">
+            <g transform="translate(1240, 520) scale(1.5) translate(-1240, -520)">
               {/* Sticky date tag */}
               <rect x="-70" y="-30" width="140" height="60" fill="#FEF08A" stroke="#1A1A1A" strokeWidth="3" rx="6" transform="rotate(4)" />
               <text x="0" y="8" fill="#1A1A1A" fontSize="30" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">2026</text>
@@ -827,19 +843,6 @@ const SceneStage = ({
           </>
         )}
 
-        {/* ========== LAYER 4: Side icon/prop badges (top of panels) ========== */}
-        {leftIcons.map((iconName: string, i: number) => (
-          <g key={`licon-${iconName}`} transform={`translate(${leftCenterX - 80 + i * 80}, 260)`}>
-            <circle cx="0" cy="0" r="40" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="3" opacity="0.9" />
-            <text x="0" y="12" fill="#1A1A1A" fontSize="28" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">{iconName === "cash" ? "$" : iconName === "chip" ? "⚡" : iconName === "server" ? "⚙" : iconName === "fiber" ? "🔗" : iconName === "warning" ? "⚠" : "⚙"}</text>
-          </g>
-        ))}
-        {rightIcons.map((iconName: string, i: number) => (
-          <g key={`ricon-${iconName}`} transform={`translate(${rightCenterX - 80 + i * 80}, 260)`}>
-            <circle cx="0" cy="0" r="40" fill="#2563EB" stroke="#1A1A1A" strokeWidth="3" opacity="0.9" />
-            <text x="0" y="12" fill="#FFFFFF" fontSize="28" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">{iconName === "revenue" ? "$" : iconName === "gpu" ? "⚡" : iconName === "lightning" ? "⚡" : iconName === "chip" ? "⚡" : iconName === "profit" ? "$" : "⚡"}</text>
-          </g>
-        ))}
       </svg>
     );
   }
@@ -1320,8 +1323,8 @@ type MainVideoProps = {
 // project/manifest.json is unavailable so plain `git push` still renders all 10
 // scenes with envProp + ThemeDepth instead of a single blank fallback scene.
 const DEFAULT_SCENES: Scene[] = [
-  { id: "scene-1", sentence: "Forty trillion dollars. And nobody knows where it went.", startFrame: 0, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "title_card", camera: "drift", persona: "default", stickmanPose: "pointing", expression: "shocked", prop: "briefcase", environment: "SpaceAndCosmos", variant: "multiverse_rift", lighting: "night", sfx: "whoosh", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "SpaceAndCosmos", character: "default", pose: "pointing", icons: ["DollarSign", "Download"], priceTag: { text: "$40 TRILLION", color: "#FF2E93", rotate: -4 }, stamp: null, audioFile: "public/assets/scene-1.wav", theme: { paperTint: "#FAF7F0", envProp: "map_silhouette", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
-  { id: "scene-2", sentence: "Debt's climbing. Right there in the boardroom.", startFrame: 180, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "drift", persona: "investor_suit", stickmanPose: "pointing", expression: "smug", prop: "card", environment: "EpicAndOfficialInterior", variant: "boardroom", bgTheme: "boardroom", lighting: "day", sfx: "pop", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "chart_focus", background: "boardroom", character: "investor_suit", pose: "pointing", icons: ["Landmark", "AlertTriangle"], priceTag: { text: "$40 TRILLION", color: "#FF2E93", rotate: -4 }, stamp: null, audioFile: "public/assets/scene-2.wav", theme: { paperTint: "#FAF7F0", envProp: "desk", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
+  { id: "scene-1", sentence: "Forty trillion dollars. And nobody knows where it went.", startFrame: 0, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "title_card", camera: "drift", persona: "default", stickmanPose: "pointing", expression: "shocked", prop: "briefcase", environment: "SpaceAndCosmos", variant: "multiverse_rift", lighting: "night", sfx: "whoosh", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "SpaceAndCosmos", character: "default", pose: "pointing", icons: ["DollarSign", "Download"], stamp: null, audioFile: "public/assets/scene-1.wav", theme: { paperTint: "#FAF7F0", envProp: "map_silhouette", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
+  { id: "scene-2", sentence: "Debt's climbing. Right there in the boardroom.", startFrame: 180, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "drift", persona: "investor_suit", stickmanPose: "pointing", expression: "smug", prop: "card", environment: "EpicAndOfficialInterior", variant: "boardroom", bgTheme: "boardroom", lighting: "day", sfx: "pop", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "chart_focus", background: "boardroom", character: "investor_suit", pose: "pointing", icons: ["Landmark", "AlertTriangle"], stamp: null, audioFile: "public/assets/scene-2.wav", theme: { paperTint: "#FAF7F0", envProp: "desk", vignetteStrength: 0.3, dotGridOpacity: 0.12 } },
   { id: "scene-3", sentence: "Print money. Borrow more. Inflate everything. That's the system.", startFrame: 360, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "whipan", panelCount: 3, persona: "default", stickmanPose: "swiping", expression: "shocked", prop: "warning", environment: "HighTechLab", lighting: "night", sfx: "ding", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "split_comparison", background: "HighTechLab", character: "default", pose: "swiping", icons: ["DollarSign", "CreditCard", "Zap"], priceTag: null, stamp: null, audioFile: "public/assets/scene-3.wav", theme: { paperTint: "#16213E", envProp: "wall_monitors", vignetteStrength: 0.5, dotGridOpacity: 0.12 } },
   { id: "scene-4", sentence: "Top secret lab. Crimson hero at the console. Of course.", startFrame: 540, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "close_up", camera: "crashzoom", persona: "iron_man", stickmanPose: "calculating", expression: "hopeful", prop: "card", environment: "SciFiAndLabInterior", variant: "secret_lab", lighting: "night", sfx: "whoosh", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "character_callout", background: "secret_lab", character: "crimson_hero", pose: "calculating", icons: ["Cpu", "ShieldAlert"], priceTag: null, stamp: { text: "TOP SECRET", color: "#EF4444" }, audioFile: "public/assets/scene-4.wav", theme: { paperTint: "#16213E", envProp: "wall_monitors", vignetteStrength: 0.5, dotGridOpacity: 0.12 } },
   { id: "scene-5", sentence: "Where did the money go? The crowd's shocked. I'm not.", startFrame: 720, durationInFrames: 180, chartPeakFrame: 90, template: "stickman_scene", shot: "desk_wide", camera: "drift", persona: "default", stickmanPose: "swiping", expression: "shocked", prop: "warning", environment: "CityStreet", variant: "city_street", lighting: "night", sfx: "thud", voice: "en-US-AndrewMultilingualNeural", pattern_interrupt: "dialogue_banter", background: "CityStreet", character: "default", pose: "swiping", icons: ["AlertTriangle","DollarSign"], priceTag: null, stamp: null, bubble: { text: "WHERE DID IT GO?", type: "thought", x: 1100, y: 200, tailDirection: "down" }, characters: [{ persona: "default", pose: "swiping", expression: "shocked", anchor: "center", x: 500, y: 430, rigScale: 1, darkBg: true }], crowd: { count: 5, reaction: "shocked" }, audioFile: "public/assets/scene-5.wav", theme: { paperTint: "#16213E", envProp: "city_silhouette", vignetteStrength: 0.5, dotGridOpacity: 0.12 } },
