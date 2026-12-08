@@ -82,7 +82,7 @@ const hairCap = (style: string, cx: number, cy: number) => {
   if (style === "brown") {
     return (
       <path
-        d={`M${cx - 36} ${cy - 26} Q${cx} ${cy - 48} ${cx + 36} ${cy - 26} L${cx + 32} ${cy + 6} Q${cx} ${cy + 16} ${cx - 32} ${cy + 6} Z`}
+        d={`M${cx - 36} ${cy - 26} Q${cx} ${cy - 48} ${cx + 36} ${cy - 26} L${cx + 32} ${cy - 10} Q${cx} ${cy - 4} ${cx - 32} ${cy - 10} Z`}
         fill={HAIR_BROWN}
         stroke={INK}
         strokeWidth="3"
