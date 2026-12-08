@@ -1,12 +1,12 @@
 {
   "render_mode": "draft",
-  "build_id": 49,
-  "episode_id": "test-sample-debt-18s",
+  "build_id": 50,
+  "episode_id": "ai-money-loop-150s",
   "width": 1920,
   "height": 1080,
   "fps": 30,
-  "target_duration_sec": 18,
-  "totalFrames": 280,
+  "target_duration_sec": 150,
+  "totalFrames": 4500,
   "defaultVoice": "en-US-AndrewMultilingualNeural",
   "defaultCharacterVoice": "en-US-AndrewMultilingualNeural",
   "theme": {
@@ -18,17 +18,17 @@
   },
   "scenes": [
     {
-      "id": "test-1",
-      "sentence": "America owes more than forty trillion dollars.",
-      "narration": "America owes more than forty trillion dollars.",
-      "audioFile": "public/assets/vo_scene_1.mp3",
+      "id": "scene-1",
+      "sentence": "Right now, the biggest tech companies on Earth are spending two point five trillion dollars building AI data centers.",
+      "narration": "Right now, the biggest tech companies on Earth are spending two point five trillion dollars building AI data centers.",
+      "audioFile": "assets/vo_scene_1.mp3",
       "startFrame": 0,
-      "durationInFrames": 60,
-      "chartPeakFrame": 30,
+      "durationInFrames": 210,
+      "chartPeakFrame": 105,
       "template": "stickman_scene",
-      "shot": "desk_wide",
+      "shot": "vault",
       "camera": "drift",
-      "persona": "uncle_sam",
+      "persona": "investor_suit",
       "stickmanPose": "presenting",
       "expression": "smug",
       "prop": "briefcase",
@@ -39,7 +39,7 @@
       "pattern_interrupt": "character_callout",
       "characters": [
         {
-          "persona": "uncle_sam",
+          "persona": "investor_suit",
           "pose": "presenting",
           "expression": "smug",
           "anchor": "left",
@@ -50,18 +50,18 @@
         }
       ],
       "financialProps": [
-        { "type": "bullion", "x": 1280, "y": 650, "size": 340, "label": "$40T" },
-        { "type": "sticky_date", "x": 1450, "y": 740, "size": 260, "height": 70, "rotate": -2, "label": "AUG 2026", "fontSize": 36 }
+        { "type": "bullion", "x": 1160, "y": 650, "size": 340, "label": "$2.5T" },
+        { "type": "sticky_date", "x": 1450, "y": 740, "size": 260, "height": 70, "rotate": -2, "label": "DEC 2026", "fontSize": 36 }
       ]
     },
     {
-      "id": "test-2",
-      "sentence": "And nobody plans to pay it back.",
-      "narration": "And nobody plans to pay it back.",
-      "audioFile": "public/assets/vo_scene_2.mp3",
-      "startFrame": 60,
-      "durationInFrames": 37,
-      "chartPeakFrame": 18,
+      "id": "scene-2",
+      "sentence": "Yet almost none of it is turning a profit.",
+      "narration": "Yet almost none of it is turning a profit.",
+      "audioFile": "assets/vo_scene_2.mp3",
+      "startFrame": 210,
+      "durationInFrames": 120,
+      "chartPeakFrame": 60,
       "template": "stickman_scene",
       "shot": "blackscreen_typewriter",
       "camera": "drift",
@@ -76,13 +76,13 @@
       "pattern_interrupt": "character_callout"
     },
     {
-      "id": "test-3",
-      "sentence": "Interest alone now costs more than the entire US military.",
-      "narration": "Interest alone now costs more than the entire US military.",
-      "audioFile": "public/assets/vo_scene_3.mp3",
-      "startFrame": 97,
-      "durationInFrames": 105,
-      "chartPeakFrame": 37,
+      "id": "scene-3",
+      "sentence": "Every year, Big Tech pours hundreds of billions into chips and servers—while actual AI software revenue barely covers a fraction of the bill.",
+      "narration": "Every year, Big Tech pours hundreds of billions into chips and servers—while actual AI software revenue barely covers a fraction of the bill.",
+      "audioFile": "assets/vo_scene_3.mp3",
+      "startFrame": 330,
+      "durationInFrames": 240,
+      "chartPeakFrame": 120,
       "template": "stickman_scene",
       "shot": "torn_paper_split",
       "camera": "split",
@@ -96,66 +96,22 @@
       "voice": "en-US-AndrewMultilingualNeural",
       "pattern_interrupt": "split_comparison",
       "leftPanelContent": {
-        "component": "brass_scale",
-        "label": "$1.05T INTEREST  vs  MILITARY $965B"
+        "component": "stat_text",
+        "label": "$2.5T SPENDING"
       },
       "rightPanelContent": {
-        "component": "analyst_chart",
-        "label": "Analyst: interest exceeds defense"
+        "component": "stat_text",
+        "label": "$150B REVENUE"
       }
     },
     {
-      "id": "test-4",
-      "sentence": "And that rate spike lands straight on your monthly bills.",
-      "narration": "And that rate spike lands straight on your monthly bills.",
-      "audioFile": "public/assets/vo_scene_4.mp3",
-      "startFrame": 172,
-      "durationInFrames": 60,
-      "chartPeakFrame": 30,
-      "template": "stickman_scene",
-      "shot": "desk_wide",
-      "camera": "drift",
-      "persona": "default",
-      "stickmanPose": "pointing",
-      "expression": "worried",
-      "prop": "warning",
-      "environment": "office_desk",
-      "lighting": "day",
-      "sfx": "thud",
-      "voice": "en-US-AndrewMultilingualNeural",
-      "pattern_interrupt": "dialogue_banter",
-      "characters": [
-        {
-          "persona": "citizen",
-          "pose": "swiping",
-          "expression": "shocked",
-          "anchor": "left",
-          "x": 500,
-          "y": 260,
-          "rigScale": 1,
-          "darkBg": false
-        },
-        {
-          "persona": "analyst",
-          "pose": "pointing",
-          "expression": "smug",
-          "anchor": "right",
-          "x": 1300,
-          "y": 260,
-          "rigScale": 1,
-          "darkBg": false
-        }
-      ],
-      "financialProps": []
-    },
-    {
-      "id": "test-5",
-      "sentence": "The bond market has taken out more governments than howitzers.",
-      "narration": "The bond market has taken out more governments than howitzers.",
-      "audioFile": "public/assets/vo_scene_5.mp3",
-      "startFrame": 232,
-      "durationInFrames": 48,
-      "chartPeakFrame": 24,
+      "id": "scene-4",
+      "sentence": "So if customers aren't paying for the AI boom… who is?",
+      "narration": "So if customers aren't paying for the AI boom… who is?",
+      "audioFile": "assets/vo_scene_4.mp3",
+      "startFrame": 570,
+      "durationInFrames": 150,
+      "chartPeakFrame": 75,
       "template": "stickman_scene",
       "shot": "quote_card",
       "camera": "drift",
@@ -168,7 +124,429 @@
       "sfx": "whoosh",
       "voice": "en-US-AndrewMultilingualNeural",
       "pattern_interrupt": "character_callout"
+    },
+    {
+      "id": "scene-5",
+      "sentence": "Meet Wall Street's favorite magic trick: circular financing. A chip giant invests ten billion dollars into an AI startup.",
+      "narration": "Meet Wall Street's favorite magic trick: circular financing. A chip giant invests ten billion dollars into an AI startup.",
+      "audioFile": "assets/vo_scene_5.mp3",
+      "startFrame": 720,
+      "durationInFrames": 270,
+      "chartPeakFrame": 135,
+      "template": "stickman_scene",
+      "shot": "desk_wide",
+      "camera": "drift",
+      "persona": "investor_suit",
+      "stickmanPose": "presenting",
+      "expression": "smug",
+      "prop": "card",
+      "environment": "office_desk",
+      "lighting": "day",
+      "sfx": "pop",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "pattern_interrupt": "chart_focus",
+      "characters": [
+        {
+          "persona": "investor_suit",
+          "pose": "presenting",
+          "expression": "smug",
+          "anchor": "center",
+          "x": 960,
+          "y": 420,
+          "rigScale": 1.1,
+          "darkBg": false
+        }
+      ],
+      "financialProps": [
+        { "type": "sticky_date", "x": 960, "y": 180, "size": 400, "height": 80, "rotate": -1, "label": "AI MONEY LOOP", "fontSize": 42 },
+        { "type": "analog_gauge", "x": 1600, "y": 300, "size": 200, "value": 85, "label": "RISK" }
+      ]
+    },
+    {
+      "id": "scene-6",
+      "sentence": "The very next week, that startup uses the exact same ten billion dollars to buy chips from the company that just funded it.",
+      "narration": "The very next week, that startup uses the exact same ten billion dollars to buy chips from the company that just funded it.",
+      "audioFile": "assets/vo_scene_6.mp3",
+      "startFrame": 990,
+      "durationInFrames": 270,
+      "chartPeakFrame": 135,
+      "template": "stickman_scene",
+      "shot": "torn_paper_split",
+      "camera": "split",
+      "persona": "analyst",
+      "stickmanPose": "pointing",
+      "expression": "smug",
+      "prop": "card",
+      "environment": "split_comparison",
+      "lighting": "day",
+      "sfx": "ding",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "pattern_interrupt": "split_comparison",
+      "leftPanelContent": {
+        "component": "stat_text",
+        "label": "$10B INVESTMENT"
+      },
+      "rightPanelContent": {
+        "component": "stat_text",
+        "label": "$10B CHIP ORDER"
+      }
+    },
+    {
+      "id": "scene-7",
+      "sentence": "On paper, both companies report booming revenue, their stock prices skyrocket, and Wall Street celebrates a miracle.",
+      "narration": "On paper, both companies report booming revenue, their stock prices skyrocket, and Wall Street celebrates a miracle.",
+      "audioFile": "assets/vo_scene_7.mp3",
+      "startFrame": 1260,
+      "durationInFrames": 270,
+      "chartPeakFrame": 135,
+      "template": "stickman_scene",
+      "shot": "desk_wide",
+      "camera": "drift",
+      "persona": "investor_suit",
+      "stickmanPose": "presenting",
+      "expression": "smug",
+      "prop": "card",
+      "environment": "office_desk",
+      "lighting": "day",
+      "sfx": "pop",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "pattern_interrupt": "chart_focus",
+      "characters": [
+        {
+          "persona": "investor_suit",
+          "pose": "presenting",
+          "expression": "smug",
+          "anchor": "center",
+          "x": 960,
+          "y": 420,
+          "rigScale": 1.1,
+          "darkBg": false
+        }
+      ],
+      "financialProps": [
+        { "type": "sticky_date", "x": 960, "y": 180, "size": 400, "height": 80, "rotate": -1, "label": "STOCK SURGE +300%", "fontSize": 42 },
+        { "type": "analog_gauge", "x": 1600, "y": 300, "size": 200, "value": 98, "label": "HYPE" }
+      ]
+    },
+    {
+      "id": "scene-8",
+      "sentence": "When the lender and the customer are the same company, revenue is an illusion.",
+      "narration": "When the lender and the customer are the same company, revenue is an illusion.",
+      "audioFile": "assets/vo_scene_8.mp3",
+      "startFrame": 1530,
+      "durationInFrames": 210,
+      "chartPeakFrame": 105,
+      "template": "stickman_scene",
+      "shot": "quote_card",
+      "camera": "drift",
+      "persona": "default",
+      "stickmanPose": "default",
+      "expression": "neutral",
+      "prop": "none",
+      "environment": "vault",
+      "lighting": "night",
+      "sfx": "whoosh",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "pattern_interrupt": "character_callout"
+    },
+    {
+      "id": "scene-9",
+      "sentence": "Even if the money were endless, physics isn't. A single massive AI campus burns as much electricity as an entire mid-sized city.",
+      "narration": "Even if the money were endless, physics isn't. A single massive AI campus burns as much electricity as an entire mid-sized city.",
+      "audioFile": "assets/vo_scene_9.mp3",
+      "startFrame": 1740,
+      "durationInFrames": 300,
+      "chartPeakFrame": 150,
+      "template": "stickman_scene",
+      "shot": "torn_paper_split",
+      "camera": "split",
+      "persona": "analyst",
+      "stickmanPose": "pointing",
+      "expression": "worried",
+      "prop": "warning",
+      "environment": "split_comparison",
+      "lighting": "day",
+      "sfx": "thud",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "pattern_interrupt": "split_comparison",
+      "leftPanelContent": {
+        "component": "stat_text",
+        "label": "AI DATA CENTERS"
+      },
+      "rightPanelContent": {
+        "component": "stat_text",
+        "label": "OLD POWER GRID"
+      }
+    },
+    {
+      "id": "scene-10",
+      "sentence": "Utilities are scrambling to build new power plants—and guess who pays for those grid upgrades? Regular households on their monthly electric bills.",
+      "narration": "Utilities are scrambling to build new power plants—and guess who pays for those grid upgrades? Regular households on their monthly electric bills.",
+      "audioFile": "assets/vo_scene_10.mp3",
+      "startFrame": 2040,
+      "durationInFrames": 300,
+      "chartPeakFrame": 150,
+      "template": "stickman_scene",
+      "shot": "desk_wide",
+      "camera": "drift",
+      "persona": "investor_suit",
+      "stickmanPose": "presenting",
+      "expression": "worried",
+      "prop": "warning",
+      "environment": "office_desk",
+      "lighting": "day",
+      "sfx": "thud",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "pattern_interrupt": "dialogue_banter",
+      "characters": [
+        {
+          "persona": "investor_suit",
+          "pose": "presenting",
+          "expression": "worried",
+          "anchor": "center",
+          "x": 960,
+          "y": 420,
+          "rigScale": 1.1,
+          "darkBg": false
+        }
+      ],
+      "financialProps": [
+        { "type": "sticky_date", "x": 960, "y": 180, "size": 400, "height": 80, "rotate": -1, "label": "POWER RATES +40%", "fontSize": 42 },
+        { "type": "analog_gauge", "x": 1600, "y": 300, "size": 200, "value": 95, "label": "GRID" }
+      ]
+    },
+    {
+      "id": "scene-11",
+      "sentence": "Worse, Big Tech just ran out of spare cash and started issuing hundreds of billions in corporate bonds to keep the party going.",
+      "narration": "Worse, Big Tech just ran out of spare cash and started issuing hundreds of billions in corporate bonds to keep the party going.",
+      "audioFile": "assets/vo_scene_11.mp3",
+      "startFrame": 2340,
+      "durationInFrames": 240,
+      "chartPeakFrame": 120,
+      "template": "stickman_scene",
+      "shot": "vault",
+      "camera": "drift",
+      "persona": "investor_suit",
+      "stickmanPose": "presenting",
+      "expression": "worried",
+      "prop": "briefcase",
+      "environment": "vault",
+      "lighting": "day",
+      "sfx": "whoosh",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "pattern_interrupt": "character_callout",
+      "characters": [
+        {
+          "persona": "investor_suit",
+          "pose": "presenting",
+          "expression": "worried",
+          "anchor": "left",
+          "x": 400,
+          "y": 400,
+          "rigScale": 1,
+          "darkBg": false
+        }
+      ],
+      "financialProps": [
+        { "type": "bullion", "x": 1160, "y": 650, "size": 340, "label": "$600B" },
+        { "type": "sticky_date", "x": 1450, "y": 740, "size": 260, "height": 70, "rotate": -2, "label": "DEBT WAVE", "fontSize": 36 }
+      ]
+    },
+    {
+      "id": "scene-12",
+      "sentence": "And in late 2026, the bond market finally blinked.",
+      "narration": "And in late 2026, the bond market finally blinked.",
+      "audioFile": "assets/vo_scene_12.mp3",
+      "startFrame": 2580,
+      "durationInFrames": 180,
+      "chartPeakFrame": 90,
+      "template": "stickman_scene",
+      "shot": "blackscreen_typewriter",
+      "camera": "drift",
+      "persona": "default",
+      "stickmanPose": "default",
+      "expression": "neutral",
+      "prop": "none",
+      "environment": "office_desk",
+      "lighting": "day",
+      "sfx": "pop",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "pattern_interrupt": "character_callout"
+    },
+    {
+      "id": "scene-13",
+      "sentence": "When investors realized AI profits were still years away, trillions of dollars vanished from tech stocks in a matter of weeks.",
+      "narration": "When investors realized AI profits were still years away, trillions of dollars vanished from tech stocks in a matter of weeks.",
+      "audioFile": "assets/vo_scene_13.mp3",
+      "startFrame": 2760,
+      "durationInFrames": 330,
+      "chartPeakFrame": 165,
+      "template": "stickman_scene",
+      "shot": "desk_wide",
+      "camera": "crashzoom",
+      "persona": "investor_suit",
+      "stickmanPose": "presenting",
+      "expression": "shocked",
+      "prop": "warning",
+      "environment": "office_desk",
+      "lighting": "day",
+      "sfx": "thud",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "pattern_interrupt": "chart_focus",
+      "characters": [
+        {
+          "persona": "investor_suit",
+          "pose": "presenting",
+          "expression": "shocked",
+          "anchor": "center",
+          "x": 960,
+          "y": 420,
+          "rigScale": 1.1,
+          "darkBg": false
+        }
+      ],
+      "financialProps": [
+        { "type": "sticky_date", "x": 960, "y": 180, "size": 400, "height": 80, "rotate": -1, "label": "TECH SELL-OFF", "fontSize": 42 },
+        { "type": "analog_gauge", "x": 1600, "y": 300, "size": 200, "value": 82, "label": "FEAR" }
+      ]
+    },
+    {
+      "id": "scene-14",
+      "sentence": "We've seen this exact movie before. In nineteen ninety-nine, telecom giants borrowed billions to lay fiber-optic cables nobody needed yet.",
+      "narration": "We've seen this exact movie before. In nineteen ninety-nine, telecom giants borrowed billions to lay fiber-optic cables nobody needed yet.",
+      "audioFile": "assets/vo_scene_14.mp3",
+      "startFrame": 3090,
+      "durationInFrames": 360,
+      "chartPeakFrame": 180,
+      "template": "stickman_scene",
+      "shot": "torn_paper_split",
+      "camera": "split",
+      "persona": "analyst",
+      "stickmanPose": "pointing",
+      "expression": "smug",
+      "prop": "card",
+      "environment": "split_comparison",
+      "lighting": "day",
+      "sfx": "ding",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "pattern_interrupt": "split_comparison",
+      "leftPanelContent": {
+        "component": "stat_text",
+        "label": "1999 FIBER OPTIC"
+      },
+      "rightPanelContent": {
+        "component": "stat_text",
+        "label": "2026 AI CHIPS"
+      }
+    },
+    {
+      "id": "scene-15",
+      "sentence": "Those companies went bankrupt—even though the internet they built eventually changed the world a decade later.",
+      "narration": "Those companies went bankrupt—even though the internet they built eventually changed the world a decade later.",
+      "audioFile": "assets/vo_scene_15.mp3",
+      "startFrame": 3450,
+      "durationInFrames": 330,
+      "chartPeakFrame": 165,
+      "template": "stickman_scene",
+      "shot": "torn_paper_split",
+      "camera": "split",
+      "persona": "analyst",
+      "stickmanPose": "pointing",
+      "expression": "worried",
+      "prop": "warning",
+      "environment": "split_comparison",
+      "lighting": "day",
+      "sfx": "thud",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "pattern_interrupt": "split_comparison",
+      "leftPanelContent": {
+        "component": "stat_text",
+        "label": "DEBT TODAY"
+      },
+      "rightPanelContent": {
+        "component": "stat_text",
+        "label": "PROFITS LATER"
+      }
+    },
+    {
+      "id": "scene-16",
+      "sentence": "The same thing happens next: over-leveraged AI startups get wiped out, while cash-rich giants buy up their data centers for pennies on the dollar.",
+      "narration": "The same thing happens next: over-leveraged AI startups get wiped out, while cash-rich giants buy up their data centers for pennies on the dollar.",
+      "audioFile": "assets/vo_scene_16.mp3",
+      "startFrame": 3780,
+      "durationInFrames": 300,
+      "chartPeakFrame": 150,
+      "template": "stickman_scene",
+      "shot": "desk_wide",
+      "camera": "drift",
+      "persona": "investor_suit",
+      "stickmanPose": "presenting",
+      "expression": "smug",
+      "prop": "card",
+      "environment": "office_desk",
+      "lighting": "day",
+      "sfx": "pop",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "pattern_interrupt": "chart_focus",
+      "characters": [
+        {
+          "persona": "investor_suit",
+          "pose": "presenting",
+          "expression": "smug",
+          "anchor": "center",
+          "x": 960,
+          "y": 420,
+          "rigScale": 1.1,
+          "darkBg": false
+        }
+      ],
+      "financialProps": [
+        { "type": "sticky_date", "x": 960, "y": 180, "size": 400, "height": 80, "rotate": -1, "label": "SURVIVORS WIN", "fontSize": 42 },
+        { "type": "analog_gauge", "x": 1600, "y": 300, "size": 200, "value": 75, "label": "CASH FLOW" }
+      ]
+    },
+    {
+      "id": "scene-17",
+      "sentence": "Gold rushes always build permanent empires—right after the speculators go broke.",
+      "narration": "Gold rushes always build permanent empires—right after the speculators go broke.",
+      "audioFile": "assets/vo_scene_17.mp3",
+      "startFrame": 4080,
+      "durationInFrames": 210,
+      "chartPeakFrame": 105,
+      "template": "stickman_scene",
+      "shot": "quote_card",
+      "camera": "drift",
+      "persona": "default",
+      "stickmanPose": "default",
+      "expression": "neutral",
+      "prop": "none",
+      "environment": "vault",
+      "lighting": "night",
+      "sfx": "whoosh",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "pattern_interrupt": "character_callout"
+    },
+    {
+      "id": "scene-18",
+      "sentence": "Follow the cash, not the hype.",
+      "narration": "Follow the cash, not the hype.",
+      "audioFile": "assets/vo_scene_18.mp3",
+      "startFrame": 4290,
+      "durationInFrames": 210,
+      "chartPeakFrame": 105,
+      "template": "stickman_scene",
+      "shot": "blackscreen_typewriter",
+      "camera": "drift",
+      "persona": "default",
+      "stickmanPose": "default",
+      "expression": "neutral",
+      "prop": "none",
+      "environment": "office_desk",
+      "lighting": "day",
+      "sfx": "pop",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "pattern_interrupt": "character_callout"
     }
   ],
-  "renderTrigger": "test-sample-debt-18s-fix"
+  "renderTrigger": "ai-money-loop-150s-manifest"
 }
