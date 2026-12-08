@@ -97,12 +97,21 @@
       "pattern_interrupt": "split_comparison",
       "leftPanelContent": {
         "component": "stat_text",
-        "label": "$2.5T SPENDING"
+        "label": "$2.5T SPENDING",
+        "icons": ["cash"],
+        "persona": "investor_suit",
+        "expression": "smug",
+        "prop": "cash"
       },
       "rightPanelContent": {
         "component": "stat_text",
-        "label": "$150B REVENUE"
-      }
+        "label": "$150B REVENUE",
+        "icons": ["revenue"],
+        "persona": "analyst",
+        "expression": "hopeful",
+        "prop": "card"
+      },
+      "scale": true
     },
     {
       "id": "scene-4",
@@ -184,11 +193,19 @@
       "pattern_interrupt": "split_comparison",
       "leftPanelContent": {
         "component": "stat_text",
-        "label": "$10B INVESTMENT"
+        "label": "$10B INVESTMENT",
+        "icons": ["cash"],
+        "persona": "investor_suit",
+        "expression": "smug",
+        "prop": "cash"
       },
       "rightPanelContent": {
         "component": "stat_text",
-        "label": "$10B CHIP ORDER"
+        "label": "$10B CHIP ORDER",
+        "icons": ["gpu"],
+        "persona": "analyst",
+        "expression": "smug",
+        "prop": "card"
       }
     },
     {
@@ -271,11 +288,19 @@
       "pattern_interrupt": "split_comparison",
       "leftPanelContent": {
         "component": "stat_text",
-        "label": "AI DATA CENTERS"
+        "label": "AI DATA CENTERS",
+        "icons": ["server"],
+        "persona": "analyst",
+        "expression": "worried",
+        "prop": "server"
       },
       "rightPanelContent": {
         "component": "stat_text",
-        "label": "OLD POWER GRID"
+        "label": "OLD POWER GRID",
+        "icons": ["lightning"],
+        "persona": "default",
+        "expression": "worried",
+        "prop": "lightning"
       }
     },
     {
@@ -432,11 +457,19 @@
       "pattern_interrupt": "split_comparison",
       "leftPanelContent": {
         "component": "stat_text",
-        "label": "1999 FIBER OPTIC"
+        "label": "1999 FIBER OPTIC",
+        "icons": ["fiber"],
+        "persona": "default",
+        "expression": "smug",
+        "prop": "card"
       },
       "rightPanelContent": {
         "component": "stat_text",
-        "label": "2026 AI CHIPS"
+        "label": "2026 AI CHIPS",
+        "icons": ["chip"],
+        "persona": "investor_suit",
+        "expression": "smug",
+        "prop": "card"
       }
     },
     {
@@ -461,12 +494,21 @@
       "pattern_interrupt": "split_comparison",
       "leftPanelContent": {
         "component": "stat_text",
-        "label": "DEBT TODAY"
+        "label": "DEBT TODAY",
+        "icons": ["warning"],
+        "persona": "default",
+        "expression": "worried",
+        "prop": "warning"
       },
       "rightPanelContent": {
         "component": "stat_text",
-        "label": "PROFITS LATER"
-      }
+        "label": "PROFITS LATER",
+        "icons": ["profit"],
+        "persona": "investor_suit",
+        "expression": "hopeful",
+        "prop": "card"
+      },
+      "scale": true
     },
     {
       "id": "scene-16",

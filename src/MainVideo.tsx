@@ -534,8 +534,8 @@ const SceneStage = ({
     const panelHeight = 1080;
     const paperColor = "#FAF7F0";
     const tearColor = "#18181A";
-    const leftCenterX = leftX + panelWidth / 2;
-    const rightCenterX = rightX + panelWidth / 2;
+    const leftCenterX = leftX + panelWidth / 2;  // 468
+    const rightCenterX = rightX + panelWidth / 2; // 1452
     const centerY = panelHeight / 2;
 
     // Tinted panel washes: left pink, right blue
@@ -547,8 +547,26 @@ const SceneStage = ({
     // Torn paper path for right panel (left edge jagged)
     const rightPanelPath = `M${rightX} 0 L${rightX + panelWidth} 0 L${rightX + panelWidth} 1080 L${rightX} 1080 Z`;
 
-    // BrassScale illustration (for Shot 3, 15 or when scale: true)
+    // Scene-specific props from manifest
+    const leftTitle = leftContent.label ?? leftContent.title ?? "";
+    const rightTitle = rightContent.label ?? rightContent.title ?? "";
+    const leftIcons = leftContent.icons ?? [];
+    const rightIcons = rightContent.icons ?? [];
+    const leftPersona = leftContent.persona ?? "default";
+    const rightPersona = rightContent.persona ?? "default";
+    const leftExpression = leftContent.expression ?? "neutral";
+    const rightExpression = rightContent.expression ?? "neutral";
+    const leftProp = leftContent.prop ?? "none";
+    const rightProp = leftContent.prop ?? "none";
     const showBrassScale = scene.scale === true || leftContent.scale === true || rightContent.scale === true;
+    const showCentralScale = scene.id === "scene-3" || scene.id === "scene-15";
+
+    // Subtle background chart/grid silhouettes (opacity 0.12)
+    const bgGridOpacity = "0.12";
+
+    // Grid line positions for background silhouettes
+    const gridX = [100, 200, 300, 400, 500, 600, 700, 800];
+    const gridY = [200, 400, 600, 800];
 
     return (
       <svg
@@ -578,134 +596,214 @@ const SceneStage = ({
           strokeWidth={4}
         />
 
+        {/* Subtle background grid/chart silhouettes (opacity 0.12) */}
+        <g opacity={bgGridOpacity}>
+          {/* Left panel grid */}
+          <g transform={`translate(${leftX}, 0)`}>
+            {gridX.map((gx) => (
+              <line key={gx} x1={gx} y1="100" x2={gx} y2="980" stroke="#1A1A1A" strokeWidth="1" strokeDasharray="8,8" />
+            ))}
+            {gridY.map((gy) => (
+              <line key={gy} x1="50" y1={gy} x2="900" y2={gy} stroke="#1A1A1A" strokeWidth="1" strokeDasharray="8,8" />
+            ))}
+          </g>
+          {/* Right panel grid */}
+          <g transform={`translate(${rightX}, 0)`}>
+            {gridX.map((gx) => (
+              <line key={gx} x1={gx} y1="100" x2={gx} y2="980" stroke="#1A1A1A" strokeWidth="1" strokeDasharray="8,8" />
+            ))}
+            {gridY.map((gy) => (
+              <line key={gy} x1="50" y1={gy} x2="900" y2={gy} stroke="#1A1A1A" strokeWidth="1" strokeDasharray="8,8" />
+            ))}
+          </g>
+        </g>
+
         {/* LEFT PANEL CONTENT */}
         <g>
-          {/* Brass Scale illustration (Shot 3, 15 or scale: true) */}
-          {showBrassScale && leftContent.component !== "stat_text" && (
-            <g transform="translate(450, 530)">
-              {/* Center pillar */}
-              <rect x="-4" y="-150" width="8" height="300" fill="#D97706" stroke="#1A1A1A" strokeWidth="4" />
-              {/* Tilted beam */}
-              <line x1="-140" y1="0" x2="140" y2="0" stroke="#F59E0B" strokeWidth="8" strokeLinecap="round" />
-              {/* Pivot */}
-              <circle cx="0" cy="0" r="10" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
-              {/* Left pan (lower - heavier) */}
-              <g transform="translate(-140, 30)">
-                <ellipse cx="0" cy="0" rx="70" ry="20" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
-                <line x1="-70" y1="0" x2="-70" y2="-50" stroke="#D97706" strokeWidth="6" />
-                <line x1="70" y1="0" x2="70" y2="-50" stroke="#D97706" strokeWidth="6" />
-                <text x="0" y="55" fill="#1A1A1A" fontSize="28" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">$1.05T INTEREST</text>
-              </g>
-              {/* Right pan (higher - lighter) */}
-              <g transform="translate(140, -70)">
-                <ellipse cx="0" cy="0" rx="70" ry="20" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
-                <line x1="-70" y1="0" x2="-70" y2="-50" stroke="#D97706" strokeWidth="6" />
-                <line x1="70" y1="0" x2="70" y2="-50" stroke="#D97706" strokeWidth="6" />
-                <text x="0" y="55" fill="#1A1A1A" fontSize="28" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">MILITARY $965B</text>
-              </g>
+          {/* Comparison headline: 56px bold at y:160 */}
+          {leftTitle && (
+            <text
+              x={leftCenterX}
+              y={160}
+              fill="#1A1A1A"
+              fontSize={56}
+              fontWeight="bold"
+              fontFamily="Georgia, serif"
+              textAnchor="middle"
+              dominantBaseline="middle"
+            >
+              {leftTitle}
+            </text>
+          )}
+
+          {/* Left stickman character: x:420, y:560 facing right (scale 0.9) */}
+          <g transform="translate(420, 560) scale(0.9)">
+            <StickmanRig
+              persona={leftPersona as any}
+              pose="presenting"
+              expression={leftExpression as any}
+              prop={leftProp as any}
+              frame={currentFrame}
+              sceneStart={scene.startFrame}
+              chartPeakFrame={chartPeakFrame}
+              x={0}
+              y={0}
+              rigScale={1}
+              darkBg={false}
+            />
+          </g>
+
+          {/* Left icon/prop badges */}
+          {leftIcons.map((iconName: string, i: number) => (
+            <g key={`licon-${iconName}`} transform={`translate(${leftCenterX - 80 + i * 80}, 280)`}>
+              <circle cx="0" cy="0" r="40" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="3" opacity="0.9" />
+              <text x="0" y="12" fill="#1A1A1A" fontSize="28" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">{iconName === "cash" ? "$" : iconName === "chip" ? "⚡" : "⚙"}</text>
+            </g>
+          ))}
+
+          {/* Shot 6 specific: $10B cash stack on left */}
+          {scene.id === "scene-6" && (
+            <g transform={`translate(${leftCenterX}, 450)}`}>
+              <rect x="-50" y="-40" width="100" height="80" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="3" rx="4" />
+              <text x="0" y="20" fill="#1A1A1A" fontSize="24" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">$10B</text>
             </g>
           )}
 
-          {/* Stat text headline (bold 44px centered) - for stat_text component */}
-          {leftContent.component === "stat_text" && leftContent.label && (
-            <text
-              x={leftCenterX}
-              y={centerY}
-              fill="#1A1A1A"
-              fontSize={44}
-              fontWeight="bold"
-              fontFamily="Georgia, serif"
-              textAnchor="middle"
-              dominantBaseline="middle"
-            >
-              {leftContent.label}
-            </text>
+          {/* Shot 9 specific: server rack on left */}
+          {scene.id === "scene-9" && (
+            <g transform={`translate(${leftCenterX}, 450)}`}>
+              <rect x="-40" y="-80" width="80" height="160" fill="#374151" stroke="#1A1A1A" strokeWidth="3" rx="4" />
+              {[ -50, -10, 30 ].map((ry) => (
+                <rect key={ry} x="-35" y={ry} width="70" height="30" fill="#4B5563" stroke="#1A1A1A" strokeWidth="1" rx="2" />
+              ))}
+              <text x="0" y="100" fill="#1A1A1A" fontSize="20" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">AI SERVERS</text>
+            </g>
           )}
 
-          {/* Left panel label (fallback) */}
-          {leftContent.label && leftContent.component !== "stat_text" && !showBrassScale && (
-            <text
-              x={leftCenterX}
-              y={850}
-              fill="#1A1A1A"
-              fontSize={32}
-              fontWeight="bold"
-              fontFamily="Georgia, serif"
-              textAnchor="middle"
-              dominantBaseline="middle"
-            >
-              {leftContent.label}
-            </text>
+          {/* Shot 14 specific: 1999 sticky tag on left */}
+          {scene.id === "scene-14" && (
+            <g transform={`translate(${leftCenterX}, 450)}`}>
+              <rect x="-80" y="-40" width="160" height="80" fill="#FEF08A" stroke="#1A1A1A" strokeWidth="3" rx="6" transform="rotate(-3)" />
+              <text x="0" y="18" fill="#1A1A1A" fontSize="32" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">1999</text>
+            </g>
           )}
         </g>
 
         {/* RIGHT PANEL CONTENT */}
         <g>
-          {/* Analyst chart (original) */}
-          {rightContent.component === "analyst_chart" && (
-            <g transform={`translate(${rightCenterX}, ${centerY})`}>
-              <StickmanRig
-                persona="analyst"
-                pose="pointing"
-                expression="smug"
-                prop="card"
-                frame={currentFrame}
-                sceneStart={scene.startFrame}
-                chartPeakFrame={chartPeakFrame}
-                x={0}
-                y={0}
-                rigScale={0.9}
-                darkBg={false}
-              />
-              {rightContent.label && (
-                <text
-                  x={0}
-                  y={400}
-                  fill="#1A1A1A"
-                  fontSize={32}
-                  fontWeight="bold"
-                  fontFamily="Georgia, serif"
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                >
-                  {rightContent.label}
-                </text>
-              )}
+          {/* Comparison headline: 56px bold at y:160 */}
+          {rightTitle && (
+            <text
+              x={rightCenterX}
+              y={160}
+              fill="#1A1A1A"
+              fontSize={56}
+              fontWeight="bold"
+              fontFamily="Georgia, serif"
+              textAnchor="middle"
+              dominantBaseline="middle"
+            >
+              {rightTitle}
+            </text>
+          )}
+
+          {/* Right stickman character: x:1500, y:560 facing left (scale 0.9) */}
+          <g transform="translate(1500, 560) scale(0.9)">
+            <StickmanRig
+              persona={rightPersona as any}
+              pose="presenting"
+              expression={rightExpression as any}
+              prop={rightProp as any}
+              frame={currentFrame}
+              sceneStart={scene.startFrame}
+              chartPeakFrame={chartPeakFrame}
+              x={0}
+              y={0}
+              rigScale={1}
+              darkBg={false}
+            />
+          </g>
+
+          {/* Right icon/prop badges */}
+          {rightIcons.map((iconName: string, i: number) => (
+            <g key={`ricon-${iconName}`} transform={`translate(${rightCenterX - 80 + i * 80}, 280)`}>
+              <circle cx="0" cy="0" r="40" fill="#2563EB" stroke="#1A1A1A" strokeWidth="3" opacity="0.9" />
+              <text x="0" y="12" fill="#FFFFFF" fontSize="28" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">{iconName === "revenue" ? "$" : iconName === "gpu" ? "⚡" : "⚡"}</text>
+            </g>
+          ))}
+
+          {/* Shot 6 specific: GPU/chip block on right */}
+          {scene.id === "scene-6" && (
+            <g transform={`translate(${rightCenterX}, 450)}`}>
+              <rect x="-50" y="-40" width="100" height="80" fill="#374151" stroke="#1A1A1A" strokeWidth="3" rx="4" />
+              <rect x="-30" y="-20" width="60" height="40" fill="#6B7280" stroke="#1A1A1A" strokeWidth="2" rx="2" />
+              <text x="0" y="100" fill="#1A1A1A" fontSize="20" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">H100 CLUSTER</text>
             </g>
           )}
 
-          {/* Stat text headline (bold 44px centered) - for stat_text component */}
-          {rightContent.component === "stat_text" && rightContent.label && (
-            <text
-              x={rightCenterX}
-              y={centerY}
-              fill="#1A1A1A"
-              fontSize={44}
-              fontWeight="bold"
-              fontFamily="Georgia, serif"
-              textAnchor="middle"
-              dominantBaseline="middle"
-            >
-              {rightContent.label}
-            </text>
+          {/* Shot 9 specific: lightning/power pylon on right */}
+          {scene.id === "scene-9" && (
+            <g transform={`translate(${rightCenterX}, 450)}`}>
+              <path d="M0 -80 L-10 -20 L5 -20 L-5 40 L15 40 L-5 -20 L10 -20 Z" fill="#FBBF24" stroke="#1A1A1A" strokeWidth="3" />
+              <text x="0" y="100" fill="#1A1A1A" fontSize="20" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">POWER GRID</text>
+            </g>
           )}
 
-          {/* Right panel label (fallback) */}
-          {rightContent.label && rightContent.component !== "stat_text" && rightContent.component !== "analyst_chart" && (
-            <text
-              x={rightCenterX}
-              y={850}
-              fill="#1A1A1A"
-              fontSize={32}
-              fontWeight="bold"
-              fontFamily="Georgia, serif"
-              textAnchor="middle"
-              dominantBaseline="middle"
-            >
-              {rightContent.label}
-            </text>
+          {/* Shot 14 specific: 2026 sticky tag on right */}
+          {scene.id === "scene-14" && (
+            <g transform={`translate(${rightCenterX}, 450)}`}>
+              <rect x="-80" y="-40" width="160" height="80" fill="#FEF08A" stroke="#1A1A1A" strokeWidth="3" rx="6" transform="rotate(3)" />
+              <text x="0" y="18" fill="#1A1A1A" fontSize="32" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">2026</text>
+            </g>
           )}
         </g>
+
+        {/* Central Brass Scale over torn divider (Shot 3, 15) - centered at x:960, y:580 */}
+        {showCentralScale && (
+          <g transform="translate(960, 580)">
+            {/* Center pillar */}
+            <rect x="-4" y="-150" width="8" height="300" fill="#D97706" stroke="#1A1A1A" strokeWidth="4" />
+            {/* Tilted beam */}
+            <line x1="-140" y1="0" x2="140" y2="0" stroke="#F59E0B" strokeWidth="8" strokeLinecap="round" />
+            {/* Pivot */}
+            <circle cx="0" cy="0" r="10" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
+            {/* Left pan (lower - heavier) */}
+            <g transform="translate(-140, 30)">
+              <ellipse cx="0" cy="0" rx="70" ry="20" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
+              <line x1="-70" y1="0" x2="-70" y2="-50" stroke="#D97706" strokeWidth="6" />
+              <line x1="70" y1="0" x2="70" y2="-50" stroke="#D97706" strokeWidth="6" />
+              <text x="0" y="55" fill="#1A1A1A" fontSize="24" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">$2.5T SPEND</text>
+            </g>
+            {/* Right pan (higher - lighter) */}
+            <g transform="translate(140, -70)">
+              <ellipse cx="0" cy="0" rx="70" ry="20" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
+              <line x1="-70" y1="0" x2="-70" y2="-50" stroke="#D97706" strokeWidth="6" />
+              <line x1="70" y1="0" x2="70" y2="-50" stroke="#D97706" strokeWidth="6" />
+              <text x="0" y="55" fill="#1A1A1A" fontSize="24" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">$150B REV</text>
+            </g>
+          </g>
+        )}
+
+        {/* Central Brass Scale for Shot 15: DEBT TODAY vs PROFITS LATER */}
+        {scene.id === "scene-15" && (
+          <g transform="translate(960, 580)">
+            <rect x="-4" y="-150" width="8" height="300" fill="#D97706" stroke="#1A1A1A" strokeWidth="4" />
+            <line x1="-140" y1="0" x2="140" y2="0" stroke="#F59E0B" strokeWidth="8" strokeLinecap="round" />
+            <circle cx="0" cy="0" r="10" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
+            <g transform="translate(-140, 30)">
+              <ellipse cx="0" cy="0" rx="70" ry="20" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
+              <line x1="-70" y1="0" x2="-70" y2="-50" stroke="#D97706" strokeWidth="6" />
+              <line x1="70" y1="0" x2="70" y2="-50" stroke="#D97706" strokeWidth="6" />
+              <text x="0" y="55" fill="#1A1A1A" fontSize="24" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">DEBT TODAY</text>
+            </g>
+            <g transform="translate(140, -70)">
+              <ellipse cx="0" cy="0" rx="70" ry="20" fill="#F59E0B" stroke="#1A1A1A" strokeWidth="4" />
+              <line x1="-70" y1="0" x2="-70" y2="-50" stroke="#D97706" strokeWidth="6" />
+              <line x1="70" y1="0" x2="70" y2="-50" stroke="#D97706" strokeWidth="6" />
+              <text x="0" y="55" fill="#1A1A1A" fontSize="24" fontWeight="bold" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">PROFITS LATER</text>
+            </g>
+          </g>
+        )}
       </svg>
     );
   }
@@ -1007,12 +1105,15 @@ const SceneContent = ({
 
   // Camera motion by scene.camera type
   const cameraType = scene.camera ?? "drift";
+  const shot = scene.shot ?? "desk_wide";
+  // Cap crashZoom at 1.08 for desk_wide to prevent cropping monitor content (Shot 13)
+  const isDeskWideCrash = cameraType === "crashzoom" && shot === "desk_wide";
   const crashZoomTransform = cameraType === "crashzoom" ? crashZoom({
     t,
     durationInFrames,
     startFrame: 6,
     zoomStart: 1.0,
-    zoomEnd: 2.2,
+    zoomEnd: isDeskWideCrash ? 1.08 : 2.2,
     durationFrames: 14,
   }).transform : null;
   const whipPanTransform = cameraType === "whipan" ? whipPan({
