@@ -196,15 +196,15 @@ jobs:
       - name: Smoke check (360p still, frame 0)
         run: |
           mkdir -p out
-          npx remotion still src/index.tsx MainVideo out/test.png --frame=0 --width 640 --height 360 --fps 15 --log=verbose
+          npx remotion still src/index.tsx MainVideo out/test.png --frame=0 --width 640 --height 360 --fps 30 --log=verbose
 
-      - name: Render draft (360p, 15fps)
+      - name: Render draft (360p, 30fps = exact 2:30 for 4500 frames)
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.quality == '360p')
         run: |
           END=$(node -p "require('./project/manifest.json').totalFrames - 1")
           npx remotion render build/bundle MainVideo out/DRAFT_360p.mp4 \
             --frames 0-${END} \
-            --scale 0.3333333333333333 --fps 15 --crf 30 \
+            --scale 0.3333333333333333 --fps 30 --crf 30 \
             --gl=angle --concurrency=2 --timeout=120000
         env:
           REMOTION_PUPPETEER_TIMEOUT: 120000

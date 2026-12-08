@@ -223,8 +223,8 @@ const DenseSceneProps = ({
         <path d={`M1160 ${130 - 20 * barGrow} L1190 ${110 - 20 * barGrow} L1170 ${120 - 20 * barGrow} Z`} fill="#10B981" stroke={INK} strokeWidth="2" />
         {/* Dip line (red) below */}
         <path d={`M750 220 Q900 ${240 + 40 * barGrow} 1000 ${260 + 25 * barGrow} T1180 ${280 + 10 * barGrow}`} fill="none" stroke="#EF4444" strokeWidth="5" strokeDasharray={`180 ${180 * (1 - barGrow)}`} opacity={0.9} />
-        {/* Screen title */}
-        <text x="960" y="170" fontSize="30" fill="#FFFFFF" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle">DEBT CURVE</text>
+        {/* Screen title — driven by scene.monitor (never hardcoded DEBT CURVE) */}
+        <text x="960" y="170" fontSize="30" fill="#FFFFFF" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle">{scene.monitor ?? "MONITOR"}</text>
         {/* RATES 7% gauge on upper-left wall (only one gauge, no duplicate behind TV) */}
         <g transform="translate(400, 200)">
           <circle cx="0" cy="0" r="100" fill="#0B0C10" stroke={INK} strokeWidth="4" />
@@ -914,6 +914,15 @@ const SceneStage = ({
             textColor="#FFFFFF"
             highlightColor="#FFD43B"
             fontSize={48}
+          />
+          {/* Thick vertical #FFD43B gold bar on the left edge of the slate card */}
+          <rect
+            x={260}
+            y={300}
+            width="18"
+            height={480}
+            fill="#FFD43B"
+            style={{ position: "absolute", left: 260, top: 300, zIndex: 21 }}
           />
           {/* SOURCE BADGE at bottom */}
           <g transform="translate(960, 860)">

@@ -273,15 +273,36 @@ const SceneBackdrops = ({
               </g>
             ))}
 
-            {/* Vault door */}
+            {/* Vault door with rivets around the perimeter */}
             <rect x="560" y="200" width="800" height="620" fill="#6B7280" stroke={ink} strokeWidth="6" />
             <rect x="590" y="230" width="740" height="560" fill="#4B5563" stroke={ink} strokeWidth="4" />
-            <circle cx="960" cy="510" r="45" fill="#9CA3AF" stroke={ink} strokeWidth="5" />
-            <circle cx="960" cy="510" r="18" fill="#6B7280" stroke={ink} strokeWidth="3" />
-            {/* Hinges */}
-            {[200, 420, 640, 860].map(function (y, i) {
-              return <rect key={i} x="545" y={y} width="15" height="60" fill={INK} />;
-            })}
+            {/* Rivets around door edge (top & bottom) */}
+            <g>
+              {[580, 700, 820, 940, 1060, 1180, 1300].map((rx, i) => (
+                <g key={`rvt-${i}`}>
+                  <circle cx={rx} cy="216" r="5" fill="#9CA3AF" stroke={ink} strokeWidth="2" />
+                  <circle cx={rx} cy="824" r="5" fill="#9CA3AF" stroke={ink} strokeWidth="2" />
+                </g>
+              ))}
+              {[240, 380, 510, 640, 770, 900].map((ry, i) => (
+                <g key={`rvs-${i}`}>
+                  <circle cx="576" cy={ry} r="5" fill="#9CA3AF" stroke={ink} strokeWidth="2" />
+                  <circle cx="1364" cy={ry} r="5" fill="#9CA3AF" stroke={ink} strokeWidth="2" />
+                </g>
+              ))}
+            </g>
+            {/* Locking wheel at center */}
+            <g transform="translate(960, 510)">
+              <circle cx="0" cy="0" r="46" fill="#9CA3AF" stroke={ink} strokeWidth="5" />
+              <circle cx="0" cy="0" r="20" fill="#4B5563" stroke={ink} strokeWidth="3" />
+              <circle cx="0" cy="0" r="8" fill="#D97706" />
+              {/* Wheel spokes */}
+              <line x1="0" y1="-46" x2="0" y2="46" stroke={ink} strokeWidth="3" />
+              <line x1="-46" y1="0" x2="46" y2="0" stroke={ink} strokeWidth="3" />
+              <path d="M-32 -32 L32 32 M32 -32 L-32 32" stroke={ink} strokeWidth="3" />
+              {/* Handle / key */}
+              <rect x="-5" y="20" width="10" height="22" fill="#D97706" stroke={ink} strokeWidth="2" />
+            </g>
 
             {/* Stacked green cash PALLETS on LEFT side of vault door - taller, wider stacks */}
             {[0, 1, 2, 3, 4].map(function (i) {
@@ -350,13 +371,6 @@ const SceneBackdrops = ({
             {/* Floor */}
             <rect x="0" y="860" width="1920" height="220" fill="#B8860B" stroke={ink} strokeWidth="5" />
 
-            {/* BOLD UPPER-RIGHT KINETIC CALLOUT BADGE */}
-            <g transform="translate(1450, 80)">
-              <rect x="0" y="0" width="420" height="120" rx="12" fill="#18181B" stroke="#FACC15" strokeWidth="4" />
-              <rect x="4" y="4" width="412" height="112" rx="8" fill="#FACC15" />
-              <text x="210" y="42" fill="#18181B" fontSize="28" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">$40 TRILLION</text>
-              <text x="210" y="82" fill="#18181B" fontSize="22" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">NATIONAL DEBT</text>
-            </g>
           </g>
         );
 

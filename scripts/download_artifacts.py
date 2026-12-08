@@ -63,10 +63,10 @@ for artifact in artifacts:
     name = artifact['name']
     download_url = artifact['archive_download_url']
     print(f"Downloading {name} from {download_url}...")
-    # Use auth header for the download URL - try Bearer format
+    # Use auth header for the download URL - use token format
     headers = {"User-Agent": "sac1/1.0"}
     if token:
-        headers["Authorization"] = f"Bearer {token}"
+        headers["Authorization"] = f"token {token}"
     req = urllib.request.Request(download_url, headers=headers)
     with urllib.request.urlopen(req, timeout=120) as resp:
         zip_data = resp.read()

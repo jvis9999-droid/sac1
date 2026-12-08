@@ -338,13 +338,26 @@ const StickmanRig = ({
           stroke={INK_DARK}
           strokeWidth="2.5"
         />
-        {/* Suit jacket overlay (dark navy) for analyst & investor_suit & buffett */}
+        {/* White shirt collar for suited analysts (visible above the suit jacket lapels) */}
+        {(persona === "buffett" || persona === "investor_suit" || persona === "analyst" || persona === "uncle_sam") && (
+          <>
+            <path
+              d={`M${torsoCx - 18} ${torsoTop + 10} L${torsoCx} ${torsoTop + 42} L${torsoCx + 18} ${torsoTop + 10} Z`}
+              fill={SHIRT}
+              stroke={INK_DARK}
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+            <rect x={torsoCx - 22} y={torsoTop + 8} width="44" height="10" fill={SHIRT} stroke={INK_DARK} strokeWidth="2" />
+          </>
+        )}
+        {/* Suit jacket overlay (dark navy/charcoal) for analyst & investor_suit & buffett */}
         {(persona === "buffett" || persona === "investor_suit" || persona === "analyst") && (
           <rect
             x={torsoCx - torsoW / 2 + 8}
-            y={torsoTop + 8}
+            y={torsoTop + 22}
             width={torsoW - 16}
-            height={torsoH - 16}
+            height={torsoH - 22}
             rx={torsoRx - 8}
             fill={NAVY}
             stroke={INK_DARK}
@@ -355,9 +368,9 @@ const StickmanRig = ({
         {persona === "uncle_sam" && (
           <rect
             x={torsoCx - torsoW / 2 + 8}
-            y={torsoTop + 8}
+            y={torsoTop + 22}
             width={torsoW - 16}
-            height={torsoH - 16}
+            height={torsoH - 22}
             rx={torsoRx - 8}
             fill={UNCLE_SAM_BLUE}
             stroke={INK_DARK}
@@ -377,11 +390,11 @@ const StickmanRig = ({
             strokeWidth="2.5"
           />
         )}
-        {/* Red tie for analyst & investor_suit & buffett */}
+        {/* Red tie for analyst & buffett; blue tie for investor_suit */}
         {(persona === "buffett" || persona === "investor_suit" || persona === "analyst") && (
           <path
-            d={`M${torsoCx} ${torsoTop + 18} L${torsoCx - 8} ${torsoTop + 56} L${torsoCx} ${torsoTop + 80} L${torsoCx + 8} ${torsoTop + 56} Z`}
-            fill={RED_TIE}
+            d={`M${torsoCx} ${torsoTop + 28} L${torsoCx - 8} ${torsoTop + 62} L${torsoCx} ${torsoTop + 86} L${torsoCx + 8} ${torsoTop + 62} Z`}
+            fill={persona === "investor_suit" ? "#2563EB" : RED_TIE}
             stroke={INK}
             strokeWidth="3"
           />
@@ -463,17 +476,21 @@ const StickmanRig = ({
         {/* Hair cap */}
         {hairStyle !== "none" && hairCap(hairStyle, headCx, headCy - 6)}
 
-        {/* Uncle Sam top hat */}
+        {/* Uncle Sam top hat: crown + wide brim + gold band + star-spangled band */}
         {persona === "uncle_sam" && (
-          <g transform={`translate(${headCx - 30}, ${headCy - headR - 40})`}>
-            <rect x="0" y="0" width="60" height="34" fill={INK} />
-            <rect x="-8" y="32" width="76" height="12" fill={INK} />
+          <g transform={`translate(${headCx - 34}, ${headCy - headR - 46})`}>
+            {/* Crown */}
+            <rect x="0" y="0" width="68" height="40" fill={INK} />
+            {/* Wide brim */}
+            <rect x="-10" y="38" width="88" height="14" fill={INK} />
             {/* Gold band */}
-            <rect x="0" y="28" width="60" height="6" fill="#FBBF24" />
-            {/* Stars */}
-            <text x="14" y="36" fontSize="10" fill="#FBBF24" fontWeight="bold" textAnchor="middle">★</text>
-            <text x="30" y="36" fontSize="10" fill="#FBBF24" fontWeight="bold" textAnchor="middle">★</text>
-            <text x="46" y="36" fontSize="10" fill="#FBBF24" fontWeight="bold" textAnchor="middle">★</text>
+            <rect x="0" y="36" width="68" height="6" fill="#FBBF24" />
+            {/* Stars along the band */}
+            <text x="10" y="46" fontSize="11" fill="#FBBF24" fontWeight="bold" textAnchor="middle">★</text>
+            <text x="24" y="46" fontSize="11" fill="#FBBF24" fontWeight="bold" textAnchor="middle">★</text>
+            <text x="38" y="46" fontSize="11" fill="#FBBF24" fontWeight="bold" textAnchor="middle">★</text>
+            <text x="52" y="46" fontSize="11" fill="#FBBF24" fontWeight="bold" textAnchor="middle">★</text>
+            <text x="66" y="46" fontSize="11" fill="#FBBF24" fontWeight="bold" textAnchor="middle">★</text>
           </g>
         )}
         {/* Analyst round glasses */}

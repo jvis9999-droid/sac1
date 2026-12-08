@@ -159,17 +159,28 @@
           "persona": "investor_suit",
           "pose": "presenting",
           "expression": "smug",
-          "anchor": "center",
-          "x": 960,
+          "anchor": "left",
+          "x": 400,
           "y": 420,
-          "rigScale": 1.1,
+          "rigScale": 1,
+          "darkBg": false
+        },
+        {
+          "persona": "investor_suit",
+          "pose": "presenting",
+          "expression": "smug",
+          "anchor": "right",
+          "x": 1520,
+          "y": 420,
+          "rigScale": 1,
           "darkBg": false
         }
       ],
       "financialProps": [
         { "type": "sticky_date", "x": 960, "y": 180, "size": 400, "height": 80, "rotate": -1, "label": "AI MONEY LOOP", "fontSize": 42 },
         { "type": "analog_gauge", "x": 1600, "y": 300, "size": 200, "value": 85, "label": "RISK" }
-      ]
+      ],
+      "monitor": "AI MONEY LOOP"
     },
     {
       "id": "scene-6",
@@ -233,17 +244,28 @@
           "persona": "investor_suit",
           "pose": "presenting",
           "expression": "smug",
-          "anchor": "center",
-          "x": 960,
+          "anchor": "left",
+          "x": 400,
           "y": 420,
-          "rigScale": 1.1,
+          "rigScale": 1,
+          "darkBg": false
+        },
+        {
+          "persona": "investor_suit",
+          "pose": "presenting",
+          "expression": "smug",
+          "anchor": "right",
+          "x": 1520,
+          "y": 420,
+          "rigScale": 1,
           "darkBg": false
         }
       ],
       "financialProps": [
         { "type": "sticky_date", "x": 960, "y": 180, "size": 400, "height": 80, "rotate": -1, "label": "STOCK SURGE +300%", "fontSize": 42 },
         { "type": "analog_gauge", "x": 1600, "y": 300, "size": 200, "value": 98, "label": "HYPE" }
-      ]
+      ],
+      "monitor": "STOCK SURGE +300%"
     },
     {
       "id": "scene-8",
@@ -328,17 +350,28 @@
           "persona": "investor_suit",
           "pose": "presenting",
           "expression": "worried",
-          "anchor": "center",
-          "x": 960,
+          "anchor": "left",
+          "x": 400,
           "y": 420,
-          "rigScale": 1.1,
+          "rigScale": 1,
+          "darkBg": false
+        },
+        {
+          "persona": "investor_suit",
+          "pose": "presenting",
+          "expression": "worried",
+          "anchor": "right",
+          "x": 1520,
+          "y": 420,
+          "rigScale": 1,
           "darkBg": false
         }
       ],
       "financialProps": [
         { "type": "sticky_date", "x": 960, "y": 180, "size": 400, "height": 80, "rotate": -1, "label": "POWER RATES +40%", "fontSize": 42 },
         { "type": "analog_gauge", "x": 1600, "y": 300, "size": 200, "value": 95, "label": "GRID" }
-      ]
+      ],
+      "monitor": "POWER RATES +40%"
     },
     {
       "id": "scene-11",
@@ -423,17 +456,28 @@
           "persona": "investor_suit",
           "pose": "presenting",
           "expression": "shocked",
-          "anchor": "center",
-          "x": 960,
+          "anchor": "left",
+          "x": 400,
           "y": 420,
-          "rigScale": 1.1,
+          "rigScale": 1,
+          "darkBg": false
+        },
+        {
+          "persona": "investor_suit",
+          "pose": "presenting",
+          "expression": "shocked",
+          "anchor": "right",
+          "x": 1520,
+          "y": 420,
+          "rigScale": 1,
           "darkBg": false
         }
       ],
       "financialProps": [
         { "type": "sticky_date", "x": 960, "y": 180, "size": 400, "height": 80, "rotate": -1, "label": "TECH SELL-OFF", "fontSize": 42 },
         { "type": "analog_gauge", "x": 1600, "y": 300, "size": 200, "value": 82, "label": "FEAR" }
-      ]
+      ],
+      "monitor": "TECH SELL-OFF"
     },
     {
       "id": "scene-14",
@@ -535,17 +579,28 @@
           "persona": "investor_suit",
           "pose": "presenting",
           "expression": "smug",
-          "anchor": "center",
-          "x": 960,
+          "anchor": "left",
+          "x": 400,
           "y": 420,
-          "rigScale": 1.1,
+          "rigScale": 1,
+          "darkBg": false
+        },
+        {
+          "persona": "investor_suit",
+          "pose": "presenting",
+          "expression": "smug",
+          "anchor": "right",
+          "x": 1520,
+          "y": 420,
+          "rigScale": 1,
           "darkBg": false
         }
       ],
       "financialProps": [
         { "type": "sticky_date", "x": 960, "y": 180, "size": 400, "height": 80, "rotate": -1, "label": "SURVIVORS WIN", "fontSize": 42 },
         { "type": "analog_gauge", "x": 1600, "y": 300, "size": 200, "value": 75, "label": "CASH FLOW" }
-      ]
+      ],
+      "monitor": "SURVIVORS WIN"
     },
     {
       "id": "scene-17",

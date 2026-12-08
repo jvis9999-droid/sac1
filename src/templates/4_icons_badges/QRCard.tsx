@@ -1319,13 +1319,12 @@ export const QuoteCard = ({
         {/* Gold highlight bar */}
         <rect x="0" y="0" width={width} height={height * 0.08} rx={width * 0.04} fill={highlightColor} />
         <text
-          x={width * 0.5}
-          y={height * 0.4}
+          x={width * 0.06}
+          y={height * 0.42}
           fill={textColor}
           fontSize={fontSize}
-          fontStyle="italic"
           fontFamily="Georgia, serif"
-          textAnchor="middle"
+          textAnchor="start"
           dominantBaseline="middle"
           style={{ lineHeight: 1.4 }}
         >
