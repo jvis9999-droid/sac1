@@ -89,16 +89,61 @@ const SceneBackdrops = ({
       case "office_desk":
         return (
           <g>
-            {/* Wall */}
-            <rect x="0" y="0" width="1920" height="700" fill="#EFE3CD" />
-            {/* Window */}
-            <rect x="1280" y="120" width="560" height="380" fill="#B7D4F5" stroke={ink} strokeWidth="5" />
-            <rect x="1280" y="120" width="560" height="10" fill={ink} />
-            <rect x="1280" y="120" width="10" height="380" fill={ink} />
-            <rect x="1830" y="120" width="10" height="380" fill={ink} />
-            <rect x="1280" y="490" width="560" height="10" fill={ink} />
-            {/* City skyline in window */}
-            <path d="M1300 490 L1340 320 L1380 380 L1420 260 L1460 340 L1500 220 L1540 300 L1580 200 L1620 280 L1660 180 L1700 260 L1740 160 L1780 240 L1820 140 L1860 220 L1900 120 L1930 490 Z" fill="#18181B" opacity="0.35" />
+            {/* Subtle architectural dot-grid overlay on wall */}
+            <defs>
+              <pattern id="officeDotGrid" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+                <circle cx="16" cy="16" r="0.8" fill={ink} opacity="0.08" />
+              </pattern>
+            </defs>
+            <rect width="1920" height="1080" fill="url(#officeDotGrid)" />
+            {/* Soft corner vignette */}
+            <defs>
+              <radialGradient id="officeVignette" cx="50%" cy="50%" r="70%">
+                <stop offset="50%" stop-color="rgba(0,0,0,0)" />
+                <stop offset="100%" stop-color="rgba(0,0,0,0.2)" />
+              </radialGradient>
+            </defs>
+            <rect x="0" y="0" width="1920" height="1080" fill="url(#officeVignette)" />
+
+            {/* Wall - warm cream paper tint */}
+            <rect x="0" y="0" width="1920" height="700" fill="#F5F0E6" />
+
+            {/* TALL BOOKSHELF on LEFT wall */}
+            <rect x="60" y="120" width="280" height="520" fill="#6B4A2B" stroke={ink} strokeWidth="5" />
+            {/* Bookshelf shelves */}
+            {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+              <rect key={i} x="70" y={150 + i * 65} width="260" height="8" fill="#4A3525" />
+            ))}
+            {/* Books on shelves */}
+            {[0, 1, 2, 3, 4, 5, 6].map((shelf) =>
+              [0, 1, 2].map((book) => (
+                <rect key={`${shelf}-${book}`} x={85 + book * 80} y={140 + shelf * 65} width={50} height={30} fill={["#8B5A2B", "#A67C52", "#D97706", "#EF4444", "#2563EB", "#10B981"][(shelf + book) % 6]} stroke={ink} strokeWidth="1" />
+              ))
+            )}
+
+            {/* FRAMED WINDOW with city skyline - centered on back wall */}
+            <rect x="720" y="80" width="480" height="360" fill="#8B5A2B" stroke={ink} strokeWidth="8" />
+            <rect x="736" y="96" width="448" height="328" fill="#B7D4F5" stroke={ink} strokeWidth="3" />
+            {/* Window panes */}
+            <rect x="736" y="96" width="448" height="6" fill={ink} />
+            <rect x="736" y="418" width="448" height="6" fill={ink} />
+            <rect x="736" y="96" width="6" height="328" fill={ink} />
+            <rect x="1178" y="96" width="6" height="328" fill={ink} />
+            <rect x="960" y="96" width="6" height="328" fill={ink} />
+            <rect x="736" y="257" width="448" height="6" fill={ink} />
+            {/* City skyline in window - detailed */}
+            <path d="M750 418 L780 280 L810 320 L840 220 L870 300 L900 200 L930 260 L960 180 L990 240 L1020 160 L1050 220 L1080 140 L1110 200 L1140 120 L1170 180 L1200 418 Z" fill="#18181B" opacity="0.4" />
+            {/* Window lit windows glow */}
+            <g fill="#FACC15" opacity="0.6">
+              <rect x="800" y="200" width="16" height="16" />
+              <rect x="840" y="180" width="16" height="16" />
+              <rect x="900" y="220" width="16" height="16" />
+              <rect x="960" y="170" width="16" height="16" />
+              <rect x="1020" y="190" width="16" height="16" />
+              <rect x="1080" y="160" width="16" height="16" />
+              <rect x="1120" y="210" width="16" height="16" />
+            </g>
+
             {/* Framed wall chart */}
             <rect x="420" y="100" width="340" height="240" fill="#FFFFFF" stroke={ink} strokeWidth="5" />
             <rect x="440" y="120" width="300" height="200" fill="#FAF7F0" />
@@ -106,27 +151,56 @@ const SceneBackdrops = ({
             <rect x="520" y={180 - 40 * barGrow} width="100" height={40 + 40 * barGrow} fill="#10B981" opacity="0.8" />
             <rect x="640" y={220 - 60 * barGrow} width="80" height={80 + 60 * barGrow} fill="#EF4444" opacity="0.8" />
             <line x1="440" y1={320 - 60 * barGrow} x2="740" y2={260 - 40 * barGrow} stroke={ink} strokeWidth="3" />
-            {/* Bookshelf */}
-            <rect x="80" y="460" width="260" height="240" fill="#8B5A2B" stroke={ink} strokeWidth="5" />
-            {[0, 1, 2, 3, 4].map((i) => (
-              <rect key={i} x="100" y={480 + i * 40} width="220" height="14" fill="#18181B" />
-            ))}
-            {/* Monitor/laptop */}
+
+            {/* Monitor/laptop on credenza */}
             <rect x="560" y="680" width="260" height="180" fill="#2D3436" stroke={ink} strokeWidth="4" />
             <rect x="590" y="710" width="200" height="120" fill="#B2BEC3" />
             <rect x="640" y="820" width="100" height="20" fill={INK} />
-            {/* Stacked green cash bundles on desk */}
-            {[0, 1, 2].map((i) => (
-              <g key={i}>
-                <rect x="1220" y={700 + i * 22} width="170" height="18" fill="#10B981" stroke={ink} strokeWidth="3" />
-                <rect x="1220" y={700 + i * 22} width="170" height="4" fill="#059669" />
-              </g>
-            ))}
-            {/* Documents */}
-            <rect x="800" y="690" width="140" height="100" fill="#FFFFFF" stroke={ink} strokeWidth="3" />
-            <rect x="810" y="700" width="120" height="8" fill="#18181B" />
-            <rect x="810" y="714" width="90" height="6" fill="#18181B" />
-            <rect x="810" y="726" width="100" height="6" fill="#18181B" />
+
+            {/* DESK PROPS on wooden desk (foreground, overlaps character lower body) */}
+            <g transform="translate(0, 640)">
+              {/* Wooden desk base */}
+              <rect x="0" y="0" width="1920" height="160" fill="#A67C52" stroke="#18181B" strokeWidth="6" />
+              <rect x="0" y="0" width="1920" height="10" fill="#18181B" />
+              {/* Wood grain detail */}
+              <line x1="0" y1="30" x2="1920" y2="30" stroke="#6B4A2B" strokeWidth="2" opacity="0.6" />
+              <line x1="0" y1="60" x2="1920" y2="60" stroke="#6B4A2B" strokeWidth="2" opacity="0.6" />
+              <line x1="0" y1="90" x2="1920" y2="90" stroke="#6B4A2B" strokeWidth="2" opacity="0.6" />
+              <line x1="0" y1="120" x2="1920" y2="120" stroke="#6B4A2B" strokeWidth="2" opacity="0.6" />
+
+              {/* LEFT DESK AREA: Laptop */}
+              <rect x="200" y="15" width="280" height="120" fill="#2D3436" stroke={ink} strokeWidth="4" />
+              <rect x="215" y="30" width="250" height="90" fill="#B2BEC3" />
+              {/* Laptop screen content hint */}
+              <rect x="230" y="40" width="80" height="12" fill="#10B981" opacity="0.7" />
+              <rect x="230" y="60" width="120" height="8" fill="#38BDF8" opacity="0.7" />
+              <rect x="230" y="75" width="100" height="8" fill="#EF4444" opacity="0.7" />
+
+              {/* CENTER DESK: Stack of folders */}
+              <rect x="800" y="10" width="160" height="100" fill="#F5F0E6" stroke={ink} strokeWidth="3" />
+              <rect x="810" y="20" width="140" height="10" fill="#18181B" />
+              <rect x="810" y="35" width="120" height="8" fill="#18181B" />
+              <rect x="810" y="48" width="130" height="8" fill="#18181B" />
+              <rect x="810" y="61" width="110" height="8" fill="#18181B" />
+              <rect x="810" y="74" width="100" height="8" fill="#18181B" />
+              <rect x="810" y="87" width="90" height="8" fill="#18181B" />
+              {/* Folder tabs */}
+              <rect x="940" y="10" width="18" height="30" fill="#EF4444" stroke={ink} strokeWidth="2" />
+              <rect x="940" y="45" width="18" height="30" fill="#10B981" stroke={ink} strokeWidth="2" />
+              <rect x="940" y="80" width="18" height="30" fill="#2563EB" stroke={ink} strokeWidth="2" />
+
+              {/* RIGHT DESK: Coffee mug */}
+              <rect x="1400" y="20" width="60" height="70" fill="#FFFFFF" stroke={ink} strokeWidth="3" rx="5" />
+              <rect x="1405" y="25" width="50" height="60" fill="#3D2B1F" rx="3" />
+              <rect x="1455" y="35" width="12" height="40" fill="#FFFFFF" stroke={ink} strokeWidth="3" rx="3" />
+              {/* Steam */}
+              <path d="M1430 15 Q1425 5 1435 -5" fill="none" stroke="#FFFFFF" strokeWidth="2" opacity="0.6" />
+              <path d="M1438 12 Q1433 2 1443 -8" fill="none" stroke="#FFFFFF" strokeWidth="2" opacity="0.5" />
+
+              {/* ANALYST NAMEPLATE */}
+              <rect x="1550" y="35" width="220" height="50" fill="#18181B" stroke="#FACC15" strokeWidth="3" rx="4" />
+              <text x="1660" y="65" fill="#FACC15" fontSize="22" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">ANALYST</text>
+            </g>
           </g>
         );
 
@@ -173,8 +247,32 @@ const SceneBackdrops = ({
       case "vault":
         return (
           <g>
-            {/* Bank interior */}
+            {/* Bank interior - warm textured backdrop */}
             <rect x="0" y="0" width="1920" height="1080" fill="#D4C7A8" />
+            {/* Subtle architectural dot-grid overlay */}
+            <defs>
+              <pattern id="vaultDotGrid" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+                <circle cx="16" cy="16" r="0.8" fill={ink} opacity="0.08" />
+              </pattern>
+            </defs>
+            <rect width="1920" height="1080" fill="url(#vaultDotGrid)" />
+            {/* Soft corner vignette */}
+            <rect x="0" y="0" width="1920" height="1080" fill="url(#vaultVignette)" />
+            <defs>
+              <radialGradient id="vaultVignette" cx="50%" cy="50%" r="70%">
+                <stop offset="50%" stop-color="rgba(0,0,0,0)" />
+                <stop offset="100%" stop-color="rgba(0,0,0,0.25)" />
+              </radialGradient>
+            </defs>
+
+            {/* Overhead spotlight cones (3 cones) */}
+            {[560, 960, 1360].map((cx, i) => (
+              <g key={i} opacity="0.15">
+                <path d={`M${cx - 180} 0 L${cx - 40} 400 L${cx + 40} 400 L${cx + 180} 0 Z`} fill="#FACC15" />
+                <path d={`M${cx - 120} 0 L${cx - 20} 350 L${cx + 20} 350 L${cx + 120} 0 Z`} fill="#FBBF24" opacity="0.6" />
+              </g>
+            ))}
+
             {/* Vault door */}
             <rect x="560" y="200" width="800" height="620" fill="#6B7280" stroke={ink} strokeWidth="6" />
             <rect x="590" y="230" width="740" height="560" fill="#4B5563" stroke={ink} strokeWidth="4" />
@@ -184,7 +282,37 @@ const SceneBackdrops = ({
             {[200, 420, 640, 860].map(function (y, i) {
               return <rect key={i} x="545" y={y} width="15" height="60" fill={INK} />;
             })}
-            {/* Stacked gold bars - grow in */}
+
+            {/* Stacked green cash PALLETS on LEFT side of vault door - taller, wider stacks */}
+            {[0, 1, 2, 3, 4].map(function (i) {
+              const y = 560 + i * 42;
+              return (
+                <g key={"palletL-" + i}>
+                  {/* Pallet base */}
+                  <rect x="200" y={y} width="220" height="38" fill="#8B5A2B" stroke={ink} strokeWidth="2" />
+                  {/* Green cash bundles stacked */}
+                  <rect x="210" y={y + 4} width="200" height="30" fill="#10B981" stroke={ink} strokeWidth="2" />
+                  <rect x="210" y={y + 4} width="200" height="6" fill="#059669" />
+                  {(barGrow > 0.5) && <text x="310" y={y + 26} fontSize="16" fill="#FFFFFF" fontWeight="bold" fontFamily="monospace" textAnchor="middle">$1M</text>}
+                </g>
+              );
+            })}
+
+            {/* Stacked gold BULLION PYRAMIDS on RIGHT side of vault door */}
+            {[0, 1, 2, 3, 4].map(function (i) {
+              const y = 560 + i * 42;
+              const pyramidWidth = 140 - i * 20;
+              return (
+                <g key={"pyramidR-" + i}>
+                  {/* Pyramid row - decreasing width upward */}
+                  <rect x={1580 + (140 - pyramidWidth) / 2} y={y} width={pyramidWidth} height="32" fill="#FBBF24" stroke={ink} strokeWidth="3" />
+                  <rect x={1580 + (140 - pyramidWidth) / 2} y={y} width={pyramidWidth} height="6" fill="#F59E0B" />
+                  {i === 0 && (barGrow > 0.5) && <text x="1650" y={y + 24} fontSize="14" fill="#FFFFFF" fontWeight="bold" fontFamily="monospace" textAnchor="middle">BULLION</text>}
+                </g>
+              );
+            })}
+
+            {/* Additional side gold bar stacks inside vault (growing) */}
             {[0, 1, 2, 3].map(function (i) {
               return (
                 <g key={i}>
@@ -200,7 +328,8 @@ const SceneBackdrops = ({
                 </g>
               );
             })}
-            {/* Cash bundles */}
+
+            {/* Cash bundles inside vault */}
             {[0, 1, 2, 3].map(function (i) {
               return (
                 <g key={"cash-" + i}>
@@ -217,43 +346,94 @@ const SceneBackdrops = ({
                 </g>
               );
             })}
+
             {/* Floor */}
             <rect x="0" y="860" width="1920" height="220" fill="#B8860B" stroke={ink} strokeWidth="5" />
+
+            {/* BOLD UPPER-RIGHT KINETIC CALLOUT BADGE */}
+            <g transform="translate(1450, 80)">
+              <rect x="0" y="0" width="420" height="120" rx="12" fill="#18181B" stroke="#FACC15" strokeWidth="4" />
+              <rect x="4" y="4" width="412" height="112" rx="8" fill="#FACC15" />
+              <text x="210" y="42" fill="#18181B" fontSize="28" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">$40 TRILLION</text>
+              <text x="210" y="82" fill="#18181B" fontSize="22" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">NATIONAL DEBT</text>
+            </g>
           </g>
         );
 
       case "split_comparison":
         return (
           <g>
-            {/* Bold vertical divider */}
-            <rect x="960" y="0" width="6" height="1080" fill={ink} />
-            {/* Left panel: mint */}
-            <rect x="0" y="0" width="960" height="1080" fill="#DCFCE7" />
-            {/* Right panel: coral */}
-            <rect x="960" y="0" width="960" height="1080" fill="#FEE2E2" />
-            {/* Left: upward bars growing */}
-            <g transform="translate(240, 340)">
-              {[0, 1, 2, 3, 4].map((i) => {
-                const heights = [120, 220, 300, 360, 400];
-                const ys = [300, 200, 120, 60, 20];
+            {/* LEFT PANEL - Pale Red Background Wash (#FEE2E2) */}
+            <rect x="0" y="0" width="960" height="1080" fill="#FEE2E2" />
+            {/* Subtle bar-chart silhouettes in background (left panel) */}
+            <g opacity="0.15" transform="translate(80, 200)">
+              {[0, 1, 2, 3, 4, 5].map((i) => {
+                const heights = [300, 400, 350, 450, 380, 420];
                 return (
-                  <g key={i}>
-                    <rect x={i * 80} y={ys[i]} width="60" height={heights[i] * barGrow} fill="#10B981" stroke={INK} strokeWidth="4" />
-                  </g>
+                  <rect key={i} x={i * 140} y={400 - heights[i]} width="80" height={heights[i]} fill="#EF4444" />
                 );
               })}
             </g>
-            {/* Right: downward bars growing */}
-            <g transform="translate(1320, 340)">
-              {[0, 1, 2, 3, 4].map((i) => {
-                const heights = [400, 360, 300, 220, 120];
-                const ys = [20, 60, 120, 200, 300];
+
+            {/* RIGHT PANEL - Pale Blue Background Wash (#DBEAFE) */}
+            <rect x="960" y="0" width="960" height="1080" fill="#DBEAFE" />
+            {/* Subtle bar-chart silhouettes in background (right panel) */}
+            <g opacity="0.15" transform="translate(1040, 200)">
+              {[0, 1, 2, 3, 4, 5].map((i) => {
+                const heights = [200, 280, 240, 320, 260, 300];
                 return (
-                  <g key={i}>
-                    <rect x={i * 80} y={ys[i]} width="60" height={heights[i] * barGrow} fill="#EF4444" stroke={INK} strokeWidth="4" />
-                  </g>
+                  <rect key={i} x={i * 140} y={400 - heights[i]} width="80" height={heights[i]} fill="#2563EB" />
                 );
               })}
+            </g>
+
+            {/* JAGGED TORN-PAPER EDGE DIVIDER with drop shadow */}
+            {/* Shadow layer */}
+            <path
+              d="M958 0 Q952 90 964 180 Q952 270 964 360 Q952 450 964 540 Q952 630 964 720 Q952 810 964 900 Q952 990 958 1080"
+              fill="none"
+              stroke="#000000"
+              strokeWidth={8}
+              opacity="0.25"
+              filter="url(#dropShadow)"
+            />
+            {/* Main torn edge */}
+            <path
+              d="M960 0 Q954 90 966 180 Q954 270 966 360 Q954 450 966 540 Q954 630 966 720 Q954 810 966 900 Q954 990 960 1080"
+              fill="none"
+              stroke={ink}
+              strokeWidth={4}
+            />
+            {/* Torn paper fiber texture along the edge */}
+            <g stroke={ink} strokeWidth="1.5" opacity="0.6">
+              {[90, 180, 270, 360, 450, 540, 630, 720, 810, 900, 990].map((y, i) => (
+                <path key={i} d={`M${960 + (i % 2 === 0 ? -12 : 12)} ${y} L${960 + (i % 2 === 0 ? -6 : 6)} ${y + 30} L${960 + (i % 2 === 0 ? -18 : 18)} ${y + 60}`} fill="none" />
+              ))}
+            </g>
+
+            {/* LEFT PANEL CONTENT: Brass Scale (renders in MainVideo) */}
+
+            {/* RIGHT PANEL: Desk + Laptop/Clipboard in front of analyst */}
+            <g transform="translate(1040, 680)">
+              {/* Wooden desk */}
+              <rect x="0" y="0" width="720" height="140" fill="#8B5A2B" stroke={ink} strokeWidth="5" />
+              <rect x="0" y="0" width="720" height="10" fill={ink} />
+              {/* Wood grain */}
+              <line x1="0" y1="30" x2="720" y2="30" stroke="#6B4A2B" strokeWidth="1.5" opacity="0.6" />
+              <line x1="0" y1="60" x2="720" y2="60" stroke="#6B4A2B" strokeWidth="1.5" opacity="0.6" />
+              <line x1="0" y1="90" x2="720" y2="90" stroke="#6B4A2B" strokeWidth="1.5" opacity="0.6" />
+              {/* Laptop */}
+              <rect x="80" y="10" width="220" height="120" fill="#2D3436" stroke={ink} strokeWidth="3" />
+              <rect x="95" y="25" width="190" height="90" fill="#B2BEC3" />
+              {/* Clipboard */}
+              <rect x="420" y="15" width="140" height="100" fill="#FFFFFF" stroke={ink} strokeWidth="3" />
+              <rect x="430" y="25" width="120" height="8" fill="#18181B" />
+              <rect x="430" y="40" width="100" height="6" fill="#18181B" />
+              <rect x="430" y="52" width="110" height="6" fill="#18181B" />
+              <rect x="430" y="64" width="90" height="6" fill="#18181B" />
+              {/* Clipboard clip */}
+              <rect x="485" y="-5" width="30" height="15" fill="#6B7280" stroke={ink} strokeWidth="2" />
+              <rect x="492" y="-3" width="16" height="10" fill="#9CA3AF" />
             </g>
           </g>
         );

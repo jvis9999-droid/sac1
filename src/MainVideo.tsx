@@ -648,6 +648,8 @@ const SceneStage = ({
   if (shot === "quote_card") {
     const quoteOpacity = Math.min(1, Math.max(0, t / 24));
     const quoteScale = 0.9 + 0.1 * Math.min(1, Math.max(0, t / 24));
+    const currentFrame = useCurrentFrame();
+    const pulse = Math.sin(currentFrame / 30) * 0.15 + 0.85;
     return (
       <div
         style={{
@@ -660,6 +662,22 @@ const SceneStage = ({
           overflow: "hidden",
         }}
       >
+        {/* Subtle grid pattern overlay */}
+        <defs>
+          <pattern id="quoteGrid" x="0" y="0" width="64" height="64" patternUnits="userSpaceOnUse">
+            <path d="M64 0 L0 0 0 64" fill="none" stroke="#FFFFFF" strokeWidth="0.5" opacity="0.06" />
+          </pattern>
+        </defs>
+        <rect width="1920" height="1080" fill="url(#quoteGrid)" style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 1 }} />
+
+        {/* GIANT SUBTLE QUOTATION MARKS */}
+        <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 2, opacity: 0.12 }}>
+          {/* Opening quote - top left */}
+          <text x="180" y="280" fontSize="480" fontFamily="Georgia, serif" fontWeight="900" fill="#FFFFFF" textAnchor="start" dominantBaseline="alphabetic">“</text>
+          {/* Closing quote - bottom right */}
+          <text x="1740" y="900" fontSize="480" fontFamily="Georgia, serif" fontWeight="900" fill="#FFFFFF" textAnchor="end" dominantBaseline="alphabetic">”</text>
+        </svg>
+
         {/* Dim vault background hint */}
         <div
           style={{
@@ -667,7 +685,7 @@ const SceneStage = ({
             inset: 0,
             background: "radial-gradient(circle at 50% 50%, rgba(250, 212, 59, 0.08) 0%, rgba(30, 34, 41, 1) 60%)",
             pointerEvents: "none",
-            zIndex: 1,
+            zIndex: 3,
           }}
         />
         <svg
@@ -685,17 +703,23 @@ const SceneStage = ({
             display: "block",
           }}
         >
+          {/* Enhanced QuoteCard with larger 48px font and gold highlights */}
           <QuoteCard
             x={960}
             y={540}
-            width={1320}
-            height={420}
+            width={1400}
+            height={480}
             text={scene.sentence ?? scene.id}
             style="slate"
             textColor="#FFFFFF"
-            highlightColor="#FACC15"
-            fontSize={44}
+            highlightColor="#FFD43B"
+            fontSize={48}
           />
+          {/* SOURCE BADGE at bottom */}
+          <g transform="translate(960, 860)">
+            <rect x="-180" y="0" width="360" height="50" rx="8" fill="#18181B" stroke="#FFD43B" strokeWidth="2" />
+            <text x="0" y="32" fill="#FFD43B" fontSize="22" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle" dominantBaseline="middle">— U.S. TREASURY REPORT</text>
+          </g>
         </svg>
       </div>
     );
