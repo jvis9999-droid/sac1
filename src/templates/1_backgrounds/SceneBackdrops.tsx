@@ -1,7 +1,7 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 
-const INK = "#18181B";
+const INK = "#1A1D24";
 const CREAM = "#FAF7F0";
 
 export type SceneBackdropsProps = {
@@ -273,8 +273,23 @@ const SceneBackdrops = ({
               </g>
             ))}
 
-            {/* Vault door with rivets around the perimeter */}
-            <rect x="560" y="200" width="800" height="620" fill="#6B7280" stroke={ink} strokeWidth="6" />
+            {/* Vault door - metallic steel with cel-shaded depth gradients */}
+            <defs>
+              <linearGradient id="vaultDoorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#9CA3AF" />
+                <stop offset="40%" stopColor="#6B7280" />
+                <stop offset="60%" stopColor="#4B5563" />
+                <stop offset="100%" stopColor="#374151" />
+              </linearGradient>
+              <linearGradient id="vaultDoorHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.15" />
+                <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0" />
+                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.15" />
+              </linearGradient>
+            </defs>
+            <rect x="560" y="200" width="800" height="620" fill="url(#vaultDoorGrad)" stroke={ink} strokeWidth="6" />
+            {/* Cel-shaded highlight band across door */}
+            <rect x="560" y="200" width="800" height="90" fill="url(#vaultDoorHighlight)" />
             <rect x="590" y="230" width="740" height="560" fill="#4B5563" stroke={ink} strokeWidth="4" />
             {/* Rivets around door edge (top & bottom) */}
             <g>
@@ -293,6 +308,8 @@ const SceneBackdrops = ({
             </g>
             {/* Locking wheel at center */}
             <g transform="translate(960, 510)">
+              {/* Metallic rim highlight */}
+              <circle cx="0" cy="0" r="46" fill="none" stroke="#FFFFFF" strokeWidth="2" opacity="0.4" />
               <circle cx="0" cy="0" r="46" fill="#9CA3AF" stroke={ink} strokeWidth="5" />
               <circle cx="0" cy="0" r="20" fill="#4B5563" stroke={ink} strokeWidth="3" />
               <circle cx="0" cy="0" r="8" fill="#D97706" />
@@ -309,11 +326,13 @@ const SceneBackdrops = ({
               const y = 560 + i * 42;
               return (
                 <g key={"palletL-" + i}>
+                  {/* Metallic highlight on top edge */}
+                  <rect x="200" y={y} width="220" height="4" fill="#FFFFFF" opacity="0.3" />
                   {/* Pallet base */}
-                  <rect x="200" y={y} width="220" height="38" fill="#8B5A2B" stroke={ink} strokeWidth="2" />
+                  <rect x="200" y={y + 4} width="220" height="34" fill="#8B5A2B" stroke={ink} strokeWidth="2" />
                   {/* Green cash bundles stacked */}
-                  <rect x="210" y={y + 4} width="200" height="30" fill="#10B981" stroke={ink} strokeWidth="2" />
-                  <rect x="210" y={y + 4} width="200" height="6" fill="#059669" />
+                  <rect x="210" y={y + 8} width="200" height="26" fill="#10B981" stroke={ink} strokeWidth="2" />
+                  <rect x="210" y={y + 8} width="200" height="6" fill="#059669" />
                   {(barGrow > 0.5) && <text x="310" y={y + 26} fontSize="16" fill="#FFFFFF" fontWeight="bold" fontFamily="monospace" textAnchor="middle">$1M</text>}
                 </g>
               );
@@ -325,9 +344,11 @@ const SceneBackdrops = ({
               const pyramidWidth = 140 - i * 20;
               return (
                 <g key={"pyramidR-" + i}>
+                  {/* Metallic highlight on top edge */}
+                  <rect x={1580 + (140 - pyramidWidth) / 2} y={y} width={pyramidWidth} height="4" fill="#FFFFFF" opacity="0.35" />
                   {/* Pyramid row - decreasing width upward */}
-                  <rect x={1580 + (140 - pyramidWidth) / 2} y={y} width={pyramidWidth} height="32" fill="#FBBF24" stroke={ink} strokeWidth="3" />
-                  <rect x={1580 + (140 - pyramidWidth) / 2} y={y} width={pyramidWidth} height="6" fill="#F59E0B" />
+                  <rect x={1580 + (140 - pyramidWidth) / 2} y={y + 4} width={pyramidWidth} height="28" fill="#FBBF24" stroke={ink} strokeWidth="3" />
+                  <rect x={1580 + (140 - pyramidWidth) / 2} y={y + 4} width={pyramidWidth} height="6" fill="#F59E0B" />
                   {i === 0 && (barGrow > 0.5) && <text x="1650" y={y + 24} fontSize="14" fill="#FFFFFF" fontWeight="bold" fontFamily="monospace" textAnchor="middle">BULLION</text>}
                 </g>
               );

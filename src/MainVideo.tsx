@@ -224,7 +224,7 @@ const DenseSceneProps = ({
         {/* Dip line (red) below */}
         <path d={`M750 220 Q900 ${240 + 40 * barGrow} 1000 ${260 + 25 * barGrow} T1180 ${280 + 10 * barGrow}`} fill="none" stroke="#EF4444" strokeWidth="5" strokeDasharray={`180 ${180 * (1 - barGrow)}`} opacity={0.9} />
         {/* Screen title — driven by scene.monitor (never hardcoded DEBT CURVE) */}
-        <text x="960" y="170" fontSize="30" fill="#FFFFFF" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle">{scene.monitor ?? "MONITOR"}</text>
+        <text x="960" y="170" fontSize="30" fill="#FFFFFF" fontWeight="900" fontFamily="Georgia, serif" textAnchor="middle">{scene.monitor ?? ""}</text>
         {/* RATES 7% gauge on upper-left wall (only one gauge, no duplicate behind TV) */}
         <g transform="translate(400, 200)">
           <circle cx="0" cy="0" r="100" fill="#0B0C10" stroke={INK} strokeWidth="4" />
@@ -669,38 +669,55 @@ const SceneStage = ({
         )}
 
         {/* ========== LAYER 2: Two Stickman Analysts (180-degree framing) ========== */}
-        {/* Left analyst: navy suit + red tie at (340, 580) facing right */}
-        <g transform="translate(340, 580)">
-          <StickmanRig
-            persona="analyst"
-            pose="presenting"
-            expression={leftExpression as any}
-            prop={leftProp as any}
-            frame={currentFrame}
-            sceneStart={scene.startFrame}
-            chartPeakFrame={chartPeakFrame}
-            x={0}
-            y={0}
-            rigScale={1}
-            darkBg={false}
-          />
-        </g>
-        {/* Right analyst: charcoal suit + blue tie at (1580, 580) facing left */}
-        <g transform="translate(1580, 580) scale(-1, 1)">
-          <StickmanRig
-            persona="investor_suit"
-            pose="presenting"
-            expression={rightExpression as any}
-            prop={rightProp as any}
-            frame={currentFrame}
-            sceneStart={scene.startFrame}
-            chartPeakFrame={chartPeakFrame}
-            x={0}
-            y={0}
-            rigScale={1}
-            darkBg={false}
-          />
-        </g>
+        {/* Characters rendered from scene.characters[] (manifest-driven),
+             falling back to leftPanelContent/rightPanelContent if not present */}
+        {(() => {
+          const chars = (scene as any).characters && (scene as any).characters.length > 0
+            ? (scene as any).characters
+            : [
+                {
+                  persona: leftPersona ?? "analyst",
+                  pose: "presenting",
+                  expression: leftExpression ?? "neutral",
+                  prop: leftProp ?? "none",
+                  anchor: "left",
+                  x: 340,
+                  y: 580,
+                  rigScale: 1,
+                  darkBg: false,
+                  mirror: false,
+                },
+                {
+                  persona: rightPersona ?? "investor_suit",
+                  pose: "presenting",
+                  expression: rightExpression ?? "neutral",
+                  prop: rightProp ?? "none",
+                  anchor: "right",
+                  x: 1580,
+                  y: 580,
+                  rigScale: 1,
+                  darkBg: false,
+                  mirror: true,
+                },
+              ];
+          return chars.map((c: any, i: number) => (
+            <g key={`split-char-${i}`} transform={`translate(${c.x}, ${c.y})${c.mirror ? " scale(-1, 1)" : ""}`}>
+              <StickmanRig
+                persona={c.persona}
+                pose={c.pose}
+                expression={c.expression}
+                prop={c.prop}
+                frame={currentFrame}
+                sceneStart={scene.startFrame}
+                chartPeakFrame={chartPeakFrame}
+                x={0}
+                y={0}
+                rigScale={c.rigScale ?? 1}
+                darkBg={c.darkBg ?? false}
+              />
+            </g>
+          ));
+        })()}
 
         {/* ========== LAYER 3: Scene-Specific Center Props ========== */}
 
@@ -1074,28 +1091,31 @@ const SceneStage = ({
           })()}
 
           {/* Split screen VS panels for face-off scenes (cameraType === "split") */}
-          {cameraType === "split" && (
+          {cameraType === "split" && (scene.characters ?? []).length > 0 && (
             <div style={{ position: "absolute", inset: 0, zIndex: 30, pointerEvents: "none" }}>
-              {splitScreenVS({ panelCount: 2, width: 1920, height: 1080, gap: 12, activePanel: 0 }).panelStyles.map((ps, i) => (
-                <div key={i} style={ps}>
-                  <StickmanRig
-                    persona={i === 0 ? "dr_doom" : "iron_man"}
-                    pose="calculating"
-                    expression={i === 0 ? "smug" : "hopeful"}
-                    prop={i === 0 ? "briefcase" : "card"}
-                    frame={currentFrame}
-                    sceneStart={scene.startFrame}
-                    chartPeakFrame={chartPeakFrame}
-                    x={0}
-                    y={300}
-                    rigScale={0.85}
-                    darkBg={true}
-                    headGear={i === 0 ? doom_monarch_skin.headGear : crimson_hero_skin.headGear}
-                    torsoOverlay={i === 0 ? doom_monarch_skin.torsoOverlay : crimson_hero_skin.torsoOverlay}
-                    handAura={i === 0 ? doom_monarch_skin.handAura : crimson_hero_skin.handAura}
-                  />
-                </div>
-              ))}
+              {splitScreenVS({ panelCount: 2, width: 1920, height: 1080, gap: 12, activePanel: 0 }).panelStyles.map((ps: any, i: number) => {
+                const c: any = (scene.characters ?? [])[i];
+                return (
+                  <div key={i} style={ps}>
+                    <StickmanRig
+                      persona={c?.persona}
+                      pose={c?.pose ?? "calculating"}
+                      expression={c?.expression ?? "neutral"}
+                      prop={c?.prop ?? "none"}
+                      frame={currentFrame}
+                      sceneStart={scene.startFrame}
+                      chartPeakFrame={chartPeakFrame}
+                      x={0}
+                      y={300}
+                      rigScale={c?.rigScale ?? 0.85}
+                      darkBg={c?.darkBg ?? true}
+                      headGear={c?.headGear}
+                      torsoOverlay={c?.torsoOverlay}
+                      handAura={c?.handAura}
+                    />
+                  </div>
+                );
+              })}
             </div>
           )}
 
@@ -1175,7 +1195,7 @@ const SceneContent = ({
   return (
     <Sequence key={scene.id} from={scene.startFrame} durationInFrames={durationInFrames}>
       {/* Neural voiceover per scene (edge-tts, en-US-ChristopherNeural) */}
-      <Audio src={staticFile(`assets/vo_scene_${sceneIndex + 1}.mp3`)} />
+      <Audio src={staticFile(scene.audioFile ?? `assets/vo_scene_${sceneIndex + 1}.mp3`)} />
       {/* Crisp pop/whoosh SFX (<0.3s, no long tones) */}
       {sceneSfx && <Audio src={staticFile(`assets/${sceneSfx}.wav`)} />}
       <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>

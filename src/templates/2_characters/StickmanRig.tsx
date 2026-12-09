@@ -1,7 +1,7 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 
-const INK = "#18181B";
+const INK = "#1A1D24";
 const INK_DARK = "#1A1A1A";    // 2.5px dark outline for pill torsos
 const SKIN = "#F3C69F";        // warm peach head (#F3C69F per blueprint)
 const HAIR_DARK = "#1E293B";
@@ -16,7 +16,7 @@ const UNCLE_SAM_BLUE = "#1E3A8A";
 const DARK_BG_STROKE = "#F8FAFC"; // crisp outer stroke on dark #0F172A
 
 export type StickmanRigProps = {
-  persona?: "default" | "analyst" | "uncle_sam" | "citizen" | "buffett" | "dr_doom" | "iron_man" | "investor_suit" | "crowd";
+  persona?: "default" | "analyst" | "uncle_sam" | "citizen" | "leather_jacket" | "buffett" | "dr_doom" | "iron_man" | "investor_suit" | "crowd";
   pose?: string;
   expression?: string;
   prop?: string;
@@ -267,6 +267,7 @@ const StickmanRig = ({
   if (persona === "dr_doom") { hairStyle = "none"; }
   if (persona === "iron_man") { hairStyle = "none"; }
   if (persona === "investor_suit") { hairStyle = "brown"; }
+  if (persona === "leather_jacket") { hairStyle = "brown"; }
 
   // Head center with breathing/nod offset
   const headCx = 220 + Math.sin(currentFrame / 20) * 1;
@@ -389,6 +390,33 @@ const StickmanRig = ({
             stroke={INK_DARK}
             strokeWidth="2.5"
           />
+        )}
+        {/* Leather jacket overlay (persona or prop trigger) */}
+        {(persona === "leather_jacket" || prop === "leather_jacket") && (
+          <g>
+            {/* Main jacket body - dark brown leather */}
+            <rect
+              x={torsoCx - torsoW / 2 + 6}
+              y={torsoTop + 16}
+              width={torsoW - 12}
+              height={torsoH - 16}
+              rx={torsoRx - 6}
+              fill="#451A03"
+              stroke={INK}
+              strokeWidth="2.5"
+            />
+            {/* Jacket lapels */}
+            <path
+              d={`M${torsoCx - 12} ${torsoTop + 20} L${torsoCx} ${torsoTop + 50} L${torsoCx + 12} ${torsoTop + 20} Z`}
+              fill="#451A03"
+              stroke={INK}
+              strokeWidth="2"
+            />
+            {/* Zipper line */}
+            <line x1={torsoCx} y1={torsoTop + 20} x2={torsoCx} y2={torsoBot - 20} stroke="#FACC15" strokeWidth="2" strokeLinecap="round" />
+            {/* Chest pocket */}
+            <rect x={torsoCx - 10} y={torsoTop + 40} width="20" height="14" rx="2" fill="#3A1200" stroke={INK} strokeWidth="2" />
+          </g>
         )}
         {/* Red tie for analyst & buffett; blue tie for investor_suit */}
         {(persona === "buffett" || persona === "investor_suit" || persona === "analyst") && (

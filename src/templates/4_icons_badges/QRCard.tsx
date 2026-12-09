@@ -229,7 +229,7 @@ import {
   ZoomOut,
 } from "lucide-react";
 
-const INK = "#18181B";
+const INK = "#1A1D24";
 const GREEN = "#10B981";
 
 // Icon registry: maps icon name to lucide-react component
@@ -520,7 +520,7 @@ export const QRCard = ({
       height: cardHeight,
       background: "#FFFFFF",
       border: `5px solid ${borderColor}`,
-      boxShadow: "10px 10px 0px " + shadowColor,
+      boxShadow: "12px 12px 0px " + shadowColor,
       overflow: "hidden",
       borderRadius: 8,
       zIndex: 10,
@@ -531,8 +531,21 @@ export const QRCard = ({
       padding: 40,
     }}
   >
+    {/* Cel-shaded depth gradient overlay inside the card */}
     <div
       style={{
+        position: "absolute",
+        inset: 0,
+        background: "linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 40%, rgba(0,0,0,0.06) 100%)",
+        pointerEvents: "none",
+        zIndex: 0,
+        borderRadius: 8,
+      }}
+    />
+    <div
+      style={{
+        position: "relative",
+        zIndex: 1,
         fontSize: 34,
         color: textColor,
         fontWeight: 900,
@@ -546,6 +559,8 @@ export const QRCard = ({
     {children}
     <div
       style={{
+        position: "relative",
+        zIndex: 1,
         marginTop: 32,
         background: shadowColor,
         color: "#FFFFFF",
